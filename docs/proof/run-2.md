@@ -6,3 +6,43 @@ Same inputs and flags as run 1 (see run-1.md; --no-tier3; local publish via File
 - totalDollars unchanged: $24,544,050.65; orgs 9,703 clean + 112 holderLike.
 - Effect of the guard: 836 match rows rewritten, 466 org rows re-tiered; dollars moved from Tier 1 to Tier 2 (see stats.json dollarsByTier for the current split). Demotion-only: no new strong matches.
 - dollarsByTier: Tier 1 $11310021.16 / Tier 2 $7085941.98 / Tier 3 $6148087.51
+
+## Live publish (Dec 28, 2026, preview environment)
+
+This replaces the "backend pending" note above: the run below wrote to the live Gen 3 backend.
+
+- Command: `npx tsx pipeline/src/run.ts --sco-dir ../data-raw/sco --eo ../data-raw/irs/eo_ca.csv --out ../data-raw/publish-run-1 --no-tier3 --db`, with `OTG_DB_URI` set from `aws amplifygen3 db token --env preview` (not recorded).
+- Records read: 15,302,298 (0 rejects); runtime 149 s. Database report: 9,815 orgs and 23,187 matches written, 0 skipped. File artifacts: 0 written, 33,002 skipped (same data).
+
+Verified with `aws amplifygen3 db query --env preview`:
+
+| Table or value | Live |
+|---|---|
+| `org` rows | 9,815 |
+| `match` rows | 23,187 |
+| `stat` rows | 1 |
+| `stat.total_dollars` | 24,544,050.65 |
+| `stat.org_count` / `holder_like_count` | 9,703 / 112 |
+| `stat.dollars_by_tier` 1 / 2 / 3 | 11,310,021.16 / 7,085,941.98 / 6,148,087.51 |
+| `match` rows by tier 1 / 2 / 3 | 9,228 / 7,774 / 6,185 |
+| `auth."user"` rows | 0 |
+
+Access checks:
+
+- `db lint --env preview`: 0 findings (plpgsql function checks skipped, extension not installed).
+- Writes log in as `amplify_admin`, the table owner.
+- With the publishable key: reading `stat` answers 200; inserting into `org` and deleting from `match` answer 401 (`42501`); sign-up answers `EMAIL_PASSWORD_SIGN_UP_DISABLED`.
+
+Deployment `cggicu3rzd` (commit `1bbb945`), https://preview-e4e3--owed-to-good.amplify.app:
+
+| Path | Result |
+|---|---|
+| `/` | 200; hero $18,395,963 for 7,480 nonprofits (Tier 1 + 2), plus $6,148,088 possible |
+| `/stats` | 200; same figures |
+| `/org/200103575` | 200; OPERATION GRATITUDE INC, $6,869.84, 5 properties |
+| `/org/20-0103575/packet` | 200 |
+| `/methodology` | 200 |
+| `/api/orgs` | 200; 9,815 orgs, 1.19 MB, 2.1 s on first load |
+| `/org/000000000` | 404 |
+
+Production has not been deployed.
