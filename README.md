@@ -36,6 +36,10 @@ aws amplifygen3 create
 aws amplifygen3 deploy
 ```
 
+## Weekly refresh
+
+Currently operator-run (one command); no scheduled compute. Amplify Gen 3 has no scheduled functions, so someone downloads and checks the new files and then runs the one pipeline command that publishes them, following [the runbook](scripts/refresh.md) (`npm run refresh:help` prints it).
+
 ## License
 
 [MIT](LICENSE)
