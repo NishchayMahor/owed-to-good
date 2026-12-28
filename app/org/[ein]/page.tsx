@@ -11,6 +11,8 @@ import {
   HOLDER_LIKE_CAPTION,
   money,
   OFFICIAL_SITE,
+  possibleDollars,
+  possibleNote,
   TIER_LABELS,
 } from "@/app/lib/format";
 
@@ -35,6 +37,7 @@ export default async function OrgPage({ params }: Props) {
   const org = await source.getOrg(ein);
   if (!org) notFound();
   const matches = await source.getMatches(ein);
+  const possible = possibleDollars(matches);
   const tierCounts = ([1, 2, 3] as const).filter((t) => org.tiers[t] > 0);
 
   return (
@@ -49,6 +52,7 @@ export default async function OrgPage({ params }: Props) {
           {org.shareCount > 0 && <>+ {count(org.shareCount)} securities shares </>}
           across {org.matchCount === 1 ? "1 matched property" : `${count(org.matchCount)} matched properties`}
         </p>
+        {possible > 0 && <p className="org-possible">{possibleNote(possible)}</p>}
         <ul className="org-tiers" aria-label="Match confidence">
           {tierCounts.map((t) => (
             <li key={t} className={`tier tier-${t}`}>

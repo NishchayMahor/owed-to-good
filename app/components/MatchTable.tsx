@@ -7,20 +7,12 @@
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { MatchRow } from "@/app/lib/data";
-import { count, money, OFFICIAL_SITE, TIER_LABELS } from "@/app/lib/format";
+import { amountText, count, OFFICIAL_SITE, TIER_LABELS } from "@/app/lib/format";
 
 const FLOOR = 100;
 const PAGE_SIZE = 50;
 
 const isSmall = (m: MatchRow) => m.shares === null && (m.amount ?? 0) < FLOOR;
-
-function amountText(m: MatchRow): string {
-  if (m.shares !== null) {
-    const shares = `${count(m.shares)} share${m.shares === 1 ? "" : "s"}`;
-    return m.amount ? `${money(m.amount)} + ${shares}` : shares;
-  }
-  return m.amount ? money(m.amount) : "Value not listed";
-}
 
 type PagerProps = { current: number; pages: number; setPage: (page: number) => void };
 
@@ -89,7 +81,7 @@ export default function MatchTable({ matches }: { matches: MatchRow[] }) {
                     "No address on the record"}
                 </p>
               </div>
-              <p className="match-amount">{amountText(m)}</p>
+              <p className="match-amount">{amountText(m.amount, m.shares)}</p>
             </div>
             <p className={`tier tier-${m.tier}`}>{TIER_LABELS[m.tier]}</p>
             <p className="evidence">{m.rule}</p>

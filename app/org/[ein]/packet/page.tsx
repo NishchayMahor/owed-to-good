@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import PrintButton from "@/app/components/PrintButton";
 import { getDataSource } from "@/app/lib/data";
 import {
+  amountText,
   count,
   DOCUMENTS_CHECKLIST,
   einDigits,
@@ -12,6 +13,8 @@ import {
   INDEPENDENCE_TEXT,
   money,
   OFFICIAL_SITE,
+  possibleDollars,
+  possibleNote,
   TIER_LABELS,
 } from "@/app/lib/format";
 
@@ -30,14 +33,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: org ? `Claim packet — ${org.name}` : "Claim packet — Owed to Good" };
 }
 
-function amountText(amount: number | null, shares: number | null): string {
-  if (shares !== null) {
-    const s = `${count(shares)} share${shares === 1 ? "" : "s"}`;
-    return amount ? `${money(amount)} + ${s}` : s;
-  }
-  return amount ? money(amount) : "Value not listed";
-}
-
 export default async function PacketPage({ params }: Props) {
   const ein = await paramEin(params);
   const source = getDataSource();
@@ -46,6 +41,7 @@ export default async function PacketPage({ params }: Props) {
   const matches = (await source.getMatches(ein)).sort(
     (a, b) => a.tier - b.tier || (b.amount ?? 0) - (a.amount ?? 0),
   );
+  const possible = possibleDollars(matches);
   const generated = new Date().toLocaleDateString("en-US", {
     year: "numeric",
     month: "long",
@@ -67,6 +63,7 @@ export default async function PacketPage({ params }: Props) {
         <p>
           {matches.length === 1 ? "1 matched property" : `${count(matches.length)} matched properties`}{" "}
           totaling {money(org.total)}
+          {possible > 0 && <> ({possibleNote(possible)})</>}
           {org.shareCount > 0 && <> plus {count(org.shareCount)} securities shares</>} · prepared{" "}
           {generated} by Owed to Good
         </p>

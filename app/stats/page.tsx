@@ -72,8 +72,9 @@ export default async function StatsPage() {
           ))}
         </ul>
         <p className="fine">
-          We never present these as one solid figure: the possible tier is leads to check, not
-          money in hand.
+          Per-organization totals (including the list below) include “verify yourself” amounts.
+          The headline figure counts only strong and probable matches: the possible tier is leads
+          to check, not money in hand.
         </p>
       </section>
 

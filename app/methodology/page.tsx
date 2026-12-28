@@ -20,7 +20,9 @@ export default function MethodologyPage() {
         <dd>
           The organization’s name, after normalizing things like “INC” and punctuation, is exactly
           the owner name on the state record, <em>and</em> the place agrees: the same 5-digit ZIP,
-          or the same city when the name belongs to only one organization statewide.
+          or the same city when the name belongs to only one organization statewide and is
+          distinctive — three or more meaningful words, no type-bearing suffix trimmed, and not
+          congregation-style.
         </dd>
         <dt className="tier tier-2">{TIER_LABELS[2]}</dt>
         <dd>

@@ -38,6 +38,25 @@ export const money = (n: number) => cents.format(n);
 export const money0 = (n: number) => whole.format(n);
 export const count = (n: number) => plain.format(n);
 
+/** A match's value as listed. Share counts are never turned into dollars. */
+export function amountText(amount: number | null, shares: number | null): string {
+  if (shares !== null) {
+    const s = `${count(shares)} share${shares === 1 ? "" : "s"}`;
+    return amount === null ? s : `${money(amount)} + ${s}`;
+  }
+  return amount === null ? "Value not listed" : money(amount);
+}
+
+/** The part of an organization's total that comes from Tier-3 matches, summed in cents. */
+export function possibleDollars(matches: { tier: 1 | 2 | 3; amount: number | null }[]): number {
+  const cents = matches.reduce((sum, m) => sum + (m.tier === 3 ? Math.round((m.amount ?? 0) * 100) : 0), 0);
+  return cents / 100;
+}
+
+/** Follows a per-organization total that includes Tier-3 dollars. */
+export const possibleNote = (dollars: number) =>
+  `of which ${money(dollars)} is in possible matches — verify yourself`;
+
 export const formatEin = (ein: string) => `${ein.slice(0, 2)}-${ein.slice(2)}`;
 
 /** The 9 digits of an EIN typed with or without punctuation, or null when it isn't one. */
