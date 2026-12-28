@@ -8,7 +8,7 @@
 
 **[CAPTURE: homepage, slow zoom on the hero figure]**
 
-> The State of California is holding sixteen point eight million dollars that belongs to nearly seven thousand nonprofits. Food pantries, rescue missions, clinics. Most of them have no idea. This is Owed to Good: a free site that tells them.
+> The State of California is holding about sixteen point nine million dollars that appears to match nearly seven thousand nonprofits. Food pantries, rescue missions, clinics. Most of them have no idea. This is Owed to Good: a free site that tells them.
 
 ### 2. The problem, one breath (0:20-0:45)
 
@@ -26,7 +26,7 @@
 
 **[CAPTURE: click "claim packet" on San Diego Rescue Mission's page; show the printable one-pager, then the print preview]**
 
-> One click prints a claim packet: every property, the documents the state needs, and the official claim link. The San Diego Rescue Mission's packet lists one thousand eight hundred eighty-three dollars and eighty-seven cents across six records, address-verified.
+> One click prints a claim packet: every property, the documents the state needs, and the official claim link. The San Diego Rescue Mission's packet lists one thousand eight hundred eighty-three dollars and eighty-seven cents in candidate matches across six records, one of them verified against the Mission's own IRS address.
 
 ### 5. The honesty beat (1:45-2:15)
 

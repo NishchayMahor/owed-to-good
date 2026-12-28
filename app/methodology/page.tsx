@@ -81,7 +81,7 @@ export default function MethodologyPage() {
       <h2>What this site is not</h2>
       <p>
         We are not the State of California, not an heir finder, and not a law firm. Nothing here is
-        legal advice. We never charge a fee, never file claims, and never contact property owners.
+        legal advice. We never charge a fee, never file claims, and never ask you for anything.
         The only place to verify a record and claim it is the State Controller’s official site:{" "}
         <a href={OFFICIAL_SITE} rel="noopener">
           claimit.ca.gov

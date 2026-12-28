@@ -5,7 +5,7 @@ export const OFFICIAL_SITE = "https://claimit.ca.gov";
 export const INDEPENDENCE_TEXT =
   "Owed to Good is independent and free. It is not affiliated with the State of California. " +
   "Claims are filed only at the official State Controller site. We never charge a fee, " +
-  "never file claims, and never contact property owners.";
+  "never file claims, and never ask you for anything.";
 
 export const HOLDER_LIKE_CAPTION =
   "This name also appears as a business that holds unclaimed funds for others, so some or all " +
