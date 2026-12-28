@@ -1,0 +1,125 @@
+import { describe, expect, it } from "vitest";
+import { aggregate } from "../src/aggregate";
+import { buildOrgIndex } from "../src/eobmf";
+import type { Match } from "../src/match";
+import type { EoOrg, ScoRecord } from "../src/types";
+
+function org(ein: string, name: string, ntee: string | null = "B20", city = "OAKLAND"): EoOrg {
+  return { ein, name, city, zip5: "94601", ntee, subsection: "03" };
+}
+
+async function* stream(orgs: EoOrg[]): AsyncIterable<EoOrg> {
+  yield* orgs;
+}
+
+const index = (...orgs: EoOrg[]) => buildOrgIndex(stream(orgs));
+
+function match(propertyId: string, ein: string, rec: Partial<ScoRecord> = {}, tier: 1 | 2 | 3 = 1): Match {
+  return {
+    propertyId,
+    ein,
+    tier,
+    rule: "test",
+    record: {
+      propertyId,
+      ownerName: `OWNER ${ein}`,
+      ownerAddress: null,
+      city: "Oakland",
+      zip5: "94601",
+      amount: 100,
+      shares: null,
+      propertyType: "",
+      holderName: "SOME BANK",
+      ...rec,
+    },
+  };
+}
+
+describe("aggregate", () => {
+  it("sums cash and shares per org, leaving share-only records out of dollars", async () => {
+    const idx = await index(org("1", "Alpha School"));
+    const { orgs, stats } = aggregate(
+      [
+        match("P1", "1", { amount: 0.1 }),
+        match("P2", "1", { amount: 0.2, shares: 5 }, 2),
+        match("P3", "1", { amount: null, shares: 10 }, 3),
+        match("P4", "1", { amount: 0, shares: 2.5 }, 3),
+      ],
+      idx,
+    );
+    expect(orgs).toEqual([
+      {
+        ein: "1",
+        name: "Alpha School",
+        city: "OAKLAND",
+        total: 0.3,
+        shareCount: 17.5,
+        matchCount: 4,
+        tiers: { 1: 1, 2: 1, 3: 2 },
+        holderLike: false,
+      },
+    ]);
+    expect(stats).toEqual({ totalDollars: 0.3, orgCount: 1, byCity: { OAKLAND: 0.3 }, byNtee: { B: 0.3 } });
+  });
+
+  it("counts a co-owned propertyId once per org, first seen winning", async () => {
+    const idx = await index(org("1", "Alpha School"));
+    const { orgs, stats } = aggregate(
+      [match("P1", "1", { shares: 3 }, 2), match("P1", "1", { shares: 3, ownerName: "CO OWNER" }, 1)],
+      idx,
+    );
+    expect(orgs[0]).toMatchObject({ total: 100, shareCount: 3, matchCount: 1, tiers: { 1: 0, 2: 1, 3: 0 } });
+    expect(stats.totalDollars).toBe(100);
+  });
+
+  it("counts a propertyId in each of two different orgs", async () => {
+    const idx = await index(org("1", "Alpha School"), org("2", "Beta School"));
+    const { orgs, stats } = aggregate([match("P1", "1"), match("P1", "2")], idx);
+    expect(orgs.map((o) => o.total)).toEqual([100, 100]);
+    expect(stats.totalDollars).toBe(200);
+  });
+
+  it("flags an org whose owner name is a holder elsewhere and keeps its dollars out of stats", async () => {
+    const idx = await index(org("1", "Acme Gas", "K30"), org("2", "Beta School"));
+    const { orgs, stats } = aggregate(
+      [
+        match("P1", "1", { ownerName: "Acme Gas Inc", amount: 5000, city: "Fresno" }),
+        match("P2", "2", { holderName: "ACME GAS, LLC", amount: 40 }),
+      ],
+      idx,
+    );
+    expect(orgs.map((o) => [o.ein, o.total, o.holderLike])).toEqual([
+      ["1", 5000, true],
+      ["2", 40, false],
+    ]);
+    expect(stats).toEqual({ totalDollars: 40, orgCount: 2, byCity: { OAKLAND: 40 }, byNtee: { B: 40 } });
+  });
+
+  it("groups dollars by record city and NTEE major group, in sorted key order", async () => {
+    const idx = await index(org("1", "Alpha School", "P20"), org("2", "Beta School", null));
+    const { stats } = aggregate(
+      [
+        match("P1", "1", { city: "Zamora", amount: 1 }),
+        match("P2", "1", { city: " albany ", amount: 2 }),
+        match("P3", "2", { city: null, amount: 4 }),
+        match("P4", "2", { city: "ALBANY", amount: 8 }),
+      ],
+      idx,
+    );
+    expect(Object.entries(stats.byCity)).toEqual([
+      ["ALBANY", 10],
+      ["UNKNOWN", 4],
+      ["ZAMORA", 1],
+    ]);
+    expect(Object.entries(stats.byNtee)).toEqual([
+      ["?", 12],
+      ["P", 3],
+    ]);
+  });
+
+  it("sorts orgs by total descending, then EIN ascending", async () => {
+    const idx = await index(org("3", "C"), org("1", "A"), org("2", "B"));
+    const { orgs } = aggregate([match("P1", "3"), match("P2", "2", { amount: 500 }), match("P3", "1")], idx);
+    expect(orgs.map((o) => o.ein)).toEqual(["2", "1", "3"]);
+  });
+});
