@@ -40,7 +40,7 @@
 
 > Built on AWS Amplify, scaffolded with the AWS Agent Toolkit Amplify skill, running cost roughly zero, free forever, no accounts, no fees. The money is already theirs. Owed to Good just tells them where it is. Link below.
 
-**[END CARD: <FINAL_URL> and the repo URL, white on dark, 5 seconds]**
+**[END CARD: https://owed-to-good.amplify.app and the repo URL, white on dark, 5 seconds]**
 
 ---
 
@@ -51,7 +51,7 @@
 
 Owed to Good finds the unclaimed money California is holding for its nonprofits: $16.8 million in strong and probable matches for 6,947 organizations, matched from 15.3 million public state records against the IRS exempt-organization list. Free forever, no accounts, no fees, not affiliated with the State of California. Every match shows the official record and links the state's own claim page. Built for the AWS Amplify Your Ideas hackathon (Social Good) on AWS Amplify Gen 3, scaffolded with the AWS Agent Toolkit Amplify skill. Running cost: about $0.
 
-App: <FINAL_URL>
+App: https://owed-to-good.amplify.app
 Repo: <REPO_URL>
 ```
 
