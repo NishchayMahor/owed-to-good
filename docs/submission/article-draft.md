@@ -20,7 +20,7 @@ Some ground rules are built into every page. The site is not affiliated with the
 
 ## How it works
 
-A local pipeline streams the Controller's published CSVs (15,302,298 property records) against the IRS exempt-organization file for California and matches them in three tiers: Tier 1 needs an exact normalized name plus an address-grade tie, Tier 2 is an exact name with weaker corroboration, and Tier 3 is labeled "verify yourself" and treated that way in every headline. Then we checked our own work by hand: 24 randomly selected matches verified against the state's official records. Tier 1 scored zero wrong out of 12. The hand-check also proved two Tier 2 match paths too weak, so we demoted 1,051 matches to "verify yourself" and our headline number shrank by about $1.5 million. I consider that a feature. The full hand-check table is in the repo.
+A local pipeline streams the Controller's published CSVs (15,302,298 property records) against the IRS exempt-organization file for California and matches them in three tiers: Tier 1 needs an exact normalized name plus an address-grade tie, Tier 2 is an exact name with weaker corroboration, and Tier 3 is labeled "verify yourself" and treated that way in every headline. Then we checked our own work by hand: 24 randomly selected matches verified against the state's official records. Tier 1 scored zero wrong out of 12. The hand-check also proved two Tier 2 match paths too weak, so we demoted 1,051 matches to "verify yourself" and our headline number shrank by about $1.5 million. I consider that a feature. The same discipline runs through the plumbing: a hand-labeled golden fixture gates every matcher change (a demotion cannot ship if precision drops), and the database publisher refuses to commit a run that would wipe or shrink the live tables, so a corrupted weekly file cannot destroy the site. The full hand-check table is in the repo.
 
 ## What it found
 
@@ -34,7 +34,7 @@ I scaffolded the app with the AWS Agent Toolkit's Amplify skill; the install and
 
 ## What's next
 
-California first, because California publishes everything. The pipeline is one portable module, so the next state that publishes bulk records gets the same treatment. Nearer term: hand the packets to the San Diego pantries, watch the first real claim go through, and publish what happens, honestly, either way.
+California first, because California publishes everything. The pipeline is one portable module, so the next state that publishes bulk records gets the same treatment, and the end state is nationwide coverage with continuous monitoring: every week, newly reported funds matched and surfaced before anyone has to go looking. From there the same engine extends naturally to claim-tracking dashboards and richer claim-packet automation for the organizations that need the most hand-holding. Nearer term: hand the packets to the San Diego pantries, watch the first real claim go through, and publish what happens, honestly, either way.
 
 App: https://owed-to-good.amplify.app
 Repo: <REPO_URL> (MIT)
