@@ -1,6 +1,12 @@
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
-import { BackendSource, FileSource, strongOrgCount } from "@/app/lib/data";
+import {
+  BackendSource,
+  createDataSource,
+  FileSource,
+  strongOrgCount,
+  type BackendClient,
+} from "@/app/lib/data";
 import { einDigits } from "@/app/lib/format";
 
 const fixtures = join(__dirname, "fixtures");
@@ -62,12 +68,122 @@ describe("einDigits", () => {
   });
 });
 
+describe("createDataSource", () => {
+  const url = "https://backend.example.com";
+
+  test("reads files when OTG_DATA_DIR is set, even with a backend present", () => {
+    expect(createDataSource({ OTG_DATA_DIR: fixtures })).toBeInstanceOf(FileSource);
+    expect(createDataSource({ OTG_DATA_DIR: fixtures, AMPLIFY_BACKEND_URL: url })).toBeInstanceOf(FileSource);
+  });
+
+  test("reads the backend when AMPLIFY_BACKEND_URL is set and OTG_DATA_DIR is not", () => {
+    expect(createDataSource({ AMPLIFY_BACKEND_URL: url })).toBeInstanceOf(BackendSource);
+  });
+
+  test("says what is missing when neither is set", () => {
+    expect(() => createDataSource({})).toThrow(/OTG_DATA_DIR.*AMPLIFY_BACKEND_URL/);
+  });
+});
+
+type Row = Record<string, unknown>;
+
+/** A stand-in for the SDK client: eq, order and range over in-memory tables, at most 1,000 rows a read. */
+function fakeClient(tables: Record<string, Row[]>) {
+  const reads: string[] = [];
+  let failure: string | undefined;
+  const client = {
+    from(table: string) {
+      let rows = [...tables[table]];
+      let one = false;
+      const builder = {
+        select: () => builder,
+        eq(column: string, value: unknown) {
+          rows = rows.filter((r) => r[column] === value);
+          return builder;
+        },
+        order(column: string) {
+          rows.sort((a, b) => String(a[column]).localeCompare(String(b[column])));
+          return builder;
+        },
+        range(from: number, to: number) {
+          rows = rows.slice(from, to + 1);
+          return builder;
+        },
+        maybeSingle() {
+          one = true;
+          return builder;
+        },
+        then(resolve: (result: { data: unknown; error: { message: string } | null }) => void) {
+          reads.push(table);
+          const error = failure ? { message: failure } : null;
+          failure = undefined;
+          const page = rows.slice(0, 1000);
+          resolve({ data: error ? null : one ? (page[0] ?? null) : page, error });
+        },
+      };
+      return builder;
+    },
+  };
+  return { client: client as unknown as BackendClient, reads, failNext: (message: string) => (failure = message) };
+}
+
+const orgRow = (ein: string): Row => ({
+  ein, name: `Org ${ein}`, name_norm: `ORG ${ein}`, city: "OAKLAND", total: 12.5, share_count: 0,
+  match_count: 1, tier1_count: 0, tier2_count: 1, tier3_count: 0, holder_like: false,
+});
+
 describe("BackendSource", () => {
-  test("throws until the Gen 3 backend is deployed", async () => {
-    const source = new BackendSource();
-    await expect(source.getStats()).rejects.toThrow(/backend not deployed/);
-    await expect(source.getOrg("200103575")).rejects.toThrow(/backend not deployed/);
-    await expect(source.getMatches("200103575")).rejects.toThrow(/backend not deployed/);
-    await expect(source.listOrgs()).rejects.toThrow(/backend not deployed/);
+  const eins = Array.from({ length: 2500 }, (_, i) => String(i).padStart(9, "0"));
+  const tables = {
+    org: eins.map(orgRow),
+    match: [
+      {
+        property_id: "P1", ein: eins[0], tier: 2, rule: "Exact name and city match", owner_name: "ORG",
+        owner_address: null, city: "OAKLAND", zip5: "94601", amount: 12.5, shares: null,
+        property_type: "", holder_name: "SOME BANK",
+      },
+    ],
+    stat: [
+      {
+        id: 1, total_dollars: 12.5, org_count: 1, holder_like_count: 0, by_city: { OAKLAND: 12.5 },
+        by_ntee: { B: 12.5 }, dollars_by_tier: { "1": 0, "2": 12.5, "3": 0 },
+      },
+    ],
+  };
+
+  test("pages past the 1,000-row limit and caches the list", async () => {
+    const { client, reads } = fakeClient(tables);
+    const source = new BackendSource(() => client);
+    expect(await source.listOrgs()).toHaveLength(2500);
+    expect(await source.listOrgs()).toHaveLength(2500);
+    expect(reads).toEqual(["org", "org", "org"]);
+  });
+
+  test("maps rows to the shapes the pages use", async () => {
+    const source = new BackendSource(() => fakeClient(tables).client);
+    expect(await source.getOrg(eins[0])).toEqual({
+      ein: eins[0], name: `Org ${eins[0]}`, nameNorm: `ORG ${eins[0]}`, city: "OAKLAND", total: 12.5,
+      shareCount: 0, matchCount: 1, tiers: { 1: 0, 2: 1, 3: 0 }, holderLike: false,
+    });
+    expect(await source.getOrg("999999999")).toBeNull();
+    expect(await source.getMatches(eins[0])).toEqual([
+      {
+        propertyId: "P1", ein: eins[0], tier: 2, rule: "Exact name and city match", ownerName: "ORG",
+        ownerAddress: null, city: "OAKLAND", zip5: "94601", amount: 12.5, shares: null,
+        propertyType: "", holderName: "SOME BANK",
+      },
+    ]);
+    expect(await source.getStats()).toEqual({
+      totalDollars: 12.5, orgCount: 1, holderLikeCount: 0, byCity: { OAKLAND: 12.5 },
+      byNtee: { B: 12.5 }, dollarsByTier: { 1: 0, 2: 12.5, 3: 0 },
+    });
+  });
+
+  test("throws on a failed read and does not cache the failure", async () => {
+    const { client, failNext } = fakeClient(tables);
+    const source = new BackendSource(() => client);
+    failNext("boom");
+    await expect(source.listOrgs()).rejects.toThrow(/boom/);
+    expect(await source.listOrgs()).toHaveLength(2500);
   });
 });
