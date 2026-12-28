@@ -31,6 +31,14 @@ export type OrgIndexEntry = {
   holderLike: boolean;
 };
 
+/**
+ * How many orgs the strong + probable (Tier 1 + 2) dollars belong to: orgs with at least one
+ * Tier 1 or Tier 2 match, holder-like ones excluded. Tier-3-only orgs are leads, not this count.
+ */
+export function strongOrgCount(orgs: OrgRow[]): number {
+  return orgs.filter((o) => !o.holderLike && o.tiers[1] + o.tiers[2] > 0).length;
+}
+
 export function toOrgIndex(orgs: OrgRow[]): OrgIndexEntry[] {
   return orgs.map(({ ein, name, city, total, matchCount, holderLike }) => ({
     ein,
@@ -42,6 +50,10 @@ export function toOrgIndex(orgs: OrgRow[]): OrgIndexEntry[] {
   }));
 }
 
+/**
+ * Caches live for the process: a weekly data swap in OTG_DATA_DIR needs a redeploy/restart
+ * to be picked up. A failed read is not cached — the next request retries.
+ */
 export class FileSource implements DataSource {
   private orgs?: Promise<Map<string, OrgRow>>;
   private matches?: Promise<Map<string, MatchRow[]>>;
@@ -54,27 +66,38 @@ export class FileSource implements DataSource {
   }
 
   private orgMap(): Promise<Map<string, OrgRow>> {
-    this.orgs ??= this.read<OrgRow[]>("orgs.json").then(
-      (rows) => new Map(rows.map((row) => [row.ein, row])),
-    );
+    this.orgs ??= this.read<OrgRow[]>("orgs.json")
+      .then((rows) => new Map(rows.map((row) => [row.ein, row])))
+      .catch((error) => {
+        this.orgs = undefined;
+        throw error;
+      });
     return this.orgs;
   }
 
   private matchMap(): Promise<Map<string, MatchRow[]>> {
-    this.matches ??= this.read<MatchRow[]>("matches.json").then((rows) => {
-      const byEin = new Map<string, MatchRow[]>();
-      for (const row of rows) {
-        const list = byEin.get(row.ein);
-        if (list) list.push(row);
-        else byEin.set(row.ein, [row]);
-      }
-      return byEin;
-    });
+    this.matches ??= this.read<MatchRow[]>("matches.json")
+      .then((rows) => {
+        const byEin = new Map<string, MatchRow[]>();
+        for (const row of rows) {
+          const list = byEin.get(row.ein);
+          if (list) list.push(row);
+          else byEin.set(row.ein, [row]);
+        }
+        return byEin;
+      })
+      .catch((error) => {
+        this.matches = undefined;
+        throw error;
+      });
     return this.matches;
   }
 
   getStats(): Promise<Stats> {
-    this.stats ??= this.read<Stats>("stats.json");
+    this.stats ??= this.read<Stats>("stats.json").catch((error) => {
+      this.stats = undefined;
+      throw error;
+    });
     return this.stats;
   }
 

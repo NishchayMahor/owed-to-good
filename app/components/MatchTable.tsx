@@ -5,7 +5,7 @@
  * matched it, and the official claim link. Items under $100 sit behind a toggle (securities
  * stay visible — we never guess their dollar value); long lists paginate.
  */
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import type { MatchRow } from "@/app/lib/data";
 import { count, money, OFFICIAL_SITE, TIER_LABELS } from "@/app/lib/format";
 
@@ -20,6 +20,36 @@ function amountText(m: MatchRow): string {
     return m.amount ? `${money(m.amount)} + ${shares}` : shares;
   }
   return m.amount ? money(m.amount) : "Value not listed";
+}
+
+type PagerProps = { current: number; pages: number; setPage: (page: number) => void };
+
+/** When a step lands on a boundary, focus moves to the opposite button so it is never dropped
+ *  on a control that just became disabled. */
+function Pager({ current, pages, setPage }: PagerProps) {
+  const prev = useRef<HTMLButtonElement>(null);
+  const next = useRef<HTMLButtonElement>(null);
+  const go = (page: number) => {
+    setPage(page);
+    if (page === 0) next.current?.focus();
+    if (page === pages - 1) prev.current?.focus();
+  };
+  return (
+    <nav className="pager" aria-label="Match pages">
+      <button ref={prev} type="button" onClick={() => go(current - 1)} disabled={current === 0}>
+        ← Previous
+      </button>
+      <span aria-live="polite">{`Page ${current + 1} of ${pages}`}</span>
+      <button
+        ref={next}
+        type="button"
+        onClick={() => go(current + 1)}
+        disabled={current === pages - 1}
+      >
+        Next →
+      </button>
+    </nav>
+  );
 }
 
 export default function MatchTable({ matches }: { matches: MatchRow[] }) {
@@ -37,18 +67,7 @@ export default function MatchTable({ matches }: { matches: MatchRow[] }) {
   const current = Math.min(page, pages - 1);
   const slice = visible.slice(current * PAGE_SIZE, (current + 1) * PAGE_SIZE);
 
-  const pager =
-    pages > 1 ? (
-      <nav className="pager" aria-label="Match pages">
-        <button type="button" onClick={() => setPage(current - 1)} disabled={current === 0}>
-          ← Previous
-        </button>
-        <span aria-live="polite">{`Page ${current + 1} of ${pages}`}</span>
-        <button type="button" onClick={() => setPage(current + 1)} disabled={current === pages - 1}>
-          Next →
-        </button>
-      </nav>
-    ) : null;
+  const pager = pages > 1 ? <Pager current={current} pages={pages} setPage={setPage} /> : null;
 
   return (
     <div className="matches">

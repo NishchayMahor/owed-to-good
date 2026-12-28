@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getDataSource } from "@/app/lib/data";
+import { getDataSource, strongOrgCount } from "@/app/lib/data";
 import { count, formatEin, money, money0, TIER_LABELS } from "@/app/lib/format";
 import { nteeLabel } from "@/app/lib/ntee";
 
@@ -56,8 +56,9 @@ export default async function StatsPage() {
         <h1>The numbers</h1>
         <p>
           <strong>{money0(strong)}</strong> in strong and probable matches for{" "}
-          {count(stats.orgCount)} California nonprofits, with another{" "}
-          {money0(stats.dollarsByTier[3])} in possible matches to verify. {count(stats.holderLikeCount)}{" "}
+          {count(strongOrgCount(orgs))} California nonprofits, with another{" "}
+          {money0(stats.dollarsByTier[3])} in possible matches to verify —{" "}
+          {count(stats.orgCount)} organizations in all. {count(stats.holderLikeCount)}{" "}
           further organizations are flagged holder-like and excluded from every total here.{" "}
           <Link href="/methodology">How we match and what we exclude →</Link>
         </p>

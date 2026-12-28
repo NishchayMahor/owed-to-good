@@ -7,7 +7,14 @@
  */
 import { useCallback, useMemo, useRef, useState } from "react";
 import type { OrgIndexEntry } from "@/app/lib/data";
-import { count, einDigits, formatEin, money, OFFICIAL_SITE } from "@/app/lib/format";
+import {
+  count,
+  einDigits,
+  formatEin,
+  HOLDER_LIKE_CAPTION,
+  money,
+  OFFICIAL_SITE,
+} from "@/app/lib/format";
 
 const MAX_RESULTS = 20;
 
@@ -24,6 +31,7 @@ export default function Search({ index }: Props) {
   const load = useCallback(() => {
     if (index || fetched || loading.current) return;
     loading.current = true;
+    setFailed(false);
     fetch("/api/orgs")
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
       .then((rows: OrgIndexEntry[]) => setFetched(rows))
@@ -64,6 +72,11 @@ export default function Search({ index }: Props) {
           setQuery(event.target.value);
         }}
       />
+      {query.trim().length > 0 && orgs === null && !failed && (
+        <p className="search-note" role="status">
+          Loading the organization list…
+        </p>
+      )}
       {failed && (
         <p className="search-note" role="alert">
           The organization list could not be loaded. Try again, or search the{" "}
@@ -85,12 +98,7 @@ export default function Search({ index }: Props) {
                 </span>
                 <span className="search-hit-amount">{money(org.total)}</span>
               </a>
-              {org.holderLike && (
-                <p className="search-hit-caution">
-                  This name also appears as a business that holds unclaimed funds for others —
-                  excluded from our totals.
-                </p>
-              )}
+              {org.holderLike && <p className="search-hit-caution">{HOLDER_LIKE_CAPTION}</p>}
             </li>
           ))}
         </ul>

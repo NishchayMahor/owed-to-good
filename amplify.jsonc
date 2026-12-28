@@ -2,7 +2,13 @@
   // AWS Amplify Gen 3. `aws amplifygen3 create` and `deploy` run after `aws login`.
   "name": "owed-to-good",
   // Turns on the managed Postgres backend; a deploy applies migrations/.
-  "backend": {},
+  // A written auth block replaces the defaults whole: with no emailAndPassword, sign-up and sign-in
+  // are off. The site has no accounts.
+  "backend": {
+    "auth": {
+      "appName": "Owed to Good"
+    }
+  },
   "deploy": {
     "install": "npm ci",
     "build": "npx @aws-amplifygen3/adapter-nextjs",

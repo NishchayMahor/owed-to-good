@@ -1,6 +1,7 @@
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
-import { BackendSource, FileSource } from "@/app/lib/data";
+import { BackendSource, FileSource, strongOrgCount } from "@/app/lib/data";
+import { einDigits } from "@/app/lib/format";
 
 const fixtures = join(__dirname, "fixtures");
 
@@ -37,10 +38,27 @@ describe("FileSource", () => {
     }
   });
 
+  test("strongOrgCount counts only non-holder-like orgs with a Tier 1 or 2 match", async () => {
+    const orgs = await source.listOrgs();
+    // Fixtures: 7 orgs; PILGRIM BAPTIST CHURCH and GOOD SHEPHERD CHURCH are Tier-3-only,
+    // TRUST FOR PUBLIC LAND is holder-like (despite 8 Tier 1/2 matches) — 4 remain.
+    expect(strongOrgCount(orgs)).toBe(4);
+  });
+
   test("listOrgs returns the whole org list", async () => {
     const orgs = await source.listOrgs();
     expect(orgs).toHaveLength(7);
     expect(orgs.some((o) => o.holderLike)).toBe(true);
+  });
+});
+
+describe("einDigits", () => {
+  test("accepts an EIN with or without punctuation, rejects non-EINs", () => {
+    expect(einDigits("20-0103575")).toBe("200103575");
+    expect(einDigits("200103575")).toBe("200103575");
+    expect(einDigits("20 0103575")).toBe("200103575");
+    expect(einDigits("2001035")).toBeNull();
+    expect(einDigits("food pantry")).toBeNull();
   });
 });
 

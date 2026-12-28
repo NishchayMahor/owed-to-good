@@ -2,8 +2,9 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { afterEach, describe, expect, test } from "vitest";
+import { afterEach, describe, expect, test, vi } from "vitest";
 import { toOrgIndex } from "@/app/lib/data";
+import { HOLDER_LIKE_CAPTION } from "@/app/lib/format";
 import Search from "@/app/components/Search";
 
 const orgs = JSON.parse(readFileSync(join(__dirname, "fixtures", "orgs.json"), "utf8"));
@@ -44,10 +45,24 @@ describe("Search", () => {
     expect(official.getAttribute("href")).toContain("https://claimit.ca.gov");
   });
 
-  test("holder-like orgs stay searchable and carry a caution", () => {
+  test("holder-like orgs stay searchable and carry the caution verbatim", () => {
     render(<Search index={index} />);
     type("trust for public land");
     expect(screen.getByRole("link", { name: /TRUST FOR PUBLIC LAND/ })).toBeTruthy();
-    expect(screen.getByText(/also appears as a business/i)).toBeTruthy();
+    expect(screen.getByText(HOLDER_LIKE_CAPTION)).toBeTruthy();
+  });
+
+  test("shows a loading state while the index fetches", () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(() => new Promise(() => {})), // never settles
+    );
+    try {
+      render(<Search />);
+      type("gratitude");
+      expect(screen.getByRole("status").textContent).toMatch(/loading/i);
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });

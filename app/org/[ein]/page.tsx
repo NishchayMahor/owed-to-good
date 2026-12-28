@@ -6,6 +6,7 @@ import { getDataSource } from "@/app/lib/data";
 import {
   count,
   DOCUMENTS_CHECKLIST,
+  einDigits,
   formatEin,
   HOLDER_LIKE_CAPTION,
   money,
@@ -17,15 +18,20 @@ export const dynamic = "force-dynamic";
 
 type Props = { params: Promise<{ ein: string }> };
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+/** Accepts the EIN as typed anywhere in the UI (20-0103575 or 200103575); canonical URLs stay raw digits. */
+async function paramEin(params: Props["params"]): Promise<string> {
   const { ein } = await params;
-  const org = await getDataSource().getOrg(ein);
+  return einDigits(decodeURIComponent(ein)) ?? ein;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const org = await getDataSource().getOrg(await paramEin(params));
   return { title: org ? `${org.name} — Owed to Good` : "Organization not found — Owed to Good" };
 }
 
 export default async function OrgPage({ params }: Props) {
-  const { ein } = await params;
   const source = getDataSource();
+  const ein = await paramEin(params);
   const org = await source.getOrg(ein);
   if (!org) notFound();
   const matches = await source.getMatches(ein);

@@ -1,13 +1,15 @@
 import Link from "next/link";
 import Search from "@/app/components/Search";
-import { getDataSource } from "@/app/lib/data";
+import { getDataSource, strongOrgCount } from "@/app/lib/data";
 import { count, money0, OFFICIAL_SITE } from "@/app/lib/format";
 
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
-  const stats = await getDataSource().getStats();
+  const source = getDataSource();
+  const [stats, orgs] = await Promise.all([source.getStats(), source.listOrgs()]);
   const strong = stats.dollarsByTier[1] + stats.dollarsByTier[2];
+  const strongOrgs = strongOrgCount(orgs);
   const possible = stats.dollarsByTier[3];
 
   return (
@@ -16,8 +18,9 @@ export default async function Home() {
         <p className="hero-kicker">California is holding money that belongs to nonprofits.</p>
         <h1 className="hero-number">{money0(strong)}</h1>
         <p className="hero-sub">
-          found for {count(stats.orgCount)} California nonprofits in strong and probable matches —
-          plus {money0(possible)} in possible matches to verify yourself.
+          found for {count(strongOrgs)} California nonprofits in strong and probable matches —
+          plus {money0(possible)} in possible matches, across{" "}
+          {count(stats.orgCount)} organizations in all, to verify yourself.
         </p>
         <Search />
         <p className="hero-how">

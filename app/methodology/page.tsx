@@ -24,8 +24,12 @@ export default function MethodologyPage() {
         </dd>
         <dt className="tier tier-2">{TIER_LABELS[2]}</dt>
         <dd>
-          The name matches exactly and is distinctive enough to belong to one organization
-          statewide, but the record carries no address agreement to corroborate it.
+          The name matches exactly but one leg of the strong case is missing. Either the name is
+          distinctive enough to belong to one organization statewide while the record carries no
+          address agreement to corroborate it, or the name and city agree but the name itself
+          gives us less to go on — it is short, it only matched after trimming a suffix like
+          “INC”, or it is a congregation-style name that repeats across chapters. Each match’s
+          evidence sentence says which case it is.
         </dd>
         <dt className="tier tier-3">{TIER_LABELS[3]}</dt>
         <dd>

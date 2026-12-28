@@ -74,4 +74,17 @@ describe("MatchTable", () => {
     expect(screen.queryByText("PROP-000")).toBeNull();
     expect(screen.getByText("PROP-050")).toBeTruthy();
   });
+
+  test("reaching the last page moves focus off the now-disabled Next button", () => {
+    const matches = Array.from({ length: 120 }, (_, i) =>
+      synthetic({ propertyId: `PROP-${String(i).padStart(3, "0")}`, amount: 1000 - i }),
+    );
+    render(<MatchTable matches={matches} />);
+    const next = screen.getAllByRole("button", { name: /next/i })[0];
+    fireEvent.click(next);
+    fireEvent.click(next); // lands on page 3 of 3; Next becomes disabled
+    expect((next as HTMLButtonElement).disabled).toBe(true);
+    const prev = screen.getAllByRole("button", { name: /previous/i })[0];
+    expect(document.activeElement).toBe(prev);
+  });
 });
