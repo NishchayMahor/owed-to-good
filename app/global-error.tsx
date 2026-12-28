@@ -8,7 +8,7 @@ export default function GlobalError({ retry }: { retry: () => void }) {
   return (
     <html lang="en">
       <body>
-        <title>Something went wrong — Owed to Good</title>
+        <title>Something went wrong · Owed to Good</title>
         <Banner />
         <main className="error-state">
           <h1>Something went wrong</h1>

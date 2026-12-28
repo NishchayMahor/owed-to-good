@@ -65,7 +65,7 @@ export default async function OrgPage({ params }: Props) {
 
       <section className="claim-how">
         <div>
-          <h2>How to claim — free, at the official site</h2>
+          <h2>How to claim, free, at the official site</h2>
           <p>
             Search each property ID at{" "}
             <a href={OFFICIAL_SITE} rel="noopener">

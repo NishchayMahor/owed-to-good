@@ -105,11 +105,12 @@ export default function Search({ index }: Props) {
       )}
       {searched && !failed && results.length === 0 && (
         <p className="search-note">
-          No match in our data. That doesn’t settle it — search the{" "}
+          No match in our data. That doesn’t settle it: we list only nonprofit matches, from
+          the state’s bulk files that start at $100. Search the{" "}
           <a href={OFFICIAL_SITE} rel="noopener">
             official state site, claimit.ca.gov
-          </a>{" "}
-          yourself; it holds every record, ours only the nonprofit matches.
+          </a>
+          , yourself; it holds every record.
         </p>
       )}
     </div>

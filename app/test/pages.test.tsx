@@ -20,7 +20,7 @@ test.each([
 ])("the %s says how much of the bold total is still unverified", async (_, Page) => {
   const mixed = render(await Page(of("200103575")));
   expect(mixed.container.textContent).toMatch(
-    /of which \$[\d,]+\.\d\d is in possible matches — verify yourself/,
+    /of which \$[\d,]+\.\d\d is in possible matches to verify yourself/,
   );
   cleanup();
   const strong = render(await Page(of("010551364")));
@@ -54,4 +54,13 @@ test("the packet table scrolls inside its own box on narrow screens", async () =
   const box = getByRole("region", { name: "Matched properties table" });
   expect(box.className).toBe("table-scroll");
   expect(box.querySelector("table.packet-table")).not.toBeNull();
+});
+
+test.each([
+  ["org page", () => OrgPage(of("200103575"))],
+  ["claim packet", () => PacketPage(of("200103575"))],
+  ["stats page", () => StatsPage()],
+])("the %s renders no em dashes", async (_, page) => {
+  const { container } = render(await page());
+  expect(container.textContent).not.toContain("\u2014");
 });

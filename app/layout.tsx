@@ -10,8 +10,8 @@ export const metadata: Metadata = {
   // Social previews need absolute image URLs.
   metadataBase: new URL("https://owed-to-good.amplify.app"),
   title: {
-    default: "Owed to Good — unclaimed money for California nonprofits",
-    template: "%s — Owed to Good",
+    default: "Owed to Good: unclaimed money for California nonprofits",
+    template: "%s · Owed to Good",
   },
   description,
   openGraph: { type: "website", siteName: "Owed to Good", locale: "en_US" },
@@ -39,7 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <footer className="site-footer">
           <p>
             California only. Built from the State Controller’s public unclaimed-property files and
-            the IRS exempt-organization list. No accounts, no tracking, no fees — ever.
+            the IRS exempt-organization list. No accounts, no tracking, no fees, ever.
           </p>
           <p>
             Not legal advice. Claims are filed only at{" "}

@@ -17,8 +17,8 @@ test("the site metadata drives the social preview", () => {
     "Free lookup: is the State of California holding unclaimed money for your nonprofit? Official records behind every match.";
   expect(metadata.description).toBe(description);
   expect(metadata.title).toEqual({
-    default: "Owed to Good — unclaimed money for California nonprofits",
-    template: "%s — Owed to Good",
+    default: "Owed to Good: unclaimed money for California nonprofits",
+    template: "%s · Owed to Good",
   });
   expect(String(metadata.metadataBase)).toBe("https://owed-to-good.amplify.app/");
   expect(metadata.openGraph).toMatchObject({ type: "website", siteName: "Owed to Good" });
@@ -33,6 +33,6 @@ test("page titles leave the site name to the template, so it appears once", asyn
   expect((await orgMetadata(of("000000000"))).title).toBe("Organization not found");
   // The packet title never carried the site name; absolute keeps it that way.
   expect((await packetMetadata(of("010551364"))).title).toEqual({
-    absolute: expect.stringMatching(/^Claim packet — (?!Owed)/),
+    absolute: expect.stringMatching(/^Claim packet for (?!Owed)/),
   });
 });

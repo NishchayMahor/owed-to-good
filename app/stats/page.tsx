@@ -57,7 +57,7 @@ export default async function StatsPage() {
         <p>
           <strong>{money0(strong)}</strong> in strong and probable matches for{" "}
           {count(strongOrgCount(orgs))} California nonprofits, with another{" "}
-          {money0(stats.dollarsByTier[3])} in possible matches to verify —{" "}
+          {money0(stats.dollarsByTier[3])} in possible matches to verify.{" "}
           {count(stats.orgCount)} organizations in all. {count(stats.holderLikeCount)}{" "}
           further organizations are flagged holder-like and excluded from every total here.{" "}
           <Link href="/methodology">How we match and what we exclude →</Link>

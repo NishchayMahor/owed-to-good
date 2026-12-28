@@ -15,14 +15,14 @@ export const HOLDER_LIKE_CAPTION =
 export const DOCUMENTS_CHECKLIST = [
   "The organization’s IRS EIN letter (or other proof of its EIN)",
   "Proof of the organization’s address",
-  "ID of an authorized signer — an officer or director who can sign the claim",
+  "ID of an authorized signer: an officer or director who can sign the claim",
   "The property IDs below (the printable packet lists them all)",
 ];
 
 export const TIER_LABELS: Record<1 | 2 | 3, string> = {
   1: "Strong match",
-  2: "Probable match — check the details",
-  3: "Possible match — verify yourself",
+  2: "Probable match: check the details",
+  3: "Possible match: verify yourself",
 };
 
 const cents = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
@@ -55,7 +55,14 @@ export function possibleDollars(matches: { tier: 1 | 2 | 3; amount: number | nul
 
 /** Follows a per-organization total that includes Tier-3 dollars. */
 export const possibleNote = (dollars: number) =>
-  `of which ${money(dollars)} is in possible matches — verify yourself`;
+  `of which ${money(dollars)} is in possible matches to verify yourself`;
+
+/**
+ * A stored rule sentence with its em dashes punctuated for the site's house style. The words are
+ * the matcher's own; only the punctuation changes.
+ */
+export const ruleText = (rule: string) =>
+  rule.replace(/ \u2014 (?=verify yourself)/g, ": ").replace(/ \u2014 /g, "; ");
 
 export const formatEin = (ein: string) => `${ein.slice(0, 2)}-${ein.slice(2)}`;
 
