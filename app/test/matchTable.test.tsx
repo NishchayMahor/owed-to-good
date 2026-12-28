@@ -87,4 +87,21 @@ describe("MatchTable", () => {
     const prev = screen.getAllByRole("button", { name: /previous/i })[0];
     expect(document.activeElement).toBe(prev);
   });
+
+  test("with exactly 2 pages, focus survives both boundary steps", () => {
+    const matches = Array.from({ length: 60 }, (_, i) =>
+      synthetic({ propertyId: `PROP-${String(i).padStart(3, "0")}`, amount: 1000 - i }),
+    );
+    render(<MatchTable matches={matches} />);
+    const next = screen.getAllByRole("button", { name: /next/i })[0] as HTMLButtonElement;
+    const prev = screen.getAllByRole("button", { name: /previous/i })[0] as HTMLButtonElement;
+
+    fireEvent.click(next); // → page 2 of 2: Next disables, focus must land on Previous
+    expect(next.disabled).toBe(true);
+    expect(document.activeElement).toBe(prev);
+
+    fireEvent.click(prev); // → page 1 of 2: Previous disables, focus must land on Next
+    expect(prev.disabled).toBe(true);
+    expect(document.activeElement).toBe(next);
+  });
 });

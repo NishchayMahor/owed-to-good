@@ -26,10 +26,11 @@ export default function MethodologyPage() {
         <dd>
           The name matches exactly but one leg of the strong case is missing. Either the name is
           distinctive enough to belong to one organization statewide while the record carries no
-          address agreement to corroborate it, or the name and city agree but the name itself
-          gives us less to go on — it is short, it only matched after trimming a suffix like
-          “INC”, or it is a congregation-style name that repeats across chapters. Each match’s
-          evidence sentence says which case it is.
+          address agreement to corroborate it; or the name is shared by several organizations and
+          the record’s city picks exactly one of them; or the name and city agree but the name
+          itself gives us less to go on — it is short, it only matched after trimming a suffix
+          like “INC”, or it is a congregation-style name that repeats across chapters. Each
+          match’s evidence sentence says which case it is.
         </dd>
         <dt className="tier tier-3">{TIER_LABELS[3]}</dt>
         <dd>
@@ -39,9 +40,10 @@ export default function MethodologyPage() {
         </dd>
       </dl>
       <p>
-        Names that map to more than one organization are never a strong or probable match. Each
-        match shows the exact sentence of the rule that fired — the same sentence our pipeline
-        recorded when it made the match.
+        A name shared by several organizations counts as a strong or probable match only when the
+        record’s address evidence — ZIP or city — picks exactly one of them; when nothing does,
+        it never rises above “possible”. Each match shows the exact sentence of the rule that
+        fired — the same sentence our pipeline recorded when it made the match.
       </p>
 
       <h2>How we checked ourselves</h2>

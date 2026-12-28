@@ -18,9 +18,9 @@ export default async function Home() {
         <p className="hero-kicker">California is holding money that belongs to nonprofits.</p>
         <h1 className="hero-number">{money0(strong)}</h1>
         <p className="hero-sub">
-          found for {count(strongOrgs)} California nonprofits in strong and probable matches —
-          plus {money0(possible)} in possible matches, across{" "}
-          {count(stats.orgCount)} organizations in all, to verify yourself.
+          found for {count(strongOrgs)} California nonprofits in strong and probable matches,
+          with another {money0(possible)} in possible matches to verify yourself —{" "}
+          {count(stats.orgCount)} organizations in all.
         </p>
         <Search />
         <p className="hero-how">

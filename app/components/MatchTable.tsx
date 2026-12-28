@@ -5,7 +5,7 @@
  * matched it, and the official claim link. Items under $100 sit behind a toggle (securities
  * stay visible — we never guess their dollar value); long lists paginate.
  */
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { MatchRow } from "@/app/lib/data";
 import { count, money, OFFICIAL_SITE, TIER_LABELS } from "@/app/lib/format";
 
@@ -29,10 +29,16 @@ type PagerProps = { current: number; pages: number; setPage: (page: number) => v
 function Pager({ current, pages, setPage }: PagerProps) {
   const prev = useRef<HTMLButtonElement>(null);
   const next = useRef<HTMLButtonElement>(null);
+  // Focus must move AFTER the re-render that disables the boundary button, or it is lost.
+  const pending = useRef<"prev" | "next" | null>(null);
+  useEffect(() => {
+    if (pending.current === "prev") prev.current?.focus();
+    if (pending.current === "next") next.current?.focus();
+    pending.current = null;
+  }, [current]);
   const go = (page: number) => {
+    pending.current = page === pages - 1 ? "prev" : page === 0 ? "next" : null;
     setPage(page);
-    if (page === 0) next.current?.focus();
-    if (page === pages - 1) prev.current?.focus();
   };
   return (
     <nav className="pager" aria-label="Match pages">
