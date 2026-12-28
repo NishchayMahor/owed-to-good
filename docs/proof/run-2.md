@@ -46,3 +46,5 @@ Deployment `cggicu3rzd` (commit `1bbb945`), https://preview-e4e3--owed-to-good.a
 | `/org/000000000` | 404 |
 
 Production has not been deployed.
+
+Hand-check completed 2026-12-28: see accuracy-table.md.
