@@ -55,6 +55,8 @@ npx tsx pipeline/src/run.ts --sco-dir "$DIR/sco" --eo "$DIR/irs/eo_ca.csv" --out
 unset OTG_DB_URI
 ```
 
+The comment at the top of the applied migration (`migrations/20261228000000_create_org_match_stat.sql`) says the pipeline writes as `service_role`. That is wrong: it writes as `amplify_admin` over a direct Postgres connection. An applied migration file is immutable, so the correction is recorded here.
+
 `OTG_DB_URI` contains a short-lived password. Keep it in that environment variable only: never paste it into a file, a command line or a chat. If it has expired, run the `export` line again.
 
 The publish is one transaction. Rows that changed are updated, rows that are gone from the new run are deleted, and visitors see the old data until it commits. The summary's `db` section shows how many rows were written.

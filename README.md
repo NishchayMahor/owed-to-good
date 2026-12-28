@@ -40,6 +40,8 @@ aws amplifygen3 deploy
 
 Currently operator-run; no scheduled compute, because Amplify Gen 3 has no scheduled functions. The refresh is a five-step [runbook](scripts/refresh.md) (`npm run refresh:help` prints it); only its publish step is one command.
 
+The comment at the top of the applied migration (`migrations/20261228000000_create_org_match_stat.sql`) says the pipeline writes as `service_role`. That is wrong: it writes as `amplify_admin` over a direct Postgres connection. An applied migration file is immutable, so the correction is recorded here.
+
 ## License
 
 [MIT](LICENSE)

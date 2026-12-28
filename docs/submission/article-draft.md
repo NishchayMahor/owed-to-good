@@ -24,7 +24,7 @@ A local pipeline streams the Controller's published CSVs (15,302,298 property re
 
 ## What it found
 
-$16,874,869 in strong and probable matches for 6,947 California nonprofits, and $24.5 million across 9,703 organizations when the verify-yourself tier is included. Real examples: the San Diego Rescue Mission is owed $1,884 across six records, address-verified against its IRS filing. The Fallbrook Food Pantry is owed $1,000. The Santee Food Bank is owed $287.22 on an exact IRS address match. Union Rescue Mission in Los Angeles: $9,051. The Merced County Food Bank: $5,731. No dollars have been recovered yet; the site went live during the contest window, and I am personally handing the first claim packets to San Diego pantries now.
+$16,874,869 in strong and probable matches for 6,947 California nonprofits, and $24.5 million across 9,703 organizations when the verify-yourself tier is included. Real examples: the San Diego Rescue Mission is owed $1,883.87 across six records, address-verified against its IRS filing. The Fallbrook Food Pantry is owed $1,000. The Santee Food Bank is owed $287.22 on an exact IRS address match. Union Rescue Mission in Los Angeles: $9,051. The Merced County Food Bank: $5,731. No dollars have been recovered yet; the site went live during the contest window, and I am personally handing the first claim packets to San Diego pantries now.
 
 ## Running cost
 
