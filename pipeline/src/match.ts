@@ -70,6 +70,23 @@ function congregationLike(norm: string): boolean {
   return tokens[0] === "ST" || tokens[0] === "SAINT" || tokens.some((t) => CONGREGATION_TOKENS.has(t));
 }
 
+/**
+ * The distinctiveness guard shared by every place-weak path (city-only agreement, statewide
+ * uniqueness): returns the traits that make a name too generic to carry such weak evidence, empty
+ * when the name is distinctive — at least 3 tokens, none of them restored by type-suffix
+ * stripping, and not congregation-style. Hand-verification (docs/proof/accuracy-table.md,
+ * 2026-12-28) confirmed non-distinctive Tier-2 matches wrong on both paths ("WORLD" + Los
+ * Angeles; NEW LIFE FULL GOSPEL CHURCH matched 400 miles away), so a non-empty result demotes
+ * to Tier 3.
+ */
+function weakNameTraits(norm: string, suffixInvolved: boolean): string[] {
+  const traits: string[] = [];
+  if (congregationLike(norm)) traits.push("a congregation-style name");
+  if (suffixInvolved) traits.push("suffix-trimmed");
+  if (norm.split(" ").length < 3) traits.push("short");
+  return traits;
+}
+
 function jaccard(a: Set<string>, b: Set<string>): number {
   let inter = 0;
   for (const t of a) if (b.has(t)) inter += 1;
@@ -151,33 +168,20 @@ function matchExact(
     // Same city without ZIP agreement: Tier 1 only for a statewide-unique name (PO-box ZIPs make
     // ZIP disagreement weak evidence; a shared name needs the stronger demotion to Tier 2).
     const picked = cityPicked[0].org;
-    const bothZips = realZip(rec.zip5) !== null && realZip(picked.zip5) !== null;
+    // City agreement cannot carry a non-distinctive name at all ("WORLD" in a city of 4M is not
+    // evidence; a big city holds many parishes of the same congregation name): Tier 3 caution.
+    const suffixInvolved = recStripped.length > 0 || cityPicked[0].strippedTypes.length > 0;
+    const traits = weakNameTraits(norm, suffixInvolved);
+    if (traits.length > 0) {
+      return found(
+        rec,
+        picked,
+        3,
+        `Exact name and city match, but the name is ${traits.join(" and ")} and city agreement alone cannot carry it \u2014 ${CAUTION}`,
+      );
+    }
     if (unique) {
-      // A big city holds many parishes of the same saint or congregation, so two actually
-      // different ZIPs inside one city are a real disagreement for such names.
-      if (bothZips && congregationLike(norm)) {
-        return found(
-          rec,
-          picked,
-          2,
-          "Exact name and city match, but the ZIPs differ and congregation names repeat across parishes",
-        );
-      }
-      // City agreement alone is Tier 1 only for a distinctive name: the same conditions as the
-      // no-place unique-statewide Tier 2 path ("WORLD" in Los Angeles is not a strong match).
-      const suffixInvolved = recStripped.length > 0 || cityPicked[0].strippedTypes.length > 0;
-      if (norm.split(" ").length < 3 || suffixInvolved || congregationLike(norm)) {
-        const traits: string[] = [];
-        if (congregationLike(norm)) traits.push("a congregation-style name");
-        if (suffixInvolved) traits.push("suffix-trimmed");
-        if (norm.split(" ").length < 3) traits.push("short");
-        return found(
-          rec,
-          picked,
-          2,
-          `Exact name and city match, but the name is ${traits.join(" and ")} \u2014 city agreement only`,
-        );
-      }
+      const bothZips = realZip(rec.zip5) !== null && realZip(picked.zip5) !== null;
       const rule = bothZips
         ? "Exact name and city match (ZIPs differ)"
         : realZip(rec.zip5) === null
@@ -193,12 +197,15 @@ function matchExact(
   if (!unique) return null;
   const only = ok[0];
   const suffixInvolved = recStripped.length > 0 || only.strippedTypes.length > 0;
-  const distinctive = norm.split(" ").length >= 3 && !suffixInvolved && !congregationLike(norm);
-  if (distinctive) return found(rec, only.org, 2, "Exact name, the only one statewide");
-  const reasons: string[] = [];
-  if (congregationLike(norm)) reasons.push("congregation names repeat across chapters");
-  if (suffixInvolved) reasons.push("the names agree only after suffix trimming");
-  if (norm.split(" ").length < 3) reasons.push("the name is short");
+  const weak = weakNameTraits(norm, suffixInvolved);
+  if (weak.length === 0) return found(rec, only.org, 2, "Exact name, the only one statewide");
+  const reasons = weak.map((t) =>
+    t === "a congregation-style name"
+      ? "congregation names repeat across chapters"
+      : t === "suffix-trimmed"
+        ? "the names agree only after suffix trimming"
+        : "the name is short",
+  );
   const place =
     realZip(rec.zip5) === null && normCity(rec.city) === null
       ? "the record has no address to corroborate"

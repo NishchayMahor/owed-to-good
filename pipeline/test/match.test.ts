@@ -55,16 +55,17 @@ describe("matchRecord Tier 1", () => {
     expect(m).toMatchObject({ ein: "000000001", tier: 2 });
   });
 
-  it("demotes city-only agreement to Tier 2 for a short or suffix-trimmed unique name", async () => {
-    // Real-data shape: owner "WORLD" in Los Angeles earned Tier 1 by city alone against "WORLD INC".
+  it("demotes city-only agreement to Tier 3 for a short or suffix-trimmed unique name", async () => {
+    // Hand-check confirmed wrong at Tier 2 (property 982059546): owner "WORLD" in Los Angeles
+    // matched WORLD INC by city alone — a one-word name plus a 4M-person city is not evidence.
     const i = await index(org("000000001", "WORLD INC", "90047", "LOS ANGELES"));
     const m = matchRecord(rec("WORLD", "90007", "LOS ANGELES"), i);
-    expect(m).toMatchObject({ ein: "000000001", tier: 2 });
-    expect(m?.rule).toContain("city agreement only");
+    expect(m).toMatchObject({ ein: "000000001", tier: 3 });
+    expect(m?.rule).toContain("verify yourself");
 
     const trimmed = await index(org("000000002", "GOLDEN GATE RELIEF FUND CORP", "94110", "SAN FRANCISCO"));
     const t = matchRecord(rec("GOLDEN GATE RELIEF FUND", "94105", "SAN FRANCISCO"), trimmed);
-    expect(t).toMatchObject({ ein: "000000002", tier: 2 });
+    expect(t).toMatchObject({ ein: "000000002", tier: 3 });
     expect(t?.rule).toContain("suffix-trimmed");
 
     // A distinctive (>= 3 tokens, unstripped) unique name keeps city-only Tier 1.
@@ -72,10 +73,10 @@ describe("matchRecord Tier 1", () => {
     expect(matchRecord(rec("OAKLAND FOOD BANK", "94601", "OAKLAND"), lay)).toMatchObject({ tier: 1 });
   });
 
-  it("demotes same-city-different-ZIP to Tier 2 for a unique congregation-style name", async () => {
+  it("demotes same-city-different-ZIP to Tier 3 for a unique congregation-style name", async () => {
     const i = await index(org("000000001", "ST FRANCIS CHURCH", "90042", "LOS ANGELES"));
     const m = matchRecord(rec("ST FRANCIS CHURCH", "90001", "LOS ANGELES"), i);
-    expect(m).toMatchObject({ ein: "000000001", tier: 2 });
+    expect(m).toMatchObject({ ein: "000000001", tier: 3 });
     expect(m?.rule).toContain("congregation");
     // A unique non-congregation name keeps city-only Tier 1 even when the ZIPs differ.
     const lay = await index(org("000000002", "OAKLAND FOOD BANK", "94607", "OAKLAND"));
@@ -139,6 +140,56 @@ describe("matchRecord Tier 2 unique statewide", () => {
     const i = await index(org("000000001", "GOLDEN GATE RELIEF FUND CORP", "94105", "SAN FRANCISCO"));
     const m = matchRecord(rec("GOLDEN GATE RELIEF FUND", "90001", "LOS ANGELES"), i);
     expect(m).toMatchObject({ ein: "000000001", tier: 3 });
+  });
+});
+
+describe("matchRecord hand-check demotions (2026-12-28 ruling)", () => {
+  // Three confirmed-wrong Tier-2 shapes from docs/proof/accuracy-table.md must land at Tier 3,
+  // and a distinctive unique-statewide name must stay at Tier 2.
+
+  it("lands a one-word name with city agreement at Tier 3 (WORLD, property 982059546)", async () => {
+    const i = await index(org("000000001", "WORLD INC", "90047", "LOS ANGELES"));
+    const m = matchRecord(rec("WORLD", "90007", "LOS ANGELES"), i);
+    expect(m).toMatchObject({ ein: "000000001", tier: 3 });
+    expect(m?.rule).toContain("verify yourself");
+  });
+
+  it("lands a congregation-style unique-statewide name at Tier 3 however many tokens it has (t2u-4)", async () => {
+    // NEW LIFE FULL GOSPEL CHURCH at a West-LA address vs the sole IRS entity in Oroville.
+    const i = await index(org("000000001", "NEW LIFE FULL GOSPEL CHURCH", "95965", "OROVILLE"));
+    const m = matchRecord(rec("NEW LIFE FULL GOSPEL CHURCH", "90066", "LOS ANGELES"), i);
+    expect(m).toMatchObject({ ein: "000000001", tier: 3 });
+    expect(m?.rule).toContain("verify yourself");
+
+    // GOOD NEWS COMMUNITY CHURCH Glendale vs the sole entity in Los Altos (t2u-8).
+    const j = await index(org("000000002", "GOOD NEWS COMMUNITY CHURCH", "94022", "LOS ALTOS"));
+    const n = matchRecord(rec("GOOD NEWS COMMUNITY CHURCH", "91205", "GLENDALE"), j);
+    expect(n).toMatchObject({ ein: "000000002", tier: 3 });
+  });
+
+  it("lands a 2-token unique-statewide name at Tier 3 (EQUAL ACCESS style, t2u-19)", async () => {
+    const i = await index(org("000000001", "EQUAL ACCESS INC", "92373", "REDLANDS"));
+    const m = matchRecord(rec("EQUAL ACCESS", "91436", "ENCINO"), i);
+    expect(m).toMatchObject({ ein: "000000001", tier: 3 });
+    expect(m?.rule).toContain("verify yourself");
+  });
+
+  it("keeps a distinctive >=3-token non-congregation unique-statewide name at Tier 2", async () => {
+    // Hand-check verdict LIKELY/CORRECT shape: HOLLYWOOD CHARITY HORSE SHOW.
+    const i = await index(org("000000001", "HOLLYWOOD CHARITY HORSE SHOW", "91505", "BURBANK"));
+    const m = matchRecord(rec("HOLLYWOOD CHARITY HORSE SHOW", "90068", "LOS ANGELES"), i);
+    expect(m).toMatchObject({ ein: "000000001", tier: 2 });
+    expect(m?.rule).toBe("Exact name, the only one statewide");
+  });
+
+  it("lands a shared congregation name picked by city alone at Tier 3", async () => {
+    const i = await index(
+      org("000000001", "FIRST BAPTIST CHURCH", "94607", "OAKLAND"),
+      org("000000002", "FIRST BAPTIST CHURCH", "95814", "SACRAMENTO"),
+    );
+    const m = matchRecord(rec("FIRST BAPTIST CHURCH", "94699", "OAKLAND"), i);
+    expect(m).toMatchObject({ ein: "000000001", tier: 3 });
+    expect(m?.rule).toContain("verify yourself");
   });
 });
 
