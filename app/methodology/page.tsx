@@ -45,7 +45,7 @@ export default function MethodologyPage() {
       <p>
         A name shared by several organizations counts as a strong or probable match only when the
         record’s address evidence (ZIP or city) picks exactly one of them; when nothing does,
-        it never rises above “possible”. Each match shows the exact sentence of the rule that
+        it never rises above “possible”. Each match shows the rule, in plain words, that
         fired: the same sentence our pipeline recorded when it made the match.
       </p>
 
