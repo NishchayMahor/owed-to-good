@@ -2,7 +2,9 @@
  * Publishes an aggregate result through a DataClient.
  *
  * Upserts are keyed on ein (orgs) and propertyId + ein (matches), so publishing the same data again
- * writes nothing. Rows are never deleted: one that drops out of a later result stays behind.
+ * writes nothing. publish() sends no deletes: what happens to a row that drops out of a later result
+ * is up to the client. FileDataClient's files hold exactly the last run; a client that only upserts
+ * keeps the old row.
  */
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -62,9 +64,13 @@ export async function publish(result: PublishInput, client: DataClient): Promise
   return { orgsWritten, matchesWritten, skipped: orgs.length + matches.size - orgsWritten - matchesWritten };
 }
 
-/** One JSON file holding an array of rows, one per line, sorted by key. */
+/**
+ * One JSON file holding an array of rows, one per line, sorted by key. The rows already in the file
+ * only decide what counts as written: save() keeps just the rows upserted since the last save.
+ */
 class Table<T> {
-  private rows?: Map<string, string>;
+  private saved?: Map<string, string>;
+  private current = new Map<string, string>();
 
   constructor(
     private readonly path: string,
@@ -72,34 +78,34 @@ class Table<T> {
   ) {}
 
   private async load(): Promise<Map<string, string>> {
-    if (this.rows) return this.rows;
+    if (this.saved) return this.saved;
     let text = "[]";
     try {
       text = await readFile(this.path, "utf8");
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
     }
-    this.rows = new Map((JSON.parse(text) as T[]).map((row) => [this.key(row), JSON.stringify(row)]));
-    return this.rows;
+    this.saved = new Map((JSON.parse(text) as T[]).map((row) => [this.key(row), JSON.stringify(row)]));
+    return this.saved;
   }
 
   async upsert(incoming: T[]): Promise<{ written: number }> {
-    const rows = await this.load();
+    const saved = await this.load();
     let written = 0;
     for (const row of incoming) {
       const key = this.key(row);
       const json = JSON.stringify(row);
-      if (rows.get(key) === json) continue;
-      rows.set(key, json);
-      written++;
+      if ((this.current.get(key) ?? saved.get(key)) !== json) written++;
+      this.current.set(key, json);
     }
     return { written };
   }
 
   async save(): Promise<void> {
-    const rows = await this.load();
-    const lines = [...rows.keys()].sort().map((key) => rows.get(key)!);
+    const lines = [...this.current.keys()].sort().map((key) => this.current.get(key)!);
     await replaceFile(this.path, ["[\n", ...lines.map((line, i) => (i ? `,\n${line}` : line)), "\n]\n"]);
+    this.saved = this.current;
+    this.current = new Map();
   }
 }
 

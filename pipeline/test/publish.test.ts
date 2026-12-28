@@ -118,4 +118,28 @@ describe("FileDataClient", () => {
     expect(JSON.parse(first[1])).toHaveLength(3);
     expect(JSON.parse(first[2])).toEqual(data.stats);
   });
+
+  const rows = async <T>(file: string): Promise<T[]> => JSON.parse(await readFile(join(dir!, file), "utf8"));
+
+  it("drops rows that are absent from a later run", async () => {
+    dir = await mkdtemp(join(tmpdir(), "otg-publish-"));
+    await publish(await result(sample), new FileDataClient(dir));
+    // Org 2 and both of its rows, and P2 of org 1, are withdrawn.
+    const report = await publish(await result([match("P1", "1")]), new FileDataClient(dir));
+
+    expect(report).toEqual({ orgsWritten: 1, matchesWritten: 0, skipped: 1 });
+    expect((await rows<OrgRow>("orgs.json")).map((r) => r.ein)).toEqual(["1"]);
+    expect((await rows<MatchRow>("matches.json")).map((r) => [r.propertyId, r.ein])).toEqual([["P1", "1"]]);
+  });
+
+  it("updates a changed row under an existing key and counts it as written", async () => {
+    dir = await mkdtemp(join(tmpdir(), "otg-publish-"));
+    await publish(await result(sample), new FileDataClient(dir));
+    const changed = await result([match("P1", "1", "OWNER 1", 250), ...sample.slice(1)]);
+
+    expect(await publish(changed, new FileDataClient(dir))).toEqual({ orgsWritten: 1, matchesWritten: 1, skipped: 3 });
+    const saved = await rows<MatchRow>("matches.json");
+    expect(saved).toHaveLength(3);
+    expect(saved.find((r) => r.propertyId === "P1" && r.ein === "1")!.amount).toBe(250);
+  });
 });

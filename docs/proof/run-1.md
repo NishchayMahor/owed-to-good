@@ -47,14 +47,14 @@ A second run into the same folder wrote 0 rows and skipped all 33,002.
 
 Spot checks found likely false matches:
 
-- **WORLD INC** (#10 below, Tier 3): the owner is in Yucaipa, the organization in Los Angeles, and only a one-word name agrees.
+- **WORLD INC** (#10 below, $223,808.77): 10 Tier 3 rows ($223,680.77; owners in Yucaipa, Encino and Altadena, organization in Los Angeles) and 1 Tier 1 row ($128.00, Los Angeles, ZIPs differ). Only a one-word name ties them to the organization.
 - **COMMUNITY MEDICAL CENTERS INC** (Stockton): some Tier 2 rows have Fresno and San Francisco addresses, matched only because the name is unique statewide in EO BMF. These may belong to a different organization.
 
 ## Hand-check targets (Task 11)
 
 Flagged by the implementer from spot checks:
 
-- **WORLD INC**: $223,808.77, Tier 3, in the top 10.
+- **WORLD INC**: $223,808.77 in total, in the top 10: $128.00 in 1 Tier 1 row and $223,680.77 in 10 Tier 3 rows. Check this one first: the Tier 1 row (owner name "WORLD", Los Angeles 90007, ZIPs differ) is a possible false Tier 1, a match the site would call strong.
 - **COMMUNITY MEDICAL CENTERS INC**: Tier 2 rows with Fresno and San Francisco addresses matched to a Stockton organization.
 - The 20 largest holderLike organizations, listed in the last section of this file.
 
