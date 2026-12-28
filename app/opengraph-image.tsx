@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "Owed to Good: $16.9M found for 6,947 California nonprofits. Free. Official records. Not affiliated with the State.";
+  "Owed to Good: $16.9M matched to 6,900+ California nonprofits. Free. Official records. Not affiliated with the State.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -25,7 +25,7 @@ export default function OpenGraphImage() {
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 200, lineHeight: 1 }}>$16.9M</div>
           <div style={{ display: "flex", fontSize: 52, marginTop: 24 }}>
-            found for 6,947 California nonprofits
+            matched to 6,900+ California nonprofits
           </div>
         </div>
         <div style={{ display: "flex", fontSize: 32, color: "#b9c4bd" }}>
