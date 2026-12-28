@@ -85,6 +85,10 @@ export default async function PacketPage({ params }: Props) {
             <li key={item}>{item}</li>
           ))}
         </ul>
+        <p className="fine">
+          The official record may list co-owners. Bring documents for your organization’s authorized
+          signer; the State Controller’s site shows the full record when you file.
+        </p>
       </section>
 
       <section>

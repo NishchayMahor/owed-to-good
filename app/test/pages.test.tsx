@@ -33,3 +33,18 @@ test("the stats page says what per-organization totals include", async () => {
   expect(container.textContent).toMatch(/per-organization totals.*include “verify yourself” amounts/i);
   expect(container.textContent).toMatch(/headline figure counts only strong and probable matches/i);
 });
+
+test.each(["Top cities", "By kind of nonprofit"])("the %s bars say they include unverified dollars", async (heading) => {
+  const { getByRole } = render(await StatsPage());
+  expect(getByRole("heading", { name: heading }).parentElement?.textContent).toContain(
+    "These totals include possible matches that still need verification.",
+  );
+});
+
+test("the claim packet warns that the official record may list co-owners", async () => {
+  const { container } = render(await PacketPage(of("010551364")));
+  expect(container.textContent).toContain(
+    "The official record may list co-owners. Bring documents for your organization’s authorized signer; " +
+      "the State Controller’s site shows the full record when you file.",
+  );
+});

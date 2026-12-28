@@ -85,6 +85,7 @@ export default async function StatsPage() {
             <Bar key={city} label={city} value={dollars} max={cityMax} />
           ))}
         </ul>
+        <p className="fine">These totals include possible matches that still need verification.</p>
       </section>
 
       <section>
@@ -94,6 +95,7 @@ export default async function StatsPage() {
             <Bar key={code} label={nteeLabel(code)} value={dollars} max={typeMax} />
           ))}
         </ul>
+        <p className="fine">These totals include possible matches that still need verification.</p>
       </section>
 
       <section>
