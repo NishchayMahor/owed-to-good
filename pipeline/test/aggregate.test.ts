@@ -59,7 +59,7 @@ describe("aggregate", () => {
         holderLike: false,
       },
     ]);
-    expect(stats).toEqual({ totalDollars: 0.3, orgCount: 1, byCity: { OAKLAND: 0.3 }, byNtee: { B: 0.3 } });
+    expect(stats).toEqual({ totalDollars: 0.3, orgCount: 1, holderLikeCount: 0, byCity: { OAKLAND: 0.3 }, byNtee: { B: 0.3 } });
   });
 
   it("counts a co-owned propertyId once per org, first seen winning", async () => {
@@ -92,7 +92,53 @@ describe("aggregate", () => {
       ["1", 5000, true],
       ["2", 40, false],
     ]);
-    expect(stats).toEqual({ totalDollars: 40, orgCount: 2, byCity: { OAKLAND: 40 }, byNtee: { B: 40 } });
+    expect(stats).toEqual({ totalDollars: 40, orgCount: 1, holderLikeCount: 1, byCity: { OAKLAND: 40 }, byNtee: { B: 40 } });
+  });
+
+  it("treats CO, COMPANY, CORP and CORPORATION as the same holder and owner", async () => {
+    const idx = await index(org("1", "Acme Co"), org("2", "Zeta Company"), org("3", "Beta School"));
+    const { orgs, stats } = aggregate(
+      [
+        match("P1", "1", { ownerName: "ACME CO" }),
+        match("P2", "2", { ownerName: "ZETA COMPANY" }),
+        match("P3", "3", { holderName: "Acme Company", amount: 1 }),
+        match("P4", "3", { holderName: "Zeta Corporation", amount: 1 }),
+      ],
+      idx,
+    );
+    expect(orgs.map((o) => [o.ein, o.holderLike])).toEqual([
+      ["1", true],
+      ["2", true],
+      ["3", false],
+    ]);
+    expect(stats.totalDollars).toBe(2);
+  });
+
+  it("takes holder and owner names from deduped co-owner lines", async () => {
+    const idx = await index(org("1", "Acme Gas"), org("2", "Beta School"));
+    const { orgs } = aggregate(
+      [
+        match("P1", "1", { ownerName: "FIRST LINE" }),
+        match("P1", "1", { ownerName: "ACME GAS" }),
+        match("P2", "2"),
+        match("P2", "2", { holderName: "ACME GAS" }),
+      ],
+      idx,
+    );
+    expect(orgs.map((o) => [o.ein, o.holderLike, o.matchCount])).toEqual([
+      ["1", true, 1],
+      ["2", false, 1],
+    ]);
+  });
+
+  it("flags an org that holds its own matched record", async () => {
+    const idx = await index(org("1", "Mercy Hospital"));
+    const { orgs, stats } = aggregate(
+      [match("P1", "1", { ownerName: "MERCY HOSPITAL", holderName: "Mercy Hospital" })],
+      idx,
+    );
+    expect(orgs[0]).toMatchObject({ total: 100, holderLike: true });
+    expect(stats).toEqual({ totalDollars: 0, orgCount: 0, holderLikeCount: 1, byCity: {}, byNtee: {} });
   });
 
   it("groups dollars by record city and NTEE major group, in sorted key order", async () => {

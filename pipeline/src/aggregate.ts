@@ -21,10 +21,11 @@ export type OrgSummary = {
   holderLike: boolean;
 };
 
-/** Dollar figures leave out holderLike organizations; orgCount includes them. */
+/** totalDollars, orgCount, byCity and byNtee leave out holderLike organizations; holderLikeCount counts them. */
 export type Stats = {
   totalDollars: number;
   orgCount: number;
+  holderLikeCount: number;
   byCity: Record<string, number>;
   byNtee: Record<string, number>;
 };
@@ -40,6 +41,12 @@ type Tally = {
 
 /** Money is summed in integer cents so totals do not depend on the order of addition. */
 const cents = (amount: number | null) => Math.round((amount ?? 0) * 100);
+
+/**
+ * Comparison key for the holder check only: also drops any trailing company word, so "X CO" meets
+ * "X COMPANY". A false meeting only removes dollars from the headline, never adds them.
+ */
+const holderKey = (name: string) => normName(name).replace(/(?:(?:^| )(?:CO|COMPANY|CORP|CORPORATION))+$/, "");
 
 function add(sums: Map<string, number>, key: string, value: number): void {
   sums.set(key, (sums.get(key) ?? 0) + value);
@@ -57,14 +64,14 @@ export function aggregate(
   const tallies = new Map<string, Tally>();
 
   for (const { propertyId, ein, tier, record } of matches) {
-    holders.add(normName(record.holderName));
+    holders.add(holderKey(record.holderName));
     let t = tallies.get(ein);
     if (!t) {
       t = { seen: new Set(), ownerNames: new Set(), records: [], cents: 0, shareCount: 0, tiers: { 1: 0, 2: 0, 3: 0 } };
       tallies.set(ein, t);
     }
     // Every co-owner line's name is evidence for the holder check, even when its money is not counted.
-    t.ownerNames.add(normName(record.ownerName));
+    t.ownerNames.add(holderKey(record.ownerName));
     if (t.seen.has(propertyId)) continue;
     t.seen.add(propertyId);
     t.records.push(record);
@@ -78,6 +85,7 @@ export function aggregate(
   const byCity = new Map<string, number>();
   const byNtee = new Map<string, number>();
   let totalCents = 0;
+  let holderLikeCount = 0;
 
   for (const [ein, t] of tallies) {
     const org = index.get(ein)!;
@@ -92,7 +100,10 @@ export function aggregate(
       tiers: t.tiers,
       holderLike,
     });
-    if (holderLike) continue;
+    if (holderLike) {
+      holderLikeCount += 1;
+      continue;
+    }
     totalCents += t.cents;
     const group = org.ntee?.[0]?.toUpperCase() ?? "?";
     for (const record of t.records) {
@@ -109,7 +120,8 @@ export function aggregate(
     orgs,
     stats: {
       totalDollars: totalCents / 100,
-      orgCount: orgs.length,
+      orgCount: orgs.length - holderLikeCount,
+      holderLikeCount,
       byCity: toDollars(byCity),
       byNtee: toDollars(byNtee),
     },
