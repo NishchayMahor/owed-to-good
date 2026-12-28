@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "The numbers — Owed to Good" };
 
 /** byCity keys come straight from messy state records; keep only the ones that look like places. */
-const looksLikeCity = (name: string) => /^[A-Z][A-Z .'-]{2,}$/.test(name);
+const looksLikeCity = (name: string) => /^[A-Z][A-Z .'-]{2,}$/.test(name) && name !== "UNKNOWN";
 
 function Bar({ label, value, max, note }: { label: string; value: number; max: number; note?: string }) {
   return (
