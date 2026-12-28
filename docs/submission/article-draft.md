@@ -1,6 +1,6 @@
 # Article draft (builder.aws.com)
 
-> DRAFT for Nishchay's review. Nothing below gets posted by Jet. Tag: #social-good. Replace https://owed-to-good.amplify.app and <REPO_URL> before posting. Contest requires 500+ words and a running-cost section; this draft is ~800 words.
+> DRAFT for Nishchay's review. Nothing below gets posted by Jet. Tag: #social-good. App URL is final; replace <REPO_URL> before posting. Contest requires 500+ words and a running-cost section; this draft is ~800 words.
 
 ---
 

@@ -9,7 +9,7 @@
 | Live public app URL | Public app on AWS Amplify | Preview live at https://preview-e4e3--owed-to-good.amplify.app; **production not deployed** | Nishchay decides preview vs production deploy; Jet preps the deploy if chosen |
 | Public repo | OSI license + README | Repo private; MIT license and README present locally (verify at gate) | Nishchay flips the repo public |
 | Video | Under 3 min; #AWSAmplifyCompetition FIRST in description; no third-party marks/music | Script drafted: docs/submission/video-script.md | Nishchay records captures and narration, uploads, pastes description |
-| Article | 500+ words, MUST include running cost, posted on builder.aws.com, tag #social-good | Draft done (~800 words, running-cost section included): docs/submission/article-draft.md | Nishchay reviews, fills https://owed-to-good.amplify.app/<REPO_URL>, posts from his builder.aws.com profile |
+| Article | 500+ words, MUST include running cost, posted on builder.aws.com, tag #social-good | Draft done (~800 words, running-cost section included): docs/submission/article-draft.md | Nishchay reviews, fills in <REPO_URL> (app URL is already in), posts from his builder.aws.com profile |
 | Agent Toolkit Amplify skill proof | Evidence the skill was used | Committed: docs/proof/agent-toolkit-install.md (referenced in article) | Done; Jet keeps it referenced |
 | #social-good tag | On the submission/article | In the article draft header | Nishchay applies when posting |
 
