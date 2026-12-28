@@ -1,0 +1,2812 @@
+[
+ {
+  "id": "t1-0",
+  "bucket": "t1",
+  "label": "match",
+  "reason": "exact name, same place",
+  "sco": {
+   "propertyId": "1073193089",
+   "ownerName": "Montecito Retirement Association",
+   "ownerAddress": null,
+   "city": "SANTA BARBARA",
+   "zip5": "93108",
+   "amount": 500.0,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "FNF UTC LLC"
+  },
+  "irs": [
+   {
+    "ein": "237425754",
+    "name": "MONTECITO RETIREMENT ASSOCIATION",
+    "zip": "93108",
+    "city": "MONTECITO",
+    "ntee": "P750"
+   }
+  ]
+ },
+ {
+  "id": "t1-1",
+  "bucket": "t1",
+  "label": "match",
+  "reason": "exact name, same place",
+  "sco": {
+   "propertyId": "14758389",
+   "ownerName": "VISALIA COUNTRY CLUB",
+   "ownerAddress": null,
+   "city": "VISALIA",
+   "zip5": "93278",
+   "amount": 250.0,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "KAWEAH DELTA HEALTH CARE DISTRICT"
+  },
+  "irs": [
+   {
+    "ein": "940957523",
+    "name": "VISALIA COUNTRY CLUB",
+    "zip": "93278",
+    "city": "VISALIA",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "t1-2",
+  "bucket": "t1",
+  "label": "match",
+  "reason": "exact name, same place",
+  "sco": {
+   "propertyId": "967395044",
+   "ownerName": "LAS BEST",
+   "ownerAddress": null,
+   "city": "LOS ANGELES",
+   "zip5": "90016",
+   "amount": 362.0,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "KONICA MINOLTA BUSINESS"
+  },
+  "irs": [
+   {
+    "ein": "954311058",
+    "name": "LAS BEST",
+    "zip": "90012",
+    "city": "LOS ANGELES",
+    "ntee": "B300"
+   }
+  ]
+ },
+ {
+  "id": "t1-3",
+  "bucket": "t1",
+  "label": "match",
+  "reason": "exact name, same place",
+  "sco": {
+   "propertyId": "1036983471",
+   "ownerName": "YMCA OF GREATER WHITTIER",
+   "ownerAddress": null,
+   "city": "WHITTIER",
+   "zip5": "90601",
+   "amount": 653.7,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "WB MASON CO INC"
+  },
+  "irs": [
+   {
+    "ein": "951684795",
+    "name": "YMCA OF GREATER WHITTIER",
+    "zip": "90601",
+    "city": "WHITTIER",
+    "ntee": "P27Z"
+   }
+  ]
+ },
+ {
+  "id": "t1-4",
+  "bucket": "t1",
+  "label": "match",
+  "reason": "exact name, same place",
+  "sco": {
+   "propertyId": "12577956",
+   "ownerName": "YOUNG HORIZONS",
+   "ownerAddress": null,
+   "city": "LONG BEACH",
+   "zip5": "90815",
+   "amount": 150.37,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "SEABOARD SURETY COMPANY"
+  },
+  "irs": [
+   {
+    "ein": "237049621",
+    "name": "YOUNG HORIZONS",
+    "zip": "90802",
+    "city": "LONG BEACH",
+    "ntee": "P330"
+   }
+  ]
+ },
+ {
+  "id": "t1-5",
+  "bucket": "t1",
+  "label": "match",
+  "reason": "exact name, same place",
+  "sco": {
+   "propertyId": "971842649",
+   "ownerName": "SCREEN ACTORS GUILD INC",
+   "ownerAddress": null,
+   "city": "LOS ANGELES",
+   "zip5": "90036",
+   "amount": 1393.84,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "PARAMOUNT PICTURES CORPORATION"
+  },
+  "irs": [
+   {
+    "ein": "951202270",
+    "name": "SCREEN ACTORS GUILD INC",
+    "zip": "90036",
+    "city": "LOS ANGELES",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "t1-6",
+  "bucket": "t1",
+  "label": "match",
+  "reason": "exact name, same place",
+  "sco": {
+   "propertyId": "987672759",
+   "ownerName": "FIGHTING BACK SANTA MARIA VALLEY",
+   "ownerAddress": null,
+   "city": "SANTA MARIA",
+   "zip5": "93456",
+   "amount": 112.46,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "CAPITAL ONE BANK, NATIONAL ASSOCIATION"
+  },
+  "irs": [
+   {
+    "ein": "651234981",
+    "name": "FIGHTING BACK SANTA MARIA VALLEY",
+    "zip": "93456",
+    "city": "SANTA MARIA",
+    "ntee": "F21"
+   }
+  ]
+ },
+ {
+  "id": "t1-7",
+  "bucket": "t1",
+  "label": "match",
+  "reason": "exact name, same place",
+  "sco": {
+   "propertyId": "997451209",
+   "ownerName": "RAMONA SENIOR CARE",
+   "ownerAddress": null,
+   "city": "RAMONA",
+   "zip5": "92065",
+   "amount": 719.15,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "PAYPAL INC"
+  },
+  "irs": [
+   {
+    "ein": "330014767",
+    "name": "RAMONA SENIOR CARE INC",
+    "zip": "92065",
+    "city": "RAMONA",
+    "ntee": "P81Z"
+   }
+  ]
+ },
+ {
+  "id": "t1-8",
+  "bucket": "t1",
+  "label": "match",
+  "reason": "exact name, same place",
+  "sco": {
+   "propertyId": "1041793664",
+   "ownerName": "SAN DIEGO COASTAL ROTARY CLUB",
+   "ownerAddress": null,
+   "city": "SAN DIEGO",
+   "zip5": "92126",
+   "amount": 515.0,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "META PAYMENTS INC"
+  },
+  "irs": [
+   {
+    "ein": "455447607",
+    "name": "SAN DIEGO COASTAL ROTARY CLUB",
+    "zip": "92122",
+    "city": "SAN DIEGO",
+    "ntee": "S20"
+   }
+  ]
+ },
+ {
+  "id": "t1-9",
+  "bucket": "t1",
+  "label": "match",
+  "reason": "exact name, same place",
+  "sco": {
+   "propertyId": "986377589",
+   "ownerName": "CLAYTON COMMUNITY SCHOOL",
+   "ownerAddress": null,
+   "city": "CLAYTON",
+   "zip5": "94517",
+   "amount": 112.0,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "CITIBANK NA"
+  },
+  "irs": [
+   {
+    "ein": "942562945",
+    "name": "CLAYTON COMMUNITY SCHOOL",
+    "zip": "94517",
+    "city": "CLAYTON",
+    "ntee": "B21"
+   }
+  ]
+ },
+ {
+  "id": "t1-10",
+  "bucket": "t1",
+  "label": "match",
+  "reason": "exact name, same place",
+  "sco": {
+   "propertyId": "1017161557",
+   "ownerName": "SAFE CREDIT UNION",
+   "ownerAddress": null,
+   "city": "FOLSOM",
+   "zip5": "95630",
+   "amount": 2964.82,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "NATIONWIDE MUTUAL INSURANCE"
+  },
+  "irs": [
+   {
+    "ein": "941179501",
+    "name": "SAFE CREDIT UNION",
+    "zip": "95630",
+    "city": "FOLSOM",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "t1-11",
+  "bucket": "t1",
+  "label": "match",
+  "reason": "exact name, same place",
+  "sco": {
+   "propertyId": "975456696",
+   "ownerName": "SAMARITAN IMAGING CENTER",
+   "ownerAddress": null,
+   "city": "LOS ANGELES",
+   "zip5": "90017",
+   "amount": 218.02,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "AMERICAN MEDICAL ASSOCIATION"
+  },
+  "irs": [
+   {
+    "ein": "954252321",
+    "name": "SAMARITAN IMAGING CENTER",
+    "zip": "90017",
+    "city": "LOS ANGELES",
+    "ntee": "G96Z"
+   }
+  ]
+ },
+ {
+  "id": "t1-12",
+  "bucket": "t1",
+  "label": "match",
+  "reason": "exact name, same place",
+  "sco": {
+   "propertyId": "1008865769",
+   "ownerName": "FORT BRAGG CUBS INC",
+   "ownerAddress": null,
+   "city": "FORT BRAGG",
+   "zip5": "95437",
+   "amount": 1128.0,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "CALIFORNIA CAPITAL INS COMPANY"
+  },
+  "irs": [
+   {
+    "ein": "680336890",
+    "name": "FORT BRAGG CUBS INC",
+    "zip": "95437",
+    "city": "FORT BRAGG",
+    "ntee": "N65"
+   }
+  ]
+ },
+ {
+  "id": "t1-13",
+  "bucket": "t1",
+  "label": "uncertain",
+  "reason": "Sigma Nu Fraternity: 3 EINs (chapters), zip differs, city-only corroboration",
+  "sco": {
+   "propertyId": "985698255",
+   "ownerName": "SIGMA NU FRATERNITY",
+   "ownerAddress": null,
+   "city": "LOS ANGELES",
+   "zip5": "90007",
+   "amount": 214.25,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "WASH MULTIFAMILY LAUNDRY SYSTEMS LLC"
+  },
+  "irs": [
+   {
+    "ein": "951667045",
+    "name": "SIGMA NU FRATERNITY",
+    "zip": "90024",
+    "city": "LOS ANGELES",
+    "ntee": ""
+   },
+   {
+    "ein": "952528365",
+    "name": "SIGMA NU FRATERNITY",
+    "zip": "90024",
+    "city": "LOS ANGELES",
+    "ntee": ""
+   },
+   {
+    "ein": "953452968",
+    "name": "SIGMA NU FRATERNITY",
+    "zip": "90024",
+    "city": "LOS ANGELES",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "t1-14",
+  "bucket": "t1",
+  "label": "match",
+  "reason": "exact name, same place",
+  "sco": {
+   "propertyId": "1032831964",
+   "ownerName": "TESSIE CLEVELAND COMMUNITY SERVICES",
+   "ownerAddress": null,
+   "city": "LOS ANGELES",
+   "zip5": "90001",
+   "amount": 856.2,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "ELEVANCE HEALTH INC"
+  },
+  "irs": [
+   {
+    "ein": "200353172",
+    "name": "TESSIE CLEVELAND COMMUNITY SERVICES CORPORATION",
+    "zip": "90001",
+    "city": "LOS ANGELES",
+    "ntee": "F30"
+   }
+  ]
+ },
+ {
+  "id": "t1-15",
+  "bucket": "t1",
+  "label": "match",
+  "reason": "exact name, same place",
+  "sco": {
+   "propertyId": "1041539921",
+   "ownerName": "JOINT ELECTRICAL INDUSTRY FUND",
+   "ownerAddress": null,
+   "city": "SAN JOSE",
+   "zip5": "95110",
+   "amount": 103458.96,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "CATHAY BANK"
+  },
+  "irs": [
+   {
+    "ein": "770229093",
+    "name": "JOINT ELECTRICAL INDUSTRY FUND",
+    "zip": "95126",
+    "city": "SAN JOSE",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "t1-16",
+  "bucket": "t1",
+  "label": "match",
+  "reason": "exact name, same place",
+  "sco": {
+   "propertyId": "972551777",
+   "ownerName": "GREATER FRESNO HEALTH ORGANIZATION",
+   "ownerAddress": null,
+   "city": "FRESNO",
+   "zip5": "93727",
+   "amount": 929.0,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "HEALTH NET COMMUNITY SOLUTIONS INC"
+  },
+  "irs": [
+   {
+    "ein": "770317144",
+    "name": "GREATER FRESNO HEALTH ORGANIZATION INC",
+    "zip": "93727",
+    "city": "FRESNO",
+    "ntee": "E99"
+   }
+  ]
+ },
+ {
+  "id": "t1-17",
+  "bucket": "t1",
+  "label": "match",
+  "reason": "exact name, same place",
+  "sco": {
+   "propertyId": "957432718",
+   "ownerName": "EAGLE VISION COMMUNITY CHURCH",
+   "ownerAddress": null,
+   "city": "PALMDALE",
+   "zip5": "93550",
+   "amount": 130.19,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "SOUTHERN CALIFORNIA GAS CO."
+  },
+  "irs": [
+   {
+    "ein": "311788122",
+    "name": "EAGLE VISION COMMUNITY CHURCH",
+    "zip": "93550",
+    "city": "PALMDALE",
+    "ntee": "X20"
+   }
+  ]
+ },
+ {
+  "id": "t1-18",
+  "bucket": "t1",
+  "label": "match",
+  "reason": "exact name, same place",
+  "sco": {
+   "propertyId": "1066350683",
+   "ownerName": "SAN DIEGO AMERICAN INDIAN HEALTH CENTER",
+   "ownerAddress": null,
+   "city": "SAN DIEGO",
+   "zip5": "92103",
+   "amount": 10000.0,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "MOLINA HEALTHCARE OF CALIFORNIA INC"
+  },
+  "irs": [
+   {
+    "ein": "953397369",
+    "name": "SAN DIEGO AMERICAN INDIAN HEALTH CENTER",
+    "zip": "92103",
+    "city": "SAN DIEGO",
+    "ntee": "E320"
+   }
+  ]
+ },
+ {
+  "id": "t1-19",
+  "bucket": "t1",
+  "label": "match",
+  "reason": "exact name, same place",
+  "sco": {
+   "propertyId": "1072856200",
+   "ownerName": "Social Good Fund",
+   "ownerAddress": null,
+   "city": "RICHMOND",
+   "zip5": "94805",
+   "amount": 9010.03,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "TANGO CARD, INC"
+  },
+  "irs": [
+   {
+    "ein": "461323531",
+    "name": "SOCIAL GOOD FUND INC",
+    "zip": "94805",
+    "city": "RICHMOND",
+    "ntee": "B99"
+   }
+  ]
+ },
+ {
+  "id": "t1-20",
+  "bucket": "t1",
+  "label": "match",
+  "reason": "exact name, same place",
+  "sco": {
+   "propertyId": "1009173058",
+   "ownerName": "ST CATHERINE LABOURE SCHOOL",
+   "ownerAddress": null,
+   "city": "TORRANCE",
+   "zip5": "90504",
+   "amount": 2427.2,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "PAYPAL INC"
+  },
+  "irs": [
+   {
+    "ein": "956005184",
+    "name": "ST CATHERINE LABOURE SCHOOL",
+    "zip": "90504",
+    "city": "TORRANCE",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "t1-21",
+  "bucket": "t1",
+  "label": "match",
+  "reason": "exact name, same place",
+  "sco": {
+   "propertyId": "1031880368",
+   "ownerName": "WESTERN HEALTH ADVANTAGE",
+   "ownerAddress": null,
+   "city": "SACRAMENTO",
+   "zip5": "95833",
+   "amount": 592.0,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "ST. JOSEPH HEALTH SYSTEM"
+  },
+  "irs": [
+   {
+    "ein": "680393304",
+    "name": "WESTERN HEALTH ADVANTAGE",
+    "zip": "95833",
+    "city": "SACRAMENTO",
+    "ntee": "E31"
+   }
+  ]
+ },
+ {
+  "id": "t1-22",
+  "bucket": "t1",
+  "label": "match",
+  "reason": "exact name, same place",
+  "sco": {
+   "propertyId": "982192758",
+   "ownerName": "SANTA BARBARA FOUNDATION",
+   "ownerAddress": null,
+   "city": "SANTA BARBARA",
+   "zip5": "93101",
+   "amount": 150.19,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "CHESAPEAKE OPERATING INC"
+  },
+  "irs": [
+   {
+    "ein": "951866094",
+    "name": "SANTA BARBARA FOUNDATION",
+    "zip": "93101",
+    "city": "SANTA BARBARA",
+    "ntee": "T31"
+   }
+  ]
+ },
+ {
+  "id": "t1-23",
+  "bucket": "t1",
+  "label": "match",
+  "reason": "exact name, same place",
+  "sco": {
+   "propertyId": "1003872914",
+   "ownerName": "PERALTA COLLEGES FOUNDATION",
+   "ownerAddress": null,
+   "city": "OAKLAND",
+   "zip5": "94612",
+   "amount": 1950.0,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "UNITED PARCEL SERVICE OASIS SUPPLY CORP"
+  },
+  "irs": [
+   {
+    "ein": "237091547",
+    "name": "PERALTA COLLEGES FOUNDATION",
+    "zip": "94606",
+    "city": "OAKLAND",
+    "ntee": "B42I"
+   }
+  ]
+ },
+ {
+  "id": "t1-24",
+  "bucket": "t1",
+  "label": "match",
+  "reason": "exact name, same place",
+  "sco": {
+   "propertyId": "18063377",
+   "ownerName": "RAINBOW SERVICES",
+   "ownerAddress": null,
+   "city": "SAN PEDRO",
+   "zip5": "90733",
+   "amount": 146.0,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "STATE OF WASHINGTON"
+  },
+  "irs": [
+   {
+    "ein": "953855705",
+    "name": "RAINBOW SERVICES LTD",
+    "zip": "90731",
+    "city": "SAN PEDRO",
+    "ntee": "P43Z"
+   }
+  ]
+ },
+ {
+  "id": "t2a-0",
+  "bucket": "t2a",
+  "label": "match",
+  "reason": "exact name, exact zip disambiguates shared name",
+  "sco": {
+   "propertyId": "12269917",
+   "ownerName": "CHAPEL OF PRAISE INC",
+   "ownerAddress": null,
+   "city": "RIVERSIDE",
+   "zip5": "92509",
+   "amount": 158.74,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "TRAVELERS CASUALTY AND SURETY"
+  },
+  "irs": [
+   {
+    "ein": "930316990",
+    "name": "CHAPEL OF PRAISE",
+    "zip": "92509",
+    "city": "RIVERSIDE",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "t2a-1",
+  "bucket": "t2a",
+  "label": "uncertain",
+  "reason": "denomination name, 4 EINs, PO-box zips differ, city-only",
+  "sco": {
+   "propertyId": "965803749",
+   "ownerName": "UNITED CHURCH OF RELIGIOUS SCIENCE",
+   "ownerAddress": null,
+   "city": "LOS ANGELES",
+   "zip5": "90075",
+   "amount": 497.4,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "KNOBBE MARTENS OLSON & BEAR LLP"
+  },
+  "irs": [
+   {
+    "ein": "953723135",
+    "name": "UNITED CHURCH OF RELIGIOUS SCIENCE",
+    "zip": "90009",
+    "city": "LOS ANGELES",
+    "ntee": ""
+   },
+   {
+    "ein": "953976197",
+    "name": "UNITED CHURCH OF RELIGIOUS SCIENCE",
+    "zip": "90043",
+    "city": "LOS ANGELES",
+    "ntee": ""
+   },
+   {
+    "ein": "954015126",
+    "name": "UNITED CHURCH OF RELIGIOUS SCIENCE",
+    "zip": "90069",
+    "city": "LOS ANGELES",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "t2a-2",
+  "bucket": "t2a",
+  "label": "no",
+  "reason": "owner is the for-profit utility SDG&E; IRS entry is an affiliated exempt trust sharing the name",
+  "sco": {
+   "propertyId": "984385795",
+   "ownerName": "SAN DIEGO GAS ELECTRIC",
+   "ownerAddress": null,
+   "city": "SAN DIEGO",
+   "zip5": "92123",
+   "amount": 173.1,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "MEDIACOM COMMUNICATIONS CORPORATION"
+  },
+  "irs": [
+   {
+    "ein": "330618478",
+    "name": "SAN DIEGO GAS & ELECTRIC",
+    "zip": "92101",
+    "city": "SAN DIEGO",
+    "ntee": ""
+   },
+   {
+    "ein": "330618480",
+    "name": "SAN DIEGO GAS & ELECTRIC",
+    "zip": "92101",
+    "city": "SAN DIEGO",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "t2a-3",
+  "bucket": "t2a",
+  "label": "match",
+  "reason": "exact name, exact zip disambiguates shared name",
+  "sco": {
+   "propertyId": "987904454",
+   "ownerName": "LIFE CHRISTIAN FELLOWSHIP",
+   "ownerAddress": null,
+   "city": "CHINO",
+   "zip5": "91710",
+   "amount": 145.0,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "U.S. BANK NA"
+  },
+  "irs": [
+   {
+    "ein": "330576201",
+    "name": "LIFE CHRISTIAN FELLOWSHIP",
+    "zip": "91710",
+    "city": "CHINO",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "t2a-4",
+  "bucket": "t2a",
+  "label": "match",
+  "reason": "exact name, exact zip disambiguates shared name",
+  "sco": {
+   "propertyId": "997669937",
+   "ownerName": "METROPOLITAN CHURCH OF CHRIST",
+   "ownerAddress": null,
+   "city": "LOS ANGELES",
+   "zip5": "90051",
+   "amount": 200.0,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "PEPPERDINE UNIVERSITY"
+  },
+  "irs": [
+   {
+    "ein": "330956392",
+    "name": "METROPOLITAN CHURCH OF CHRIST",
+    "zip": "90051",
+    "city": "LOS ANGELES",
+    "ntee": "X21"
+   }
+  ]
+ },
+ {
+  "id": "t2a-5",
+  "bucket": "t2a",
+  "label": "uncertain",
+  "reason": "2 EINs, zips differ within LA, city-only",
+  "sco": {
+   "propertyId": "13449030",
+   "ownerName": "TROJAN SIG FOUNDATION INC",
+   "ownerAddress": null,
+   "city": "LOS ANGELES",
+   "zip5": "90076",
+   "amount": 849.31,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "COMMUNITY BANK"
+  },
+  "irs": [
+   {
+    "ein": "832880858",
+    "name": "TROJAN SIG FOUNDATION",
+    "zip": "90024",
+    "city": "LOS ANGELES",
+    "ntee": "T30"
+   },
+   {
+    "ein": "956059158",
+    "name": "TROJAN SIG FOUNDATION INC",
+    "zip": "90024",
+    "city": "LOS ANGELES",
+    "ntee": "N50"
+   }
+  ]
+ },
+ {
+  "id": "t2a-6",
+  "bucket": "t2a",
+  "label": "match",
+  "reason": "exact name, exact zip disambiguates shared name",
+  "sco": {
+   "propertyId": "999058574",
+   "ownerName": "ST FRANCIS XAVIER CHURCH",
+   "ownerAddress": null,
+   "city": "PICO RIVERA",
+   "zip5": "90660",
+   "amount": 160.98,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "BMO BANK NA (FKA) BMO HARRIS BANK NA)"
+  },
+  "irs": [
+   {
+    "ein": "952189385",
+    "name": "ST FRANCIS XAVIER CHURCH",
+    "zip": "90660",
+    "city": "PICO RIVERA",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "t2a-7",
+  "bucket": "t2a",
+  "label": "match",
+  "reason": "exact name, exact zip disambiguates shared name",
+  "sco": {
+   "propertyId": "1044168882",
+   "ownerName": "LUTHERAN CHURCH OF OUR SAVIOR",
+   "ownerAddress": null,
+   "city": "SAN FRANCISCO",
+   "zip5": "94132",
+   "amount": 3557.77,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "YOUNG MEN'S CHRISTIAN ASSOCIATION OF SF"
+  },
+  "irs": [
+   {
+    "ein": "946024901",
+    "name": "LUTHERAN CHURCH OF OUR SAVIOR",
+    "zip": "94132",
+    "city": "SAN FRANCISCO",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "t2a-8",
+  "bucket": "t2a",
+  "label": "match",
+  "reason": "exact name, exact zip disambiguates shared name",
+  "sco": {
+   "propertyId": "13514495",
+   "ownerName": "TRINITY BAPTIST CHURCH",
+   "ownerAddress": null,
+   "city": "LOS ANGELES",
+   "zip5": "90018",
+   "amount": 1144.87,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "CHRISTIAN COMMUNITY CREDIT UNION"
+  },
+  "irs": [
+   {
+    "ein": "951934664",
+    "name": "TRINITY BAPTIST CHURCH",
+    "zip": "90018",
+    "city": "LOS ANGELES",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "t2a-9",
+  "bucket": "t2a",
+  "label": "match",
+  "reason": "exact name, exact zip disambiguates shared name",
+  "sco": {
+   "propertyId": "18111964",
+   "ownerName": "ZION HILL BAPTIST CHURCH",
+   "ownerAddress": null,
+   "city": "LOS ANGELES",
+   "zip5": "90043",
+   "amount": 123.46,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "AVAYA INC."
+  },
+  "irs": [
+   {
+    "ein": "956005003",
+    "name": "ZION HILL BAPTIST CHURCH",
+    "zip": "90043",
+    "city": "LOS ANGELES",
+    "ntee": "X20"
+   }
+  ]
+ },
+ {
+  "id": "t2a-10",
+  "bucket": "t2a",
+  "label": "match",
+  "reason": "exact name, same city, SCO zip missing",
+  "sco": {
+   "propertyId": "17230671",
+   "ownerName": "LEGAL SECRETARIES INC",
+   "ownerAddress": null,
+   "city": "FRESNO",
+   "zip5": null,
+   "amount": 197.51,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "FARMERS INSURANCE EXCHANGE"
+  },
+  "irs": [
+   {
+    "ein": "942684274",
+    "name": "LEGAL SECRETARIES INCORPORATED",
+    "zip": "93729",
+    "city": "FRESNO",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "t2a-11",
+  "bucket": "t2a",
+  "label": "match",
+  "reason": "exact name, exact zip disambiguates shared name",
+  "sco": {
+   "propertyId": "989880094",
+   "ownerName": "LITTLE LEAGUE BASEBALL INC",
+   "ownerAddress": null,
+   "city": "CALISTOGA",
+   "zip5": "94515",
+   "amount": 670.71,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "PAYPAL INC"
+  },
+  "irs": [
+   {
+    "ein": "942741076",
+    "name": "LITTLE LEAGUE BASEBALL INC",
+    "zip": "94515",
+    "city": "CALISTOGA",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "t2a-12",
+  "bucket": "t2a",
+  "label": "match",
+  "reason": "exact name, exact zip disambiguates shared name",
+  "sco": {
+   "propertyId": "990214986",
+   "ownerName": "DELTA SIGMA THETA SORORITY INC",
+   "ownerAddress": null,
+   "city": "LOS ANGELES",
+   "zip5": "90009",
+   "amount": 275.0,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "CITIBANK N A"
+  },
+  "irs": [
+   {
+    "ein": "954421169",
+    "name": "DELTA SIGMA THETA SORORITY INC",
+    "zip": "90009",
+    "city": "LOS ANGELES",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "t2a-13",
+  "bucket": "t2a",
+  "label": "match",
+  "reason": "exact name, exact zip disambiguates shared name",
+  "sco": {
+   "propertyId": "15237277",
+   "ownerName": "THIRD BAPTIST CHURCH",
+   "ownerAddress": null,
+   "city": "SAN FRANCISCO",
+   "zip5": "94115",
+   "amount": 118.61,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "ADP COBRA SERVICES INC."
+  },
+  "irs": [
+   {
+    "ein": "941584692",
+    "name": "THIRD BAPTIST CHURCH",
+    "zip": "94115",
+    "city": "SAN FRANCISCO",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "t2a-14",
+  "bucket": "t2a",
+  "label": "no",
+  "reason": "owner is the for-profit utility SDG&E; IRS entry is an affiliated exempt trust sharing the name",
+  "sco": {
+   "propertyId": "984385803",
+   "ownerName": "SAN DIEGO GAS ELECTRIC",
+   "ownerAddress": null,
+   "city": "SAN DIEGO",
+   "zip5": "92123",
+   "amount": 276.96,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "MEDIACOM COMMUNICATIONS CORPORATION"
+  },
+  "irs": [
+   {
+    "ein": "330618478",
+    "name": "SAN DIEGO GAS & ELECTRIC",
+    "zip": "92101",
+    "city": "SAN DIEGO",
+    "ntee": ""
+   },
+   {
+    "ein": "330618480",
+    "name": "SAN DIEGO GAS & ELECTRIC",
+    "zip": "92101",
+    "city": "SAN DIEGO",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "t2u-0",
+  "bucket": "t2u",
+  "label": "match",
+  "reason": "unique name; Santa Cruz/Scotts Valley adjacent, org address",
+  "sco": {
+   "propertyId": "16822021",
+   "ownerName": "RIGPA FELLOWSHIP",
+   "ownerAddress": null,
+   "city": "SANTA CRUZ",
+   "zip5": "95061",
+   "amount": 271.14,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "AT&T CORP"
+  },
+  "irs": [
+   {
+    "ein": "770047927",
+    "name": "RIGPA FELLOWSHIP",
+    "zip": "95066",
+    "city": "SCOTTS VALLEY",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "t2u-1",
+  "bucket": "t2u",
+  "label": "no",
+  "reason": "Co vs Association conflated by suffix stripping; different entities",
+  "sco": {
+   "propertyId": "10096460",
+   "ownerName": "CALIFORNIA LAND TITLE CO",
+   "ownerAddress": null,
+   "city": "PASADENA",
+   "zip5": "91101",
+   "amount": 150.0,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "HERITAGE ESCROW SERVICES OF LONG BEACH"
+  },
+  "irs": [
+   {
+    "ein": "950595810",
+    "name": "CALIFORNIA LAND TITLE ASSOCIATION",
+    "zip": "95814",
+    "city": "SACRAMENTO",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "t2u-2",
+  "bucket": "t2u",
+  "label": "match",
+  "reason": "unique credit union name; SCO zip 00000",
+  "sco": {
+   "propertyId": "1043538391",
+   "ownerName": "SAFE CREDIT UNION",
+   "ownerAddress": null,
+   "city": null,
+   "zip5": "00000",
+   "amount": 3590.45,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "WELLS FARGO BANK NA (APECS 1009)"
+  },
+  "irs": [
+   {
+    "ein": "941179501",
+    "name": "SAFE CREDIT UNION",
+    "zip": "95630",
+    "city": "FOLSOM",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "t2u-3",
+  "bucket": "t2u",
+  "label": "match",
+  "reason": "unique university name; record address is an office/typo",
+  "sco": {
+   "propertyId": "1029398237",
+   "ownerName": "SIMPSON UNIVERSITY",
+   "ownerAddress": null,
+   "city": "FRESNO",
+   "zip5": "93718",
+   "amount": 519.55,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "QUEST DIAGNOSTICS INCORPORATED"
+  },
+  "irs": [
+   {
+    "ein": "941339635",
+    "name": "SIMPSON UNIVERSITY",
+    "zip": "96003",
+    "city": "REDDING",
+    "ntee": "B42Z"
+   }
+  ]
+ },
+ {
+  "id": "t2u-4",
+  "bucket": "t2u",
+  "label": "uncertain",
+  "reason": "generic church name, LA vs Oroville; church may not be the BMF entity",
+  "sco": {
+   "propertyId": "12274995",
+   "ownerName": "NEW LIFE FULL GOSPEL CHURCH",
+   "ownerAddress": null,
+   "city": "LOS ANGELES",
+   "zip5": "90066",
+   "amount": 257.1,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "CHURCH MUTUAL INSURANCE COMPANY"
+  },
+  "irs": [
+   {
+    "ein": "680007590",
+    "name": "NEW LIFE FULL GOSPEL CHURCH",
+    "zip": "95965",
+    "city": "OROVILLE",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "t2u-5",
+  "bucket": "t2u",
+  "label": "match",
+  "reason": "unique HOA name; Irvine is its management company address",
+  "sco": {
+   "propertyId": "1026159357",
+   "ownerName": "SPRING VALLEY LAKE ASSOCIATION",
+   "ownerAddress": null,
+   "city": "IRVINE",
+   "zip5": "92618",
+   "amount": 1555.06,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "FIRST CITIZENS BANK & TRUST COMPANY"
+  },
+  "irs": [
+   {
+    "ein": "237097939",
+    "name": "SPRING VALLEY LAKE ASSOCIATION",
+    "zip": "92395",
+    "city": "VICTORVILLE",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "t2u-6",
+  "bucket": "t2u",
+  "label": "match",
+  "reason": "unique hospital name; 90084 is a PO-box zip",
+  "sco": {
+   "propertyId": "1025947488",
+   "ownerName": "EISENHOWER MEDICAL CENTER",
+   "ownerAddress": null,
+   "city": "LOS ANGELES",
+   "zip5": "90084",
+   "amount": 5326.84,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "EQUIAN LLC"
+  },
+  "irs": [
+   {
+    "ein": "956130458",
+    "name": "EISENHOWER MEDICAL CENTER",
+    "zip": "92270",
+    "city": "RANCHO MIRAGE",
+    "ntee": "E22"
+   }
+  ]
+ },
+ {
+  "id": "t2u-7",
+  "bucket": "t2u",
+  "label": "no",
+  "reason": "Co vs Association conflated",
+  "sco": {
+   "propertyId": "9110716",
+   "ownerName": "CALIFORNIA LAND TITLE",
+   "ownerAddress": null,
+   "city": null,
+   "zip5": null,
+   "amount": 208.56,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "GREAT WESTERN SAVINGS"
+  },
+  "irs": [
+   {
+    "ein": "950595810",
+    "name": "CALIFORNIA LAND TITLE ASSOCIATION",
+    "zip": "95814",
+    "city": "SACRAMENTO",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "t2u-8",
+  "bucket": "t2u",
+  "label": "uncertain",
+  "reason": "generic church name, far apart",
+  "sco": {
+   "propertyId": "981550409",
+   "ownerName": "GOOD NEWS COMMUNITY CHURCH",
+   "ownerAddress": null,
+   "city": "GLENDALE",
+   "zip5": "91205",
+   "amount": 924.52,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "BANK OF AMERICA - CALIFORNIA"
+  },
+  "irs": [
+   {
+    "ein": "202189774",
+    "name": "GOOD NEWS COMMUNITY CHURCH",
+    "zip": "94024",
+    "city": "LOS ALTOS",
+    "ntee": "X21"
+   }
+  ]
+ },
+ {
+  "id": "t2u-9",
+  "bucket": "t2u",
+  "label": "match",
+  "reason": "unique credit union",
+  "sco": {
+   "propertyId": "982184634",
+   "ownerName": "TRAVIS CREDIT UNION",
+   "ownerAddress": null,
+   "city": null,
+   "zip5": "00000",
+   "amount": 517.83,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "PROGRESSIVE CHOICE INSURANCE CO"
+  },
+  "irs": [
+   {
+    "ein": "941242831",
+    "name": "TRAVIS CREDIT UNION",
+    "zip": "95696",
+    "city": "VACAVILLE",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "t2u-10",
+  "bucket": "t2u",
+  "label": "no",
+  "reason": "WORLD: suffix stripping collapsed Corporation vs Inc; different cities; classic trap",
+  "sco": {
+   "propertyId": "976955800",
+   "ownerName": "WORLD CORPORATION",
+   "ownerAddress": null,
+   "city": "OAKLAND",
+   "zip5": "94614",
+   "amount": 511.8,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "AMERICAN CREDITORS BUREAU INC"
+  },
+  "irs": [
+   {
+    "ein": "863130966",
+    "name": "WORLD INC",
+    "zip": "90047",
+    "city": "LOS ANGELES",
+    "ntee": "P99"
+   }
+  ]
+ },
+ {
+  "id": "t2u-11",
+  "bucket": "t2u",
+  "label": "match",
+  "reason": "unique health system",
+  "sco": {
+   "propertyId": "993549688",
+   "ownerName": "SCRIPPS HEALTH",
+   "ownerAddress": null,
+   "city": "ENCINITAS",
+   "zip5": "92024",
+   "amount": 1419.03,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "GHMSI INC"
+  },
+  "irs": [
+   {
+    "ein": "951684089",
+    "name": "SCRIPPS HEALTH",
+    "zip": "92121",
+    "city": "SAN DIEGO",
+    "ntee": "E220"
+   }
+  ]
+ },
+ {
+  "id": "t2u-12",
+  "bucket": "t2u",
+  "label": "no",
+  "reason": "Co vs Association conflated",
+  "sco": {
+   "propertyId": "1177932",
+   "ownerName": "CALIFORNIA LAND TITLE CO",
+   "ownerAddress": null,
+   "city": "LOS ANGELES",
+   "zip5": "90070",
+   "amount": 225.41,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "AMERICAN SAVINGS A FEDERAL ASSOCIATION"
+  },
+  "irs": [
+   {
+    "ein": "950595810",
+    "name": "CALIFORNIA LAND TITLE ASSOCIATION",
+    "zip": "95814",
+    "city": "SACRAMENTO",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "t2u-13",
+  "bucket": "t2u",
+  "label": "match",
+  "reason": "unique credit union",
+  "sco": {
+   "propertyId": "1005478920",
+   "ownerName": "UNCLE CREDIT UNION",
+   "ownerAddress": null,
+   "city": null,
+   "zip5": "00000",
+   "amount": 3186.75,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "LIFELOCK INC"
+  },
+  "irs": [
+   {
+    "ein": "941404327",
+    "name": "UNCLE CREDIT UNION",
+    "zip": "94551",
+    "city": "LIVERMORE",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "t2u-14",
+  "bucket": "t2u",
+  "label": "no",
+  "reason": "Urban Compass Inc NY is the for-profit Compass; wrong entity",
+  "sco": {
+   "propertyId": "1010783567",
+   "ownerName": "URBAN COMPASS INC",
+   "ownerAddress": null,
+   "city": "NEW YORK",
+   "zip5": "10011",
+   "amount": 500.0,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "FIRST REPUBLIC BANK"
+  },
+  "irs": [
+   {
+    "ein": "202438382",
+    "name": "URBAN COMPASS",
+    "zip": "90059",
+    "city": "LOS ANGELES",
+    "ntee": "O50"
+   }
+  ]
+ },
+ {
+  "id": "t2u-15",
+  "bucket": "t2u",
+  "label": "match",
+  "reason": "unique credit union",
+  "sco": {
+   "propertyId": "1022245476",
+   "ownerName": "SAN DIEGO COUNTY CREDIT UNION",
+   "ownerAddress": null,
+   "city": null,
+   "zip5": "00000",
+   "amount": 1400.0,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "SAN DIEGO COUNTY CREDIT UNION"
+  },
+  "irs": [
+   {
+    "ein": "951184903",
+    "name": "SAN DIEGO COUNTY CREDIT UNION",
+    "zip": "92121",
+    "city": "SAN DIEGO",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "t2u-16",
+  "bucket": "t2u",
+  "label": "no",
+  "reason": "St Vincent de Paul: many councils; wrong council likely",
+  "sco": {
+   "propertyId": "14373256",
+   "ownerName": "ST VINCENT DE PAUL",
+   "ownerAddress": null,
+   "city": "SAN FRANCISCO",
+   "zip5": "94103",
+   "amount": 219.48,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "FIREMAN'S FUND INSURANCE COMPANY"
+  },
+  "irs": [
+   {
+    "ein": "951831085",
+    "name": "ST VINCENT DE PAUL",
+    "zip": "90007",
+    "city": "LOS ANGELES",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "t2u-17",
+  "bucket": "t2u",
+  "label": "uncertain",
+  "reason": "generic two-word name",
+  "sco": {
+   "propertyId": "9528111",
+   "ownerName": "CALIFORNIA INSTITUTE",
+   "ownerAddress": null,
+   "city": "SAN FRANCISCO",
+   "zip5": "94102",
+   "amount": 240.0,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "LINCOLN NATIONAL LIFE INSURANCE COMPANY"
+  },
+  "irs": [
+   {
+    "ein": "392193299",
+    "name": "CALIFORNIA INSTITUTE",
+    "zip": "95814",
+    "city": "SACRAMENTO",
+    "ntee": "B05"
+   }
+  ]
+ },
+ {
+  "id": "t2u-18",
+  "bucket": "t2u",
+  "label": "match",
+  "reason": "unique seminary; it relocated to San Diego",
+  "sco": {
+   "propertyId": "13361243",
+   "ownerName": "FRANCISCAN SCHOOL OF THEOLOGY",
+   "ownerAddress": null,
+   "city": "SAN FRANCISCO",
+   "zip5": "94118",
+   "amount": 6962.89,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "CITIBANK N. A."
+  },
+  "irs": [
+   {
+    "ein": "941745605",
+    "name": "FRANCISCAN SCHOOL OF THEOLOGY",
+    "zip": "92110",
+    "city": "SAN DIEGO",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "t2u-19",
+  "bucket": "t2u",
+  "label": "uncertain",
+  "reason": "Corp vs Inc conflated, cities differ",
+  "sco": {
+   "propertyId": "11199981",
+   "ownerName": "EQUAL ACCESS CORP",
+   "ownerAddress": null,
+   "city": "ENCINO",
+   "zip5": "91436",
+   "amount": 341.29,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "BELLSOUTH TELECOMMUNICATIONS"
+  },
+  "irs": [
+   {
+    "ein": "994941926",
+    "name": "EQUAL ACCESS INC",
+    "zip": "92373",
+    "city": "REDLANDS",
+    "ntee": "A12"
+   }
+  ]
+ },
+ {
+  "id": "fuzzy-0",
+  "bucket": "fuzzy",
+  "label": "no",
+  "reason": "court is government, not the judges association",
+  "sco": {
+   "propertyId": "1045652305",
+   "ownerName": "LOS ANGELES SUPERIOR COURT",
+   "ownerAddress": null,
+   "city": "LOS ANGELES",
+   "zip5": "90012",
+   "amount": 435.0,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "WALT DISNEY COMPANY THE"
+  },
+  "irs": [
+   {
+    "ein": "954663773",
+    "name": "LOS ANGELES SUPERIOR COURT JUDGES ASSOCIATION",
+    "zip": "90012",
+    "city": "LOS ANGELES",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "fuzzy-1",
+  "bucket": "fuzzy",
+  "label": "no",
+  "reason": "Police Foundation is not the SF Foundation",
+  "sco": {
+   "propertyId": "1103030278",
+   "ownerName": "SAN FRANCISCO POLICE FOUNDATION",
+   "ownerAddress": null,
+   "city": "SAN FRANCISCO",
+   "zip5": "94104",
+   "amount": 22743.81,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "PAYPAL"
+  },
+  "irs": [
+   {
+    "ein": "010679337",
+    "name": "SAN FRANCISCO FOUNDATION",
+    "zip": "94111",
+    "city": "SAN FRANCISCO",
+    "ntee": "T30"
+   }
+  ]
+ },
+ {
+  "id": "fuzzy-2",
+  "bucket": "fuzzy",
+  "label": "match",
+  "reason": "DBA token only",
+  "sco": {
+   "propertyId": "1067235137",
+   "ownerName": "AICCU RESEARCH FOUNDATION DBA AICCU",
+   "ownerAddress": null,
+   "city": "SACRAMENTO",
+   "zip5": "95814",
+   "amount": 10282.0,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "CALIFORNIA INSTITUTE OF TECHNOLOGY"
+  },
+  "irs": [
+   {
+    "ein": "237003049",
+    "name": "AICCU RESEARCH FOUNDATION",
+    "zip": "95814",
+    "city": "SACRAMENTO",
+    "ntee": "Z99Z"
+   }
+  ]
+ },
+ {
+  "id": "fuzzy-3",
+  "bucket": "fuzzy",
+  "label": "match",
+  "reason": "Nellis is a campus of National University",
+  "sco": {
+   "propertyId": "1034259609",
+   "ownerName": "NATIONAL UNIVERSITY NELLIS",
+   "ownerAddress": null,
+   "city": "SAN DIEGO",
+   "zip5": "92123",
+   "amount": 125.0,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "THE COLLEGE BOARD"
+  },
+  "irs": [
+   {
+    "ein": "237172306",
+    "name": "NATIONAL UNIVERSITY",
+    "zip": "92123",
+    "city": "SAN DIEGO",
+    "ntee": "B430"
+   }
+  ]
+ },
+ {
+  "id": "fuzzy-4",
+  "bucket": "fuzzy",
+  "label": "match",
+  "reason": "same credit union, former Federal name",
+  "sco": {
+   "propertyId": "1019615854",
+   "ownerName": "NOBLE CREDIT UNION",
+   "ownerAddress": null,
+   "city": "FRESNO",
+   "zip5": "93727",
+   "amount": 149.48,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "STERICYCLE INC"
+  },
+  "irs": [
+   {
+    "ein": "941214416",
+    "name": "NOBLE FEDERAL CREDIT UNION",
+    "zip": "93720",
+    "city": "FRESNO",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "fuzzy-5",
+  "bucket": "fuzzy",
+  "label": "uncertain",
+  "reason": "truncated owner name could be several entities",
+  "sco": {
+   "propertyId": "981964278",
+   "ownerName": "VICTOR VALLEY COMMUNITY",
+   "ownerAddress": null,
+   "city": "VICTORVILLE",
+   "zip5": "92393",
+   "amount": 655.2,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "CAHP HEALTH BENEFITS TRUST"
+  },
+  "irs": [
+   {
+    "ein": "330076924",
+    "name": "VICTOR VALLEY COMMUNITY CONCERT ASSOCIATION INC",
+    "zip": "92393",
+    "city": "VICTORVILLE",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "fuzzy-6",
+  "bucket": "fuzzy",
+  "label": "match",
+  "reason": "Foundation suffix on same org",
+  "sco": {
+   "propertyId": "1046566913",
+   "ownerName": "HOOKED ON FISHING NOT ON VIOLENCE",
+   "ownerAddress": null,
+   "city": "SACRAMENTO",
+   "zip5": "95822",
+   "amount": 271.66,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "PAYPAL"
+  },
+  "irs": [
+   {
+    "ein": "814448442",
+    "name": "HOOKED ON FISHING NOT ON VIOLENCE FOUNDATION",
+    "zip": "95820",
+    "city": "SACRAMENTO",
+    "ntee": "S30"
+   }
+  ]
+ },
+ {
+  "id": "fuzzy-7",
+  "bucket": "fuzzy",
+  "label": "no",
+  "reason": "city government, not City Church",
+  "sco": {
+   "propertyId": "1060033035",
+   "ownerName": "CITY OF ANAHEIM",
+   "ownerAddress": null,
+   "city": "ANAHEIM",
+   "zip5": "92803",
+   "amount": 511.5,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "WALT DISNEY COMPANY THE"
+  },
+  "irs": [
+   {
+    "ein": "371654640",
+    "name": "CITY CHURCH OF ANAHEIM INC",
+    "zip": "92815",
+    "city": "ANAHEIM",
+    "ntee": "X20"
+   }
+  ]
+ },
+ {
+  "id": "fuzzy-8",
+  "bucket": "fuzzy",
+  "label": "match",
+  "reason": "truncated Incorporated",
+  "sco": {
+   "propertyId": "1025888807",
+   "ownerName": "BENEVOLENCE INDUSTRIES IN",
+   "ownerAddress": null,
+   "city": "TORRANCE",
+   "zip5": "90016",
+   "amount": 150.0,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "APPLECARE MEDICAL GROUP INC"
+  },
+  "irs": [
+   {
+    "ein": "203344362",
+    "name": "BENEVOLENCE INDUSTRIES INCORPORATED",
+    "zip": "90501",
+    "city": "TORRANCE",
+    "ntee": "E32"
+   }
+  ]
+ },
+ {
+  "id": "fuzzy-9",
+  "bucket": "fuzzy",
+  "label": "no",
+  "reason": "same as fuzzy-0",
+  "sco": {
+   "propertyId": "1030741781",
+   "ownerName": "LOS ANGELES SUPERIOR COURT",
+   "ownerAddress": null,
+   "city": "LOS ANGELES",
+   "zip5": "90012",
+   "amount": 435.0,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "WALT DISNEY COMPANY THE"
+  },
+  "irs": [
+   {
+    "ein": "954663773",
+    "name": "LOS ANGELES SUPERIOR COURT JUDGES ASSOCIATION",
+    "zip": "90012",
+    "city": "LOS ANGELES",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "fuzzy-10",
+  "bucket": "fuzzy",
+  "label": "uncertain",
+  "reason": "hospital is for-profit Tenet; clinic/Inc entities unclear",
+  "sco": {
+   "propertyId": "1040913935",
+   "ownerName": "TWIN CITIES COMMUNITY HOSPITAL CLIN",
+   "ownerAddress": null,
+   "city": "TEMPLETON",
+   "zip5": "93465",
+   "amount": 486.0,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "STERICYCLE INC"
+  },
+  "irs": [
+   {
+    "ein": "752918765",
+    "name": "TWIN CITIES COMMUNITY HOSPITAL INC",
+    "zip": "93465",
+    "city": "TEMPLETON",
+    "ntee": "E22"
+   }
+  ]
+ },
+ {
+  "id": "fuzzy-11",
+  "bucket": "fuzzy",
+  "label": "match",
+  "reason": "Mutual omitted, same water company, same place",
+  "sco": {
+   "propertyId": "2042030",
+   "ownerName": "AMARILLO WATER COMPANY",
+   "ownerAddress": null,
+   "city": "ROSEMEAD",
+   "zip5": "91770",
+   "amount": 110.0,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "VICTORY ESCROW CO"
+  },
+  "irs": [
+   {
+    "ein": "950489010",
+    "name": "AMARILLO MUTUAL WATER COMPANY",
+    "zip": "91770",
+    "city": "ROSEMEAD",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "fuzzy-12",
+  "bucket": "fuzzy",
+  "label": "no",
+  "reason": "golf club vs its womens club: different orgs",
+  "sco": {
+   "propertyId": "972548841",
+   "ownerName": "RAMS HILL GOLF CLUB",
+   "ownerAddress": null,
+   "city": "BORREGO SPRINGS",
+   "zip5": "92004",
+   "amount": 523.62,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "DESERT SUN PUBLISHING COMPANY THE"
+  },
+  "irs": [
+   {
+    "ein": "882533311",
+    "name": "RAMS HILL WOMENS GOLF CLUB INC",
+    "zip": "92004",
+    "city": "BORREGO SPGS",
+    "ntee": "N6A"
+   }
+  ]
+ },
+ {
+  "id": "fuzzy-13",
+  "bucket": "fuzzy",
+  "label": "match",
+  "reason": "truncated Corporation",
+  "sco": {
+   "propertyId": "993716810",
+   "ownerName": "MERCED COUNTY ECONOMIC DEVELOPMENT CORPO",
+   "ownerAddress": null,
+   "city": "MERCED",
+   "zip5": "95340",
+   "amount": 461.0,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "UNITED STATES LIABILITY INSURANCE"
+  },
+  "irs": [
+   {
+    "ein": "770354079",
+    "name": "MERCED COUNTY ECONOMIC DEVELOPMENT",
+    "zip": "95340",
+    "city": "MERCED",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "fuzzy-14",
+  "bucket": "fuzzy",
+  "label": "no",
+  "reason": "county government, not the bar association",
+  "sco": {
+   "propertyId": "1026230670",
+   "ownerName": "SAN DIEGO COUNTY",
+   "ownerAddress": null,
+   "city": "SAN DIEGO",
+   "zip5": "92131",
+   "amount": 256.44,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "ALLIED UNIVERSAL TOPCO LLC"
+  },
+  "irs": [
+   {
+    "ein": "951732225",
+    "name": "SAN DIEGO COUNTY BAR ASSOCIATION",
+    "zip": "92101",
+    "city": "SAN DIEGO",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "neg_ambig-0",
+  "bucket": "neg_ambig",
+  "label": "no",
+  "reason": "shared name, no place corroboration: never auto-match",
+  "sco": {
+   "propertyId": "988150309",
+   "ownerName": "MARK CHURCH",
+   "ownerAddress": null,
+   "city": "HILLSBOROUGH",
+   "zip5": "94010",
+   "amount": 125.0,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "CA PHYSICIANS SVCS DBA BLUE SHIELD OF CA (DENTAL BSCASO)"
+  },
+  "irs": [
+   {
+    "ein": "202040627",
+    "name": "MARK CHURCH",
+    "zip": "90005",
+    "city": "LOS ANGELES",
+    "ntee": "X20"
+   },
+   {
+    "ein": "352918527",
+    "name": "MARK CHURCH",
+    "zip": "90006",
+    "city": "LOS ANGELES",
+    "ntee": "X20"
+   }
+  ]
+ },
+ {
+  "id": "neg_ambig-1",
+  "bucket": "neg_ambig",
+  "label": "no",
+  "reason": "shared name, no place corroboration: never auto-match",
+  "sco": {
+   "propertyId": "960868119",
+   "ownerName": "ST RAPHAEL",
+   "ownerAddress": null,
+   "city": "SACRAMENTO",
+   "zip5": "95816",
+   "amount": 500.0,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "FRITO LAY INC."
+  },
+  "irs": [
+   {
+    "ein": "951831114",
+    "name": "ST RAPHAEL",
+    "zip": "90044",
+    "city": "LOS ANGELES",
+    "ntee": ""
+   },
+   {
+    "ein": "952540674",
+    "name": "ST RAPHAEL",
+    "zip": "93111",
+    "city": "SANTA BARBARA",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "neg_ambig-2",
+  "bucket": "neg_ambig",
+  "label": "no",
+  "reason": "shared name, no place corroboration: never auto-match",
+  "sco": {
+   "propertyId": "12274906",
+   "ownerName": "FIRST BAPTIST CHURCH",
+   "ownerAddress": null,
+   "city": "HINKLEY",
+   "zip5": "92347",
+   "amount": 158.5,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "CHURCH MUTUAL INSURANCE COMPANY"
+  },
+  "irs": [
+   {
+    "ein": "237182577",
+    "name": "FIRST BAPTIST CHURCH",
+    "zip": "95616",
+    "city": "DAVIS",
+    "ntee": "X21"
+   },
+   {
+    "ein": "362927317",
+    "name": "FIRST BAPTIST CHURCH",
+    "zip": "95603",
+    "city": "AUBURN",
+    "ntee": "X20"
+   },
+   {
+    "ein": "680002393",
+    "name": "FIRST BAPTIST CHURCH",
+    "zip": "95366",
+    "city": "RIPON",
+    "ntee": "X21"
+   }
+  ]
+ },
+ {
+  "id": "neg_ambig-3",
+  "bucket": "neg_ambig",
+  "label": "no",
+  "reason": "shared name, no place corroboration: never auto-match",
+  "sco": {
+   "propertyId": "1035606129",
+   "ownerName": "SAN DIEGO GAS & ELECTRIC",
+   "ownerAddress": null,
+   "city": "SANTA ANA",
+   "zip5": "92799",
+   "amount": 395.35,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "THE ESTEE LAUDER COMPANIES INC"
+  },
+  "irs": [
+   {
+    "ein": "330618478",
+    "name": "SAN DIEGO GAS & ELECTRIC",
+    "zip": "92101",
+    "city": "SAN DIEGO",
+    "ntee": ""
+   },
+   {
+    "ein": "330618480",
+    "name": "SAN DIEGO GAS & ELECTRIC",
+    "zip": "92101",
+    "city": "SAN DIEGO",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "neg_ambig-4",
+  "bucket": "neg_ambig",
+  "label": "no",
+  "reason": "shared name, no place corroboration: never auto-match",
+  "sco": {
+   "propertyId": "1024259660",
+   "ownerName": "DELTA SIGMA THETA SORORITY",
+   "ownerAddress": null,
+   "city": "UNKNOWN",
+   "zip5": "00000",
+   "amount": 195.0,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "BANK OF AMERICA - CALIFORNIA NA (318)"
+  },
+  "irs": [
+   {
+    "ein": "161711591",
+    "name": "DELTA SIGMA THETA SORORITY INC",
+    "zip": "95758",
+    "city": "ELK GROVE",
+    "ntee": ""
+   },
+   {
+    "ein": "202550613",
+    "name": "DELTA SIGMA THETA SORORITY",
+    "zip": "95378",
+    "city": "TRACY",
+    "ntee": ""
+   },
+   {
+    "ein": "237127433",
+    "name": "DELTA SIGMA THETA SORORITY INC",
+    "zip": "95150",
+    "city": "SAN JOSE",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "neg_ambig-5",
+  "bucket": "neg_ambig",
+  "label": "no",
+  "reason": "shared name, no place corroboration: never auto-match",
+  "sco": {
+   "propertyId": "1024249488",
+   "ownerName": "NEW HOPE COMMUNITY CHURCH",
+   "ownerAddress": null,
+   "city": "HAWAIIAN GARDENS",
+   "zip5": "90716",
+   "amount": 169.49,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "PAYPAL INC"
+  },
+  "irs": [
+   {
+    "ein": "330018499",
+    "name": "NEW HOPE COMMUNITY CHURCH",
+    "zip": "92027",
+    "city": "ESCONDIDO",
+    "ntee": ""
+   },
+   {
+    "ein": "352459962",
+    "name": "NEW HOPE COMMUNITY CHURCH",
+    "zip": "94002",
+    "city": "BELMONT",
+    "ntee": "X21"
+   },
+   {
+    "ein": "372071097",
+    "name": "NEW HOPE COMMUNITY CHURCH",
+    "zip": "96020",
+    "city": "CHESTER",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "neg_ambig-6",
+  "bucket": "neg_ambig",
+  "label": "no",
+  "reason": "Regents exists but 2 EINs and campuses: cannot pick an EIN without more evidence",
+  "sco": {
+   "propertyId": "1071135409",
+   "ownerName": "REGENTS OF THE UNIVERSITY OF CALIFORNIA",
+   "ownerAddress": null,
+   "city": "LA JOLLA",
+   "zip5": "92093",
+   "amount": 1000.0,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "UNIVERSITY OF SOUTH CAROLINA"
+  },
+  "irs": [
+   {
+    "ein": "941539563",
+    "name": "REGENTS OF THE UNIVERSITY OF CALIFORNIA",
+    "zip": "95064",
+    "city": "SANTA CRUZ",
+    "ntee": ""
+   },
+   {
+    "ein": "943067788",
+    "name": "REGENTS OF THE UNIVERSITY OF CALIFORNIA",
+    "zip": "94607",
+    "city": "OAKLAND",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "neg_ambig-7",
+  "bucket": "neg_ambig",
+  "label": "no",
+  "reason": "shared name, no place corroboration: never auto-match",
+  "sco": {
+   "propertyId": "1017915697",
+   "ownerName": "CALVARY BAPTIST CHURCH",
+   "ownerAddress": null,
+   "city": "SIMI VALLEY",
+   "zip5": "93063",
+   "amount": 400.0,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "UNITED PARCEL SERVICE OASIS SUPPLY CORP"
+  },
+  "irs": [
+   {
+    "ein": "237295472",
+    "name": "CALVARY BAPTIST CHURCH",
+    "zip": "94533",
+    "city": "FAIRFIELD",
+    "ntee": "X21"
+   },
+   {
+    "ein": "237428295",
+    "name": "CALVARY BAPTIST CHURCH",
+    "zip": "95673",
+    "city": "RIO LINDA",
+    "ntee": ""
+   },
+   {
+    "ein": "300019279",
+    "name": "CALVARY BAPTIST CHURCH",
+    "zip": "93535",
+    "city": "LANCASTER",
+    "ntee": "X20"
+   }
+  ]
+ },
+ {
+  "id": "neg_ambig-8",
+  "bucket": "neg_ambig",
+  "label": "no",
+  "reason": "shared name, no place corroboration: never auto-match",
+  "sco": {
+   "propertyId": "1019202309",
+   "ownerName": "CITY OF REFUGE MINISTRIES INC",
+   "ownerAddress": null,
+   "city": "LONG BEACH",
+   "zip5": "90803",
+   "amount": 101.82,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "MICROSOFT CORPORATION"
+  },
+  "irs": [
+   {
+    "ein": "330753492",
+    "name": "CITY OF REFUGE MINISTRIES",
+    "zip": "92804",
+    "city": "ANAHEIM",
+    "ntee": ""
+   },
+   {
+    "ein": "952910577",
+    "name": "CITY OF REFUGE MINISTRIES INC",
+    "zip": "90248",
+    "city": "GARDENA",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "neg_ambig-9",
+  "bucket": "neg_ambig",
+  "label": "no",
+  "reason": "shared name, no place corroboration: never auto-match",
+  "sco": {
+   "propertyId": "1036493348",
+   "ownerName": "COMMUNITY BAPTIST CHURCH",
+   "ownerAddress": null,
+   "city": null,
+   "zip5": "00000",
+   "amount": 500.0,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "NORTHROP GRUMMAN FEDERAL CREDIT UNION"
+  },
+  "irs": [
+   {
+    "ein": "237217682",
+    "name": "COMMUNITY BAPTIST CHURCH",
+    "zip": "94115",
+    "city": "SAN FRANCISCO",
+    "ntee": ""
+   },
+   {
+    "ein": "237408253",
+    "name": "COMMUNITY BAPTIST CHURCH",
+    "zip": "94401",
+    "city": "SAN MATEO",
+    "ntee": ""
+   },
+   {
+    "ein": "330021440",
+    "name": "COMMUNITY BAPTIST CHURCH",
+    "zip": "92028",
+    "city": "FALLBROOK",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "neg_ambig-10",
+  "bucket": "neg_ambig",
+  "label": "no",
+  "reason": "shared name, no place corroboration: never auto-match",
+  "sco": {
+   "propertyId": "989150630",
+   "ownerName": "UNITED PENTECOSTAL CHURCH",
+   "ownerAddress": null,
+   "city": "CARMICHAEL",
+   "zip5": "95608",
+   "amount": 341.71,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "FARMERS & MERCHANTS BANK OF CENTRAL CA"
+  },
+  "irs": [
+   {
+    "ein": "237303082",
+    "name": "UNITED PENTECOSTAL CHURCH INC",
+    "zip": "96080",
+    "city": "RED BLUFF",
+    "ntee": ""
+   },
+   {
+    "ein": "680018651",
+    "name": "UNITED PENTECOSTAL CHURCH",
+    "zip": "96007",
+    "city": "ANDERSON",
+    "ntee": ""
+   },
+   {
+    "ein": "680042742",
+    "name": "UNITED PENTECOSTAL CHURCH",
+    "zip": "95966",
+    "city": "OROVILLE",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "neg_ambig-11",
+  "bucket": "neg_ambig",
+  "label": "no",
+  "reason": "shared name, no place corroboration: never auto-match",
+  "sco": {
+   "propertyId": "964783725",
+   "ownerName": "CITY OF REFUGE MINISTRIES INC",
+   "ownerAddress": null,
+   "city": "UNKNOWN",
+   "zip5": "00000",
+   "amount": 550.0,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "BANK OF AMERICA - CALIFORNIA"
+  },
+  "irs": [
+   {
+    "ein": "330753492",
+    "name": "CITY OF REFUGE MINISTRIES",
+    "zip": "92804",
+    "city": "ANAHEIM",
+    "ntee": ""
+   },
+   {
+    "ein": "952910577",
+    "name": "CITY OF REFUGE MINISTRIES INC",
+    "zip": "90248",
+    "city": "GARDENA",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "neg_ambig-12",
+  "bucket": "neg_ambig",
+  "label": "no",
+  "reason": "shared name, no place corroboration: never auto-match",
+  "sco": {
+   "propertyId": "952286116",
+   "ownerName": "CALVARY COMMUNITY CHURCH",
+   "ownerAddress": null,
+   "city": "THOUNSAND OAKS",
+   "zip5": "91359",
+   "amount": 191.8,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "BANK OF AMERICA/FLEETBOSTON FINANCIAL CO"
+  },
+  "irs": [
+   {
+    "ein": "510165142",
+    "name": "CALVARY COMMUNITY CHURCH",
+    "zip": "92833",
+    "city": "FULLERTON",
+    "ntee": ""
+   },
+   {
+    "ein": "946123314",
+    "name": "CALVARY COMMUNITY CHURCH",
+    "zip": "95537",
+    "city": "FIELDS LDG",
+    "ntee": ""
+   },
+   {
+    "ein": "953274026",
+    "name": "CALVARY COMMUNITY CHURCH",
+    "zip": "90650",
+    "city": "NORWALK",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "neg_ambig-13",
+  "bucket": "neg_ambig",
+  "label": "no",
+  "reason": "shared name, no place corroboration: never auto-match",
+  "sco": {
+   "propertyId": "976579439",
+   "ownerName": "CITY OF REFUGE",
+   "ownerAddress": null,
+   "city": "UNKNOWN",
+   "zip5": "00000",
+   "amount": 200.0,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "BANK OF AMERICA - CALIFORNIA NA (318)"
+  },
+  "irs": [
+   {
+    "ein": "330823417",
+    "name": "CITY OF REFUGE",
+    "zip": "92844",
+    "city": "GARDEN GROVE",
+    "ntee": "X21"
+   },
+   {
+    "ein": "364986510",
+    "name": "CITY OF REFUGE",
+    "zip": "90660",
+    "city": "PICO RIVERA",
+    "ntee": "K30"
+   }
+  ]
+ },
+ {
+  "id": "neg_ambig-14",
+  "bucket": "neg_ambig",
+  "label": "no",
+  "reason": "shared name, no place corroboration: never auto-match",
+  "sco": {
+   "propertyId": "3314641",
+   "ownerName": "SOCIETY FOR INFORMATION DISPLAY",
+   "ownerAddress": null,
+   "city": "DEL REY",
+   "zip5": "90293",
+   "amount": 100.0,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "NEW YORK STATE OF"
+  },
+  "irs": [
+   {
+    "ein": "237181600",
+    "name": "SOCIETY FOR INFORMATION DISPLAY",
+    "zip": "95123",
+    "city": "SAN JOSE",
+    "ntee": ""
+   },
+   {
+    "ein": "237181607",
+    "name": "SOCIETY FOR INFORMATION DISPLAY",
+    "zip": "92835",
+    "city": "FULLERTON",
+    "ntee": ""
+   },
+   {
+    "ein": "954117779",
+    "name": "SOCIETY FOR INFORMATION DISPLAY",
+    "zip": "95008",
+    "city": "CAMPBELL",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "neg_place-0",
+  "bucket": "neg_place",
+  "label": "no",
+  "reason": "near name without place agreement",
+  "sco": {
+   "propertyId": "998901395",
+   "ownerName": "RICHIE-MADDEN CHILDRENS FOUNDATION",
+   "ownerAddress": null,
+   "city": "LOS ANGELES",
+   "zip5": "90068",
+   "amount": 900.0,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "RICHEMONT NORTH AMERICA, INC."
+  },
+  "irs": [
+   {
+    "ein": "263331434",
+    "name": "RICHIE-MADDEN FOUNDATION INC",
+    "zip": "91436",
+    "city": "ENCINO",
+    "ntee": "T23"
+   }
+  ]
+ },
+ {
+  "id": "neg_place-1",
+  "bucket": "neg_place",
+  "label": "no",
+  "reason": "near name without place agreement",
+  "sco": {
+   "propertyId": "18259116",
+   "ownerName": "ST JOSEPH MEDICAL CENTER",
+   "ownerAddress": null,
+   "city": null,
+   "zip5": null,
+   "amount": 103.0,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "STEWART TITLE OF CALIF., INC. STATE DIVISION"
+  },
+  "irs": [
+   {
+    "ein": "953874381",
+    "name": "ST JOSEPH CENTER",
+    "zip": "90291",
+    "city": "VENICE",
+    "ntee": "P200"
+   }
+  ]
+ },
+ {
+  "id": "neg_place-2",
+  "bucket": "neg_place",
+  "label": "no",
+  "reason": "near name without place agreement",
+  "sco": {
+   "propertyId": "1023366572",
+   "ownerName": "EXECUTIVE MANAGEMENT INVICTUS",
+   "ownerAddress": null,
+   "city": "LOS ANGELES",
+   "zip5": "90015",
+   "amount": 2572.88,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "BMW FINANCIAL SERVICES NA LLC"
+  },
+  "irs": [
+   {
+    "ein": "991631014",
+    "name": "EXECUTIVE MANAGEMENT ASSOCIATION INCORPORATED",
+    "zip": "92250",
+    "city": "HOLTVILLE",
+    "ntee": "J40"
+   }
+  ]
+ },
+ {
+  "id": "neg_place-3",
+  "bucket": "neg_place",
+  "label": "no",
+  "reason": "near name without place agreement",
+  "sco": {
+   "propertyId": "966629190",
+   "ownerName": "LENDERS FIRST CHOICE",
+   "ownerAddress": null,
+   "city": "IRVINE",
+   "zip5": "92618",
+   "amount": 210.06,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "PIERCE COUNTY BUDGET & FINANCE"
+  },
+  "irs": [
+   {
+    "ein": "320793964",
+    "name": "LENDERS CHOICE INC",
+    "zip": "92653",
+    "city": "LAGUNA HILLS",
+    "ntee": "B90"
+   }
+  ]
+ },
+ {
+  "id": "neg_place-4",
+  "bucket": "neg_place",
+  "label": "no",
+  "reason": "near name without place agreement",
+  "sco": {
+   "propertyId": "12657504",
+   "ownerName": "CALIFORNIA RESTAURANT INSURANCE",
+   "ownerAddress": null,
+   "city": "NORTH HOLLYWOOD",
+   "zip5": "91606",
+   "amount": 124.0,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "TENET HEALTHCARE CORPORATION"
+  },
+  "irs": [
+   {
+    "ein": "951241045",
+    "name": "CALIFORNIA RESTAURANT ASSOCIATION",
+    "zip": "95814",
+    "city": "SACRAMENTO",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "neg_place-5",
+  "bucket": "neg_place",
+  "label": "no",
+  "reason": "near name without place agreement",
+  "sco": {
+   "propertyId": "992952746",
+   "ownerName": "FROM THE GROUND UP",
+   "ownerAddress": null,
+   "city": "GLENDALE",
+   "zip5": "91206",
+   "amount": 250.0,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "WORLD'S FINEST CHOCOLATE"
+  },
+  "irs": [
+   {
+    "ein": "464950188",
+    "name": "FROM THE GROUND UP FARMS INC",
+    "zip": "95926",
+    "city": "CHICO",
+    "ntee": "W99"
+   }
+  ]
+ },
+ {
+  "id": "neg_place-6",
+  "bucket": "neg_place",
+  "label": "no",
+  "reason": "near name without place agreement",
+  "sco": {
+   "propertyId": "988902022",
+   "ownerName": "TORREY PINES SECURITIES INC",
+   "ownerAddress": null,
+   "city": "SAN DIEGO",
+   "zip5": "92122",
+   "amount": 187.98,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "VIAC SERVICES COMPANY"
+  },
+  "irs": [
+   {
+    "ein": "952541114",
+    "name": "TORREY PINES ASSOCIATION",
+    "zip": "92014",
+    "city": "DEL MAR",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "neg_place-7",
+  "bucket": "neg_place",
+  "label": "no",
+  "reason": "near name without place agreement",
+  "sco": {
+   "propertyId": "1045591588",
+   "ownerName": "BEL AIR INTERNET LLC",
+   "ownerAddress": null,
+   "city": "SHERMAN OAKS",
+   "zip5": "91403",
+   "amount": 461.75,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "AT&T SERVICES INC"
+  },
+  "irs": [
+   {
+    "ein": "950537632",
+    "name": "BEL-AIR ASSOCIATION",
+    "zip": "90077",
+    "city": "LOS ANGELES",
+    "ntee": ""
+   }
+  ]
+ },
+ {
+  "id": "neg_place-8",
+  "bucket": "neg_place",
+  "label": "no",
+  "reason": "near name without place agreement",
+  "sco": {
+   "propertyId": "1009950529",
+   "ownerName": "TOYS FOR TOTS",
+   "ownerAddress": null,
+   "city": "UNKNOWN",
+   "zip5": "00000",
+   "amount": 1212.0,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "BANK OF AMERICA - CALIFORNIA NA (318)"
+  },
+  "irs": [
+   {
+    "ein": "424310325",
+    "name": "TOYS FOR TOTS SF",
+    "zip": "94103",
+    "city": "SAN FRANCISCO",
+    "ntee": "P58"
+   }
+  ]
+ },
+ {
+  "id": "neg_place-9",
+  "bucket": "neg_place",
+  "label": "no",
+  "reason": "near name without place agreement",
+  "sco": {
+   "propertyId": "955915106",
+   "ownerName": "KINGDOM LAND DEVELOPMENT",
+   "ownerAddress": null,
+   "city": "CATHEDRAL CITY",
+   "zip5": "92234",
+   "amount": 190.62,
+   "shares": null,
+   "propertyType": "",
+   "holderName": "LIBERTY ESCROW INC"
+  },
+  "irs": [
+   {
+    "ein": "320483333",
+    "name": "KINGDOM DEVELOPMENT INC",
+    "zip": "92507",
+    "city": "RIVERSIDE",
+    "ntee": "L20"
+   }
+  ]
+ }
+]

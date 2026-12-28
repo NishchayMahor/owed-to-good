@@ -55,3 +55,14 @@ describe("buildOrgIndex", () => {
     expect(EO_CA_URL).toBe("https://www.irs.gov/pub/irs-soi/eo_ca.csv");
   });
 });
+
+describe("buildOrgIndex duplicate EINs", () => {
+  it("keeps only the first row of a repeated EIN in both byEin and byName", async () => {
+    const first = org("000000009", "SAN DIEGO FOOD BANK", "92101");
+    const repeat = org("000000009", "SAN DIEGO FOOD BANK", "92102");
+    const index = await buildOrgIndex(stream([first, repeat]));
+    expect(index.get("000000009")).toBe(first);
+    expect(index.byName.get("SAN DIEGO FOOD BANK")).toEqual([{ org: first, strippedTypes: [] }]);
+    expect(index.isUniqueName("SAN DIEGO FOOD BANK")).toBe(true);
+  });
+});

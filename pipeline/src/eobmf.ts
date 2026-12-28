@@ -24,6 +24,8 @@ export async function buildOrgIndex(orgs: AsyncIterable<EoOrg>): Promise<OrgInde
   const byName = new Map<string, IndexedOrg[]>();
   const byEin = new Map<string, EoOrg>();
   for await (const org of orgs) {
+    // A repeated EIN is the same organization again; the first row wins everywhere.
+    if (byEin.has(org.ein)) continue;
     byEin.set(org.ein, org);
     const { norm, strippedTypes } = normalizeName(org.name);
     if (norm === "") continue;
