@@ -1,0 +1,10 @@
+node_modules/
+.next/
+.amplify/
+.secrets/
+.superpowers/
+data-raw/
+.env*
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store

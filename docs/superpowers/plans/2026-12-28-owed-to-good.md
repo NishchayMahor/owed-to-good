@@ -6,7 +6,7 @@
 
 **Architecture:** One portable TypeScript pipeline module (download → normalize → match → aggregate) run locally first and lifted to a single scheduled Amplify function only if it fits limits; matched results (small) are published to Amplify Data; a Next.js app serves search, org pages and stats. No AI in the matching path.
 
-**Tech Stack:** Amplify Gen 3 (`amplify.jsonc`), TypeScript, Next.js, Vitest, Papaparse (streaming CSV), unzipper, Amplify Data (managed Postgres; swap to DynamoDB if Postgres is not $0 — verify Task 1).
+**Tech Stack:** Amplify Gen 3 (`amplify.jsonc`), TypeScript, Next.js, Vitest, Papaparse (streaming CSV), unzipper, Gen 3 backend block with managed Postgres (the skill's Gen 3 way; "Amplify Data" is Gen 2 wording; swap store if Postgres is not $0 — verify at first deploy).
 
 **Spec:** `docs/superpowers/specs/2026-12-28-owed-to-good-design.md`
 
@@ -126,7 +126,7 @@
 ### Task 8: Publish to Amplify Data
 
 **Files:**
-- Create: `amplify/data/resource.ts` models `Org`, `Match`, `Stat`; `pipeline/src/publish.ts`
+- Create: Gen 3 backend migrations defining tables `org`, `match`, `stat` (public schema, RLS read policies for anonymous read); `pipeline/src/publish.ts`
 - Test: `pipeline/test/publish.test.ts` (against a mock client interface)
 
 **Interfaces:**
@@ -141,7 +141,7 @@
 - Test: `app/test/*.test.tsx` (component tests)
 
 **Interfaces:**
-- Consumes: Task 8 models via Amplify Data client.
+- Consumes: Task 8 tables via the Gen 3 backend client (publishable key, RLS-guarded reads).
 
 - [ ] **Step 1: Failing tests: search returns orgs by name fragment and exact EIN; empty state shows official-site link; org page renders rule sentence + official link per match; ≥ $100 default filter toggle; synthetic 500-match org paginates**
 - [ ] **Step 2–4: FAIL → implement (server components; print stylesheet for the claim packet; checklist copy from spec) → PASS; deploy; commit**
