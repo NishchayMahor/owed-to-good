@@ -4,6 +4,9 @@
  * One publish is one transaction: rows that changed are upserted, rows the run no longer has are
  * deleted, and flush() commits. Readers see the previous snapshot until then, and a publish that
  * fails leaves it in place once the connection closes. Use one client per publish.
+ *
+ * A run that looks broken (no orgs, no matches, or too much of a table gone) is rolled back unless
+ * mass deletion is allowed.
  */
 import type { Stats } from "./aggregate";
 import type { DataClient, MatchRow, OrgRow } from "./publish";
@@ -15,16 +18,26 @@ export type Queryable = {
 
 /** pg reads libpq's sslrootcert=system as a file name, so the URI is passed on as separate fields. */
 export function connectionConfig(uri: string) {
-  const url = new URL(uri);
-  return {
-    host: url.hostname,
-    port: Number(url.port || 5432),
-    user: decodeURIComponent(url.username),
-    password: decodeURIComponent(url.password),
-    database: decodeURIComponent(url.pathname.slice(1)),
-    ssl: url.searchParams.get("sslmode") !== "disable",
-  };
+  try {
+    const url = new URL(uri);
+    // "user:password@host" without a scheme parses too, with the password in the path.
+    if (!/^postgres(ql)?:$/.test(url.protocol) || !url.hostname) throw new Error();
+    return {
+      host: url.hostname,
+      port: Number(url.port || 5432),
+      user: decodeURIComponent(url.username),
+      password: decodeURIComponent(url.password),
+      database: decodeURIComponent(url.pathname.slice(1)),
+      ssl: url.searchParams.get("sslmode") !== "disable",
+    };
+  } catch {
+    // Node's error carries the whole input, password included, so none of it is passed on.
+    throw new Error("OTG_DB_URI is not a valid URL");
+  }
 }
+
+/** A publish may not delete more than this share of a table's rows. */
+const MAX_DELETED_SHARE = 0.3;
 
 type Column = [name: string, type: "text" | "numeric" | "integer" | "smallint" | "boolean"];
 
@@ -143,12 +156,14 @@ class Table<T> {
     return { written: changed.length };
   }
 
-  /** Deletes the rows this publish did not send. */
-  async sweep(): Promise<void> {
+  /** How many rows this publish sent, how many the table held, and which of those it did not send. */
+  async tally(): Promise<{ sent: number; saved: number; stale: string[] }> {
     const saved = await this.load();
-    const stale = [...saved.keys()]
-      .filter((key) => !this.sent.has(key))
-      .map((key) => Object.fromEntries((JSON.parse(key) as string[]).map((value, i) => [this.spec.key[i], value])));
+    return { sent: this.sent.size, saved: saved.size, stale: [...saved.keys()].filter((key) => !this.sent.has(key)) };
+  }
+
+  async delete(keys: string[]): Promise<void> {
+    const stale = keys.map((key) => Object.fromEntries((JSON.parse(key) as string[]).map((value, i) => [this.spec.key[i], value])));
     if (stale.length === 0) return;
     const { name, columns, key } = this.spec;
     const list = key.join(", ");
@@ -160,12 +175,30 @@ class Table<T> {
   }
 }
 
+type Tally = { sent: number; saved: number; stale: string[] };
+
+/** Why this publish should not go through, if it should not. */
+function refusalReason(orgs: Tally, matches: Tally): string | undefined {
+  if (orgs.sent === 0 || matches.sent === 0) {
+    return `the run has ${orgs.sent} org rows and ${matches.sent} match rows`;
+  }
+  if ([orgs, matches].some((t) => t.stale.length > t.saved * MAX_DELETED_SHARE)) {
+    return (
+      `it would delete ${orgs.stale.length} of ${orgs.saved} org rows and ` +
+      `${matches.stale.length} of ${matches.saved} match rows, more than ${MAX_DELETED_SHARE * 100}% of a table`
+    );
+  }
+}
+
 export class PgDataClient implements DataClient {
   private readonly orgs: Table<OrgRow>;
   private readonly matches: Table<MatchRow>;
   private begun?: Promise<unknown>;
 
-  constructor(private readonly db: Queryable) {
+  constructor(
+    private readonly db: Queryable,
+    private readonly options: { allowMassDeletion?: boolean } = {},
+  ) {
     this.orgs = new Table(db, ORG);
     this.matches = new Table(db, MATCH);
   }
@@ -207,9 +240,16 @@ export class PgDataClient implements DataClient {
 
   async flush() {
     await this.begin();
+    const orgs = await this.orgs.tally();
+    const matches = await this.matches.tally();
+    const refusal = this.options.allowMassDeletion ? undefined : refusalReason(orgs, matches);
+    if (refusal) {
+      await this.db.query("rollback");
+      throw new Error(`publish refused, nothing changed: ${refusal} (--allow-mass-deletion overrides)`);
+    }
     // Matches first: they point at orgs.
-    await this.matches.sweep();
-    await this.orgs.sweep();
+    await this.matches.delete(matches.stale);
+    await this.orgs.delete(orgs.stale);
     await this.db.query("commit");
   }
 }
