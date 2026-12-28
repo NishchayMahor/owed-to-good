@@ -22,7 +22,7 @@ export default function MethodologyPage() {
           the owner name on the state record, <em>and</em> the place agrees: the same 5-digit ZIP,
           or the same city when the name belongs to only one organization statewide and is
           distinctive: three or more meaningful words, no type-bearing suffix trimmed, and not
-          congregation-style.
+          congregation-style (a name like FIRST BAPTIST CHURCH that repeats across towns).
         </dd>
         <dt className="tier tier-2">{TIER_LABELS[2]}</dt>
         <dd>
@@ -30,8 +30,8 @@ export default function MethodologyPage() {
           type-bearing suffix (like “ASSN” or “CORP”) had to be trimmed to make the names equal,
           and not a congregation-style name that repeats across chapters. But one leg of the
           strong case is missing. Either the name belongs to only one organization statewide while
-          the record carries no ZIP or city agreement to corroborate it, or the name is shared by
-          several organizations and the record’s city picks exactly one of them. Each match’s
+          the record carries no ZIP or city agreement to corroborate it, or several organizations
+          share the name and the record’s city picks exactly one of them. Each match’s
           evidence sentence says which case it is.
         </dd>
         <dt className="tier tier-3">{TIER_LABELS[3]}</dt>
@@ -51,10 +51,10 @@ export default function MethodologyPage() {
 
       <h2>How we checked ourselves</h2>
       <p>
-        Before building the matcher we hand-labelled a stratified sample of 100 candidate pairs
-        from the public data. On that sample, Tier 1 precision measured 100%, and our test suite
+        Before building the matcher we hand-checked a sample of 100 candidate matches from the
+        public data. On that sample, Tier 1 precision measured 100%, and our test suite
         permanently gates Tier 1 at ≥ 99% and Tier 2 at ≥ 95%; the build fails if a change to the
-        matcher drops below that. The labelled sample’s findings and the run reports live in the
+        matcher drops below that. The sample’s findings and the run reports live in the
         public repository under <code>docs/superpowers/specs/golden-sample-notes.md</code> and{" "}
         <code>docs/proof/</code>, so anyone can re-check the work.
       </p>

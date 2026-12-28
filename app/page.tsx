@@ -45,7 +45,7 @@ export default async function Home() {
           </li>
           <li>
             <h3>Claim at the official site</h3>
-            <p>Print the claim packet, gather three documents, and file free at{" "}
+            <p>Print the claim packet, gather the documents it lists, and file free at{" "}
             <a href={OFFICIAL_SITE} rel="noopener">claimit.ca.gov</a>. We never touch the claim.</p>
           </li>
         </ol>
