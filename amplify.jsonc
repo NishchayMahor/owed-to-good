@@ -1,6 +1,8 @@
 {
   // AWS Amplify Gen 3. `aws amplifygen3 create` and `deploy` run after `aws login`.
   "name": "owed-to-good",
+  // Turns on the managed Postgres backend; a deploy applies migrations/.
+  "backend": {},
   "deploy": {
     "install": "npm ci",
     "build": "npx @aws-amplifygen3/adapter-nextjs",
