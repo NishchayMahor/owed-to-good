@@ -26,6 +26,10 @@ describe("normalizeName", () => {
     expect(normalizeName("WORLD CORPORATION")).toEqual({ norm: "WORLD CORPORATION", strippedTypes: [] });
   });
 
+  it("keeps a type suffix when only the legal suffix after it can go and 2 tokens would remain", () => {
+    expect(normalizeName("X Y CO INC")).toEqual({ norm: "X Y CO", strippedTypes: [] });
+  });
+
   it("strips a combination of trailing suffixes", () => {
     expect(normalizeName("Bay Area Rescue Assn, Inc.")).toEqual({
       norm: "BAY AREA RESCUE",
