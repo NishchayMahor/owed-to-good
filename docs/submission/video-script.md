@@ -1,6 +1,6 @@
 # Video script (under 3 minutes)
 
-> DRAFT for Nishchay's review. Target: ~2:45 at a spoken ~140 wpm. Narration below is ~370 words. All narration is Nishchay's voice (recorded or live). No third-party trademarks, logos or music. Every screen capture marked **[CAPTURE: ...]** must be recorded by Nishchay from the live site; use the production URL if deployed, otherwise the preview URL.
+> DRAFT for Nishchay's review. Target: ~2:45 at a spoken ~140 wpm. Narration below is ~420 words; pause a beat between scenes. All narration is Nishchay's voice (recorded or live). No third-party trademarks, logos or music. Every screen capture marked **[CAPTURE: ...]** must be recorded by Nishchay from the live site; use the production URL if deployed, otherwise the preview URL.
 
 ## Shot list
 
@@ -34,7 +34,13 @@
 
 > We hand-verified 24 matches against official records. Our strongest tier scored zero wrong out of twelve. The hand-check also proved two match paths too weak, so we demoted a thousand and fifty-one matches and deleted one and a half million dollars from our own headline. When a site tells people money is theirs, shrinking the number is the feature.
 
-### 6. The close (2:15-2:45)
+### 6. What's next (2:15-2:35)
+
+**[CAPTURE: slow pan over the stats page, then back to the hero]**
+
+> This is week one. Next: every state that publishes its records, continuous monitoring so new money gets matched the week it appears, and better claim help for the smallest organizations. And it's already real: three San Diego pantries heard from us this week.
+
+### 7. The close (2:35-2:55)
 
 **[CAPTURE: homepage with the "not affiliated with the State of California" banner visible; end card with the URL]**
 
