@@ -1,0 +1,32 @@
+/** Plain-words labels for NTEE major groups, for the stats page. */
+export const NTEE_LABELS: Record<string, string> = {
+  A: "Arts & culture",
+  B: "Education",
+  C: "Environment",
+  D: "Animal welfare",
+  E: "Health care",
+  F: "Mental health",
+  G: "Disease research & support",
+  H: "Medical research",
+  I: "Crime & legal aid",
+  J: "Employment",
+  K: "Food & agriculture",
+  L: "Housing & shelter",
+  M: "Public safety & disaster relief",
+  N: "Recreation & sports",
+  O: "Youth development",
+  P: "Human services",
+  Q: "International",
+  R: "Civil rights & advocacy",
+  S: "Community improvement",
+  T: "Philanthropy & grantmaking",
+  U: "Science & technology",
+  V: "Social science",
+  W: "Public & societal benefit",
+  X: "Religion",
+  Y: "Mutual benefit",
+  Z: "Unknown",
+  "?": "Not classified by the IRS",
+};
+
+export const nteeLabel = (code: string) => NTEE_LABELS[code] ?? `Group ${code}`;

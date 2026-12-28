@@ -63,7 +63,8 @@ describe("MatchTable", () => {
 
   test("a 500-match org paginates", () => {
     const matches = Array.from({ length: 500 }, (_, i) =>
-      synthetic({ propertyId: `PROP-${String(i).padStart(3, "0")}`, amount: 100 + i }),
+      // Descending amounts so the component's amount-descending sort keeps file order.
+      synthetic({ propertyId: `PROP-${String(i).padStart(3, "0")}`, amount: 1000 - i }),
     );
     render(<MatchTable matches={matches} />);
     expect(screen.getByText("PROP-000")).toBeTruthy();
