@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { OFFICIAL_SITE, TIER_LABELS } from "@/app/lib/format";
 
-export const metadata: Metadata = { title: "How we match — Owed to Good" };
+export const metadata: Metadata = { title: "How we match" };
 
 export default function MethodologyPage() {
   return (

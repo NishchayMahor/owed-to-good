@@ -28,7 +28,7 @@ async function paramEin(params: Props["params"]): Promise<string> {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const org = await getDataSource().getOrg(await paramEin(params));
-  return { title: org ? `${org.name} — Owed to Good` : "Organization not found — Owed to Good" };
+  return { title: org ? org.name : "Organization not found" };
 }
 
 export default async function OrgPage({ params }: Props) {

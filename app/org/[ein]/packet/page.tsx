@@ -30,7 +30,7 @@ async function paramEin(params: Props["params"]): Promise<string> {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const org = await getDataSource().getOrg(await paramEin(params));
-  return { title: org ? `Claim packet — ${org.name}` : "Claim packet — Owed to Good" };
+  return { title: org ? { absolute: `Claim packet — ${org.name}` } : "Claim packet" };
 }
 
 export default async function PacketPage({ params }: Props) {

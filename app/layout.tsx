@@ -1,13 +1,24 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import Banner from "@/app/components/Banner";
 import "./globals.css";
 
+const description =
+  "Free lookup: is the State of California holding unclaimed money for your nonprofit? Official records behind every match.";
+
 export const metadata: Metadata = {
-  title: "Owed to Good — unclaimed money for California nonprofits",
-  description:
-    "A free, independent index matching California nonprofits to unclaimed property held by the State Controller. Every match shows its evidence and links the official claim site.",
+  // Social previews need absolute image URLs.
+  metadataBase: new URL("https://owed-to-good.amplify.app"),
+  title: {
+    default: "Owed to Good — unclaimed money for California nonprofits",
+    template: "%s — Owed to Good",
+  },
+  description,
+  openGraph: { type: "website", siteName: "Owed to Good", locale: "en_US" },
+  twitter: { card: "summary_large_image" },
 };
+
+export const viewport: Viewport = { themeColor: "#0e4a2f" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

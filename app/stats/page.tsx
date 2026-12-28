@@ -6,7 +6,7 @@ import { nteeLabel } from "@/app/lib/ntee";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = { title: "The numbers — Owed to Good" };
+export const metadata: Metadata = { title: "The numbers" };
 
 /** byCity keys come straight from messy state records; keep only the ones that look like places. */
 const looksLikeCity = (name: string) => /^[A-Z][A-Z .'-]{2,}$/.test(name) && name !== "UNKNOWN";
