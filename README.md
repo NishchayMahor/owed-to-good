@@ -2,7 +2,7 @@
 
 A free site that matches California charities, schools and food pantries to unclaimed property held by the California State Controller. Every match shows the official record behind it and a link to the official claim site.
 
-**Status:** in development. The matching pipeline and pages are not built yet.
+**Status:** the matching pipeline, the matcher and a live preview site are built; verification and submission are in progress.
 
 > Owed to Good is independent and free. It is not affiliated with the State of California. Claims are filed only at the official State Controller site. We never charge a fee, never file claims, and never contact property owners.
 
@@ -38,7 +38,7 @@ aws amplifygen3 deploy
 
 ## Weekly refresh
 
-Currently operator-run (one command); no scheduled compute. Amplify Gen 3 has no scheduled functions, so someone downloads and checks the new files and then runs the one pipeline command that publishes them, following [the runbook](scripts/refresh.md) (`npm run refresh:help` prints it).
+Currently operator-run; no scheduled compute, because Amplify Gen 3 has no scheduled functions. The refresh is a five-step [runbook](scripts/refresh.md) (`npm run refresh:help` prints it); only its publish step is one command.
 
 ## License
 

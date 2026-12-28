@@ -1,8 +1,8 @@
 # Weekly refresh runbook
 
-The State Controller publishes new files weekly. Nothing refreshes the site on a schedule: someone runs these steps. Run them from the repository root, in one terminal, and stop if a step fails.
+The State Controller publishes new files weekly. Nothing refreshes the site on a schedule: someone runs these steps. Run them from the repository root, in one terminal, and stop if a step fails. The later steps use `$DIR` from step 1: if you reopen the shell, set it again to the same folder (for example `DIR=../data-raw/weekly/2026-12-28`).
 
-You need Node.js 24, `npm ci`, the AWS CLI signed in (`aws login`), and about 700 MB of free disk per week kept.
+You need Node.js 24, `npm ci`, the AWS CLI signed in (`aws login`), and roughly 700 MB (estimate) of free disk for each week you keep.
 
 ## 1. Download into a new folder
 
@@ -10,21 +10,26 @@ You need Node.js 24, `npm ci`, the AWS CLI signed in (`aws login`), and about 70
 DIR=../data-raw/weekly/$(date +%F)
 mkdir -p "$DIR/irs"
 
-# State Controller zips (about 650 MB). Also writes $DIR/sco/manifest.json.
+# State Controller zips (estimated 650 MB). Also writes $DIR/sco/manifest.json.
 npx tsx -e "import { downloadScoZips } from './pipeline/src/fetch.ts'; downloadScoZips(process.argv[1]).then(console.log)" "$DIR/sco"
 
-# IRS list of California exempt organizations (about 36 MB).
+# IRS list of California exempt organizations (estimated 36 MB).
 curl -fSL -o "$DIR/irs/eo_ca.csv" https://www.irs.gov/pub/irs-soi/eo_ca.csv
 ```
 
-## 2. Check the files
+## 2. Compare with the last accepted files
+
+`../data-raw/manifest.sha256` holds the hashes of the files last published.
 
 ```bash
-node -e 'for (const f of JSON.parse(require("fs").readFileSync(0, "utf8")).files) console.log(f.sha256 + "  " + f.file)' < "$DIR/sco/manifest.json" | (cd "$DIR/sco" && shasum -a 256 -c -)
-(cd "$DIR" && shasum -a 256 irs/eo_ca.csv | tee irs.sha256)
+(cd "$DIR" && shasum -a 256 -c ../../manifest.sha256)
 ```
 
-Both zips must say `OK`. The hashes are the ones recorded at download time (neither source publishes its own), so this shows the files have not changed since. The `lastModified` dates in `manifest.json` should be newer than last week's.
+- `OK` means the file is the same as last time. If all three say `OK`, there is no new data: stop here.
+- `FAILED` means the file differs, which is expected when a new one has been published: carry on. The State Controller zips change weekly; the IRS file changes less often, so `OK` for it alone is normal.
+- `FAILED open or read` means a file is missing: repeat step 1.
+
+This only tells new files from old ones. It cannot show that a new file is correct (neither source publishes hashes). The download fails on a short zip, the run stops on rejected rows, and the publish guard in step 4 is the final safety net.
 
 ## 3. Run locally first
 
@@ -32,13 +37,15 @@ Both zips must say `OK`. The hashes are the ones recorded at download time (neit
 npx tsx pipeline/src/run.ts --sco-dir "$DIR/sco" --eo "$DIR/irs/eo_ca.csv" --out "$DIR/out" --no-tier3
 ```
 
-This takes about a minute ([measured](../docs/proof/refresh-measurement.md)) and touches no database. It writes `orgs.json`, `matches.json` and `stats.json` to `$DIR/out`. Read the printed summary and compare `records`, `orgCount` and `totalDollars` with last week's. A rejected row or an empty file stops the run; do not work around it.
+This takes about a minute ([measured](../docs/proof/refresh-measurement.md)) and touches no database. It writes `orgs.json`, `matches.json` and `stats.json` to `$DIR/out`. Compare `orgCount` and `totalDollars` in `$DIR/out/stats.json`, and `records` in the printed summary, with last week's. A rejected row or an empty file stops the run; do not work around it.
 
 To look at the new data in a local copy of the site:
 
 ```bash
 OTG_DATA_DIR="$DIR/out" npm run dev
 ```
+
+The local site reads these files once and keeps them while it runs. If you run step 3 again into the same folder, restart the dev server.
 
 ## 4. Publish to the live preview database
 
@@ -61,5 +68,11 @@ Read the counts in the message, then check the files and `$DIR/out` (already wri
 ## 5. Check the site
 
 Open https://preview-e4e3--owed-to-good.amplify.app and `/stats`. Allow about 1 hour: the site caches what it reads, so pages can show old data, or disagree with each other, until then. The search list is also cached by browsers, which may show one old copy after the hour is up (for up to a day).
+
+Once the site looks right, record these files as the last accepted ones:
+
+```bash
+(cd "$DIR" && shasum -a 256 sco/*.zip irs/eo_ca.csv) > ../data-raw/manifest.sha256
+```
 
 This runbook publishes to `preview` only.

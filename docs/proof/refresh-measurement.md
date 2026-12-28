@@ -11,7 +11,7 @@ Measured Dec 28, 2026 on an Apple M4 Mac with 24 GB of memory, Node 24.11.0:
 | Measure | Value |
 |---|---|
 | Wall time | 53.93 s |
-| Peak RSS (maximum resident set size) | 418,136,064 bytes (about 418 MB) |
+| Peak RSS (maximum resident set size) | 418,136,064 bytes (≈418 MB, rounded) |
 | SCO records read | 15,302,298 (0 rejects) |
 | Org rows / match rows written | 9,815 / 23,187 |
 | Total dollars (without holder-like orgs) | $24,544,050.65 |
