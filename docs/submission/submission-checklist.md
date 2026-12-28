@@ -8,7 +8,7 @@
 |---|---|---|---|
 | Live public app URL | Public app on AWS Amplify | Preview live at https://preview-e4e3--owed-to-good.amplify.app; **production not deployed** | Nishchay decides preview vs production deploy; Jet preps the deploy if chosen |
 | Public repo | OSI license + README | Repo private; MIT license and README present locally (verify at gate) | Nishchay flips the repo public |
-| Video | Under 3 min; #AWSAmplifyCompetition FIRST in description; no third-party marks/music | Script drafted: docs/submission/video-script.md | Nishchay records captures and narration, uploads, pastes description |
+| Video | Under 3 min; #AWSAmplifyCompetition FIRST in description; no third-party marks/music | DONE: brag.mp4 rendered (1:54, v2 script, cloned voice) and approved by Nishchay Dec 28. File: ~/Developer/kaggle/otg-video/brag-output/brag.mp4 | Nishchay uploads it and pastes the description (share-copy.txt) |
 | Article | 500+ words, MUST include running cost, posted on builder.aws.com, tag #social-good | Draft done (~800 words, running-cost section included): docs/submission/article-draft.md | Nishchay reviews, fills in <REPO_URL> (app URL is already in), posts from his builder.aws.com profile |
 | Agent Toolkit Amplify skill proof | Evidence the skill was used | Committed: docs/proof/agent-toolkit-install.md (referenced in article) | Done; Jet keeps it referenced |
 | #social-good tag | On the submission/article | In the article draft header | Nishchay applies when posting |
@@ -22,7 +22,7 @@
 | Category | Social Good | Decided | Done |
 | App URL | https://owed-to-good.amplify.app (see gate decision) | Pending gate | Nishchay |
 | Repo URL | <REPO_URL> | Pending repo publish | Nishchay |
-| Video URL | Pending recording/upload | Pending | Nishchay |
+| Video URL | Pending upload (file ready and approved) | Pending | Nishchay |
 | Article URL | Pending posting | Pending | Nishchay |
 | Description/summary text | Reuse the video description's paragraph (minus the hashtag line) | Drafted in video-script.md | Jet drafted; Nishchay pastes |
 | Final submit click | On Nishchay's account only | Pending | Nishchay |
