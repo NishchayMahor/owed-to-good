@@ -186,4 +186,16 @@ describe("BackendSource", () => {
     await expect(source.listOrgs()).rejects.toThrow(/boom/);
     expect(await source.listOrgs()).toHaveLength(2500);
   });
+
+  test("turns numeric columns that arrive as strings into numbers, keeping nulls", async () => {
+    const asStrings = {
+      org: [{ ...orgRow(eins[0]), total: "12.50", share_count: "0" }],
+      match: [{ ...tables.match[0], amount: "12.50", shares: null }],
+      stat: [{ ...tables.stat[0], total_dollars: "12.50" }],
+    };
+    const source = new BackendSource(() => fakeClient(asStrings).client);
+    expect(await source.getOrg(eins[0])).toMatchObject({ total: 12.5, shareCount: 0 });
+    expect((await source.getMatches(eins[0]))[0]).toMatchObject({ amount: 12.5, shares: null });
+    expect((await source.getStats()).totalDollars).toBe(12.5);
+  });
 });

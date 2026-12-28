@@ -194,13 +194,16 @@ type StatRecord = {
   dollars_by_tier: Stats["dollarsByTier"];
 };
 
+/** Postgres numeric columns can arrive as strings. */
+const numberOrNull = (value: number | null) => (value === null ? null : Number(value));
+
 const toOrgRow = (r: OrgRecord): OrgRow => ({
   ein: r.ein,
   name: r.name,
   nameNorm: r.name_norm,
   city: r.city,
-  total: r.total,
-  shareCount: r.share_count,
+  total: Number(r.total),
+  shareCount: Number(r.share_count),
   matchCount: r.match_count,
   tiers: { 1: r.tier1_count, 2: r.tier2_count, 3: r.tier3_count },
   holderLike: r.holder_like,
@@ -215,8 +218,8 @@ const toMatchRow = (r: MatchRecord): MatchRow => ({
   ownerAddress: r.owner_address,
   city: r.city,
   zip5: r.zip5,
-  amount: r.amount,
-  shares: r.shares,
+  amount: numberOrNull(r.amount),
+  shares: numberOrNull(r.shares),
   propertyType: r.property_type,
   holderName: r.holder_name,
 });
@@ -236,7 +239,7 @@ export class BackendSource implements DataSource {
     const row = (await unwrap(this.from("stat").select("*").maybeSingle())) as StatRecord | null;
     if (!row) throw new Error("backend has no published data");
     return {
-      totalDollars: row.total_dollars,
+      totalDollars: Number(row.total_dollars),
       orgCount: row.org_count,
       holderLikeCount: row.holder_like_count,
       byCity: row.by_city,
