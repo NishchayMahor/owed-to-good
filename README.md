@@ -29,7 +29,7 @@ npm run build
 
 ## Deploy
 
-Hosted on AWS Amplify Gen 3, configured in `amplify.jsonc`. With AWS credentials (`aws login`):
+Deploys to AWS Amplify Gen 3, configured in `amplify.jsonc`. With AWS credentials (`aws login`):
 
 ```bash
 aws amplifygen3 create

@@ -5,7 +5,7 @@ Scaffolded Dec 28, 2026, following the `aws-amplify` skill (`references/getting-
 step is the Gen 3 Next.js adapter.
 
 ```
-$ npx create-next-app@latest owed-to-good --ts --app --eslint --no-tailwind --empty ...
+$ NEXT_TELEMETRY_DISABLED=1 npx --yes create-next-app@latest owed-to-good --ts --app --eslint --no-tailwind --no-src-dir --no-react-compiler --no-cache-components --empty --no-agents-md --no-agent-feedback --use-npm --skip-install --disable-git --import-alias "@/*" --yes </dev/null
 Success! Created owed-to-good
 
 $ aws amplifygen3 create
