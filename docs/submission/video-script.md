@@ -26,7 +26,7 @@
 
 **[CAPTURE: click "claim packet" on San Diego Rescue Mission's page; show the printable one-pager, then the print preview]**
 
-> One click prints a claim packet: every property, the documents the state needs, and the official claim link. The San Diego Rescue Mission's packet lists one thousand eight hundred eighty-three dollars and eighty-seven cents in candidate matches across six records, one of them verified against the Mission's own IRS address.
+> One click prints a claim packet: every property, the documents the state needs, and the official claim link. The San Diego Rescue Mission's packet lists one thousand eight hundred eighty-three dollars and eighty-seven cents in possible matches across six records, one of them verified against the Mission's own IRS address.
 
 ### 5. The honesty beat (1:45-2:15)
 
