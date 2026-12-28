@@ -150,16 +150,27 @@ function matchExact(
   if (cityPicked.length === 1) {
     // Same city without ZIP agreement: Tier 1 only for a statewide-unique name (PO-box ZIPs make
     // ZIP disagreement weak evidence; a shared name needs the stronger demotion to Tier 2).
-    const hasRecZip = realZip(rec.zip5) !== null;
+    const picked = cityPicked[0].org;
+    const bothZips = realZip(rec.zip5) !== null && realZip(picked.zip5) !== null;
     if (unique) {
-      return found(
-        rec,
-        cityPicked[0].org,
-        1,
-        hasRecZip ? "Exact name and city match (ZIPs differ)" : "Exact name and city match (record has no ZIP)",
-      );
+      // A big city holds many parishes of the same saint or congregation, so two actually
+      // different ZIPs inside one city are a real disagreement for such names.
+      if (bothZips && congregationLike(norm)) {
+        return found(
+          rec,
+          picked,
+          2,
+          "Exact name and city match, but the ZIPs differ and congregation names repeat across parishes",
+        );
+      }
+      const rule = bothZips
+        ? "Exact name and city match (ZIPs differ)"
+        : realZip(rec.zip5) === null
+          ? "Exact name and city match (record has no ZIP)"
+          : "Exact name and city match (organization has no ZIP)";
+      return found(rec, picked, 1, rule);
     }
-    return found(rec, cityPicked[0].org, 2, "Exact name and city match");
+    return found(rec, picked, 2, "Exact name and city match");
   }
   if (cityPicked.length > 1) return null;
 
@@ -169,11 +180,19 @@ function matchExact(
   const suffixInvolved = recStripped.length > 0 || only.strippedTypes.length > 0;
   const distinctive = norm.split(" ").length >= 3 && !suffixInvolved && !congregationLike(norm);
   if (distinctive) return found(rec, only.org, 2, "Exact name, the only one statewide");
+  const reasons: string[] = [];
+  if (congregationLike(norm)) reasons.push("congregation names repeat across chapters");
+  if (suffixInvolved) reasons.push("the names agree only after suffix trimming");
+  if (norm.split(" ").length < 3) reasons.push("the name is short");
+  const place =
+    realZip(rec.zip5) === null && normCity(rec.city) === null
+      ? "the record has no address to corroborate"
+      : "the addresses disagree";
   return found(
     rec,
     only.org,
     3,
-    `Exact name, the only one statewide, but short or suffix-trimmed and the addresses disagree \u2014 ${CAUTION}`,
+    `Exact name, the only one statewide, but ${reasons.join(", ")} and ${place} \u2014 ${CAUTION}`,
   );
 }
 

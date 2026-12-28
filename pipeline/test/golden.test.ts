@@ -76,8 +76,9 @@ describe("golden sample gate", () => {
   it("keeps Tier 2 precision at or above 95% on decided pairs", async () => {
     const { tp, fp, failures } = precision(await run(), 2);
     const total = tp + fp;
+    expect(tp, "Tier 2 must predict something or the gate is vacuous").toBeGreaterThan(0);
     expect(
-      total === 0 ? 1 : tp / total,
+      tp / total,
       `Tier 2 precision ${tp}/${total}; false positives: ${failures.join("; ") || "none"}`,
     ).toBeGreaterThanOrEqual(0.95);
   });

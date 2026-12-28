@@ -55,6 +55,16 @@ describe("matchRecord Tier 1", () => {
     expect(m).toMatchObject({ ein: "000000001", tier: 2 });
   });
 
+  it("demotes same-city-different-ZIP to Tier 2 for a unique congregation-style name", async () => {
+    const i = await index(org("000000001", "ST FRANCIS CHURCH", "90042", "LOS ANGELES"));
+    const m = matchRecord(rec("ST FRANCIS CHURCH", "90001", "LOS ANGELES"), i);
+    expect(m).toMatchObject({ ein: "000000001", tier: 2 });
+    expect(m?.rule).toContain("congregation");
+    // A unique non-congregation name keeps city-only Tier 1 even when the ZIPs differ.
+    const lay = await index(org("000000002", "OAKLAND FOOD BANK", "94607", "OAKLAND"));
+    expect(matchRecord(rec("OAKLAND FOOD BANK", "94601", "OAKLAND"), lay)).toMatchObject({ tier: 1 });
+  });
+
   it("treats an all-zeros ZIP as missing, never as ZIP agreement", async () => {
     const i = await index(org("000000001", "OAKLAND FOOD BANK", "00000", "OAKLAND"), org("000000002", "OAKLAND FOOD BANK", "00000", "FRESNO"));
     const m = matchRecord(rec("OAKLAND FOOD BANK", "00000", "OAKLAND"), i);
