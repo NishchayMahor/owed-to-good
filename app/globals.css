@@ -99,6 +99,18 @@ button {
   font-weight: 600;
 }
 
+/* app/error.tsx renders its own banner; inside the root layout that would be a second one. */
+main .banner {
+  display: none;
+}
+
+/* ---------- error state ---------- */
+
+.error-state {
+  text-align: center;
+  padding: 3.5rem 1.25rem;
+}
+
 /* ---------- header / footer ---------- */
 
 .site-header {
@@ -704,7 +716,8 @@ main {
   margin-bottom: 1.5rem;
 }
 
-.print-button {
+.print-button,
+.retry-button {
   background: var(--accent);
   color: #fff;
   border: none;
@@ -714,7 +727,8 @@ main {
   cursor: pointer;
 }
 
-.print-button:hover {
+.print-button:hover,
+.retry-button:hover {
   background: var(--accent-deep);
 }
 
