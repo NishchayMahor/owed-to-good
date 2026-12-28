@@ -48,3 +48,21 @@ Deployment `cggicu3rzd` (commit `1bbb945`), https://preview-e4e3--owed-to-good.a
 Production has not been deployed.
 
 Hand-check completed 2026-12-28: see accuracy-table.md.
+
+# Run 3 — post-hand-check demotions (commit d3de96b)
+
+Hand-verification (accuracy-table.md, Dec 28, 2026) confirmed false Tier-2 matches on the city-agreement path; the fix demotes every non-distinctive name (fewer than 3 tokens, type-suffix-trimmed, or congregation-style — the same guard the city-only Tier-1 rule uses) from Tier 2 to Tier 3 on both the city-agreement and unique-statewide paths. Same inputs and flags as run 2.
+
+- Records read: 15,302,298 (0 rejects); runtime 107 s local, 102 s with `--db`.
+- Totals unchanged: $24,544,050.65; orgs 9,703 clean + 112 holderLike; 23,187 match rows.
+- **Matches moved Tier 2 → Tier 3: 1,051** (verified by per-property/EIN diff against the run-2 snapshot; no other row changed, Tier 1 untouched at 9,228).
+- Match rows by tier 1 / 2 / 3: 9,228 / 6,723 / 7,236 (was 9,228 / 7,774 / 6,185).
+- dollarsByTier: Tier 1 $11,310,021.16 / Tier 2 $5,564,848.19 / Tier 3 $7,669,181.30.
+- strongOrgCount (orgs with a Tier 1/2 match, holder-like excluded): 6,947 (was 7,480).
+- Golden gate unchanged and passing: Tier 1 precision 31/31 (100%), Tier 2 precision 6/6 (100%), recall 50/52 (96.2%), no uncertain pair at Tier 1.
+
+## Live publish (Dec 28, 2026, preview environment)
+
+- Command: as run 2's live publish, with absolute paths; `OTG_DB_URI` from `aws amplifygen3 db token --env preview` (not recorded).
+- Database report: 630 org rows and 1,051 match rows updated, 31,321 skipped (unchanged); the mass-deletion guard did not fire (tier changes are UPDATEs).
+- Verified with `aws amplifygen3 db query --env preview`: match rows by tier 9,228 / 6,723 / 7,236; `stat.dollars_by_tier` 11,310,021.16 / 5,564,848.19 / 7,669,181.30; totals and org counts unchanged.

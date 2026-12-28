@@ -102,3 +102,7 @@ Net: 19 of 20 flags look right (operating companies, financial co-ops, or self-h
 - Org records: IRS Exempt Organizations BMF for California (eo_ca.csv).
 - Public footprint: organization websites, provider/NPI directories, church directories, local press, and preservation/planning records, as cited per row.
 - Verification was done by the project team against these official records; no verdict was auto-generated.
+
+## Post-fix note (commit d3de96b, Dec 28, 2026)
+
+The matcher ruling above has been applied: the confirmed-wrong Tier-2 row (#13, property 982059546, "WORLD" + Los Angeles city agreement) and its path — plus every other non-distinctive name (fewer than 3 tokens without type-suffix stripping, or congregation-style) on the "exact name + city agreement" and "exact name, the only one statewide" Tier-2 paths — now land at Tier 3. 1,051 matches moved Tier 2 → Tier 3; Tier-1 rules are untouched. The table verdicts above are of the pre-fix run.
