@@ -1,0 +1,107 @@
+[
+ {
+  "ein": "003140260",
+  "name": "PILGRIM BAPTIST CHURCH",
+  "city": "CASTRO VALLEY",
+  "total": 400,
+  "shareCount": 0,
+  "matchCount": 2,
+  "tiers": {
+   "1": 0,
+   "2": 0,
+   "3": 2
+  },
+  "holderLike": false,
+  "nameNorm": "PILGRIM BAPTIST CHURCH"
+ },
+ {
+  "ein": "010551364",
+  "name": "TECH COAST ANGELS INC",
+  "city": "LAGUNA NIGUEL",
+  "total": 663,
+  "shareCount": 0,
+  "matchCount": 1,
+  "tiers": {
+   "1": 1,
+   "2": 0,
+   "3": 0
+  },
+  "holderLike": false,
+  "nameNorm": "TECH COAST ANGELS"
+ },
+ {
+  "ein": "010574950",
+  "name": "AKSHAYA PATRA FOUNDATION USA",
+  "city": "FREMONT",
+  "total": 100,
+  "shareCount": 0,
+  "matchCount": 1,
+  "tiers": {
+   "1": 0,
+   "2": 1,
+   "3": 0
+  },
+  "holderLike": false,
+  "nameNorm": "AKSHAYA PATRA FOUNDATION USA"
+ },
+ {
+  "ein": "200103575",
+  "name": "OPERATION GRATITUDE INC",
+  "city": "ENCINO",
+  "total": 6869.84,
+  "shareCount": 0,
+  "matchCount": 5,
+  "tiers": {
+   "1": 1,
+   "2": 2,
+   "3": 2
+  },
+  "holderLike": false,
+  "nameNorm": "OPERATION GRATITUDE"
+ },
+ {
+  "ein": "203930544",
+  "name": "GOOD SHEPHERD CHURCH",
+  "city": "TEMECULA",
+  "total": 1725.84,
+  "shareCount": 277,
+  "matchCount": 5,
+  "tiers": {
+   "1": 0,
+   "2": 0,
+   "3": 5
+  },
+  "holderLike": false,
+  "nameNorm": "GOOD SHEPHERD CHURCH"
+ },
+ {
+  "ein": "237222333",
+  "name": "TRUST FOR PUBLIC LAND",
+  "city": "SAN FRANCISCO",
+  "total": 57078.01,
+  "shareCount": 0,
+  "matchCount": 8,
+  "tiers": {
+   "1": 7,
+   "2": 1,
+   "3": 0
+  },
+  "holderLike": true,
+  "nameNorm": "TRUST FOR PUBLIC LAND"
+ },
+ {
+  "ein": "414399842",
+  "name": "THE LOST AND FOUND",
+  "city": "RIVERSIDE",
+  "total": 473.16,
+  "shareCount": 0,
+  "matchCount": 3,
+  "tiers": {
+   "1": 0,
+   "2": 3,
+   "3": 0
+  },
+  "holderLike": false,
+  "nameNorm": "LOST AND FOUND"
+ }
+]
