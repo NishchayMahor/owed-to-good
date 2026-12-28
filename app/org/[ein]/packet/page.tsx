@@ -93,38 +93,40 @@ export default async function PacketPage({ params }: Props) {
 
       <section>
         <h2>The properties</h2>
-        <table className="packet-table">
-          <thead>
-            <tr>
-              <th scope="col">Property ID</th>
-              <th scope="col">Owner on the state record</th>
-              <th scope="col">Amount</th>
-              <th scope="col">Reported by</th>
-              <th scope="col">Why we matched it</th>
-            </tr>
-          </thead>
-          <tbody>
-            {matches.map((m) => (
-              <tr key={`${m.propertyId}-${m.ein}`}>
-                <td>
-                  <code className="property-id">{m.propertyId}</code>
-                </td>
-                <td>
-                  {m.ownerName}
-                  <br />
-                  <span className="packet-where">
-                    {[m.ownerAddress, m.city, m.zip5].filter(Boolean).join(", ") || "No address on record"}
-                  </span>
-                </td>
-                <td>{amountText(m.amount, m.shares)}</td>
-                <td>{m.holderName}</td>
-                <td>
-                  {TIER_LABELS[m.tier]}. {m.rule}
-                </td>
+        <div className="table-scroll" role="region" aria-label="Matched properties table" tabIndex={0}>
+          <table className="packet-table">
+            <thead>
+              <tr>
+                <th scope="col">Property ID</th>
+                <th scope="col">Owner on the state record</th>
+                <th scope="col">Amount</th>
+                <th scope="col">Reported by</th>
+                <th scope="col">Why we matched it</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {matches.map((m) => (
+                <tr key={`${m.propertyId}-${m.ein}`}>
+                  <td>
+                    <code className="property-id">{m.propertyId}</code>
+                  </td>
+                  <td>
+                    {m.ownerName}
+                    <br />
+                    <span className="packet-where">
+                      {[m.ownerAddress, m.city, m.zip5].filter(Boolean).join(", ") || "No address on record"}
+                    </span>
+                  </td>
+                  <td>{amountText(m.amount, m.shares)}</td>
+                  <td>{m.holderName}</td>
+                  <td>
+                    {TIER_LABELS[m.tier]}. {m.rule}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <footer className="packet-foot">

@@ -33,6 +33,8 @@ body {
   font-family: var(--sans);
   font-size: 1.0625rem;
   line-height: 1.6;
+  /* A long unbroken name from the state record must not widen the page. */
+  overflow-wrap: break-word;
 }
 
 h1,
@@ -483,6 +485,8 @@ main {
 }
 
 .match {
+  /* Lets the grid column stay at the screen's width, so long words wrap inside the card. */
+  min-width: 0;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -529,6 +533,10 @@ main {
   gap: 0.4rem 2rem;
   margin: 0 0 0.75rem;
   font-size: 0.9rem;
+}
+
+.match-facts div {
+  min-width: 0;
 }
 
 .match-facts dt {
@@ -746,6 +754,11 @@ main {
   padding-left: 1.3rem;
 }
 
+/* Five columns do not fit a phone: the table scrolls, the page does not. */
+.table-scroll {
+  overflow-x: auto;
+}
+
 .packet-table {
   width: 100%;
   border-collapse: collapse;
@@ -808,6 +821,10 @@ main {
     padding-top: 0;
   }
 
+  .table-scroll {
+    overflow: visible;
+  }
+
   .packet-table {
     font-size: 9pt;
   }
@@ -837,6 +854,8 @@ main {
   .match-head,
   .claim-how {
     flex-direction: column;
+    /* A wrapping column sizes itself to its longest line, not to the screen. */
+    flex-wrap: nowrap;
     gap: 0.5rem;
   }
 }

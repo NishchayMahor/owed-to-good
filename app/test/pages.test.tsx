@@ -48,3 +48,10 @@ test("the claim packet warns that the official record may list co-owners", async
       "the State Controller’s site shows the full record when you file.",
   );
 });
+
+test("the packet table scrolls inside its own box on narrow screens", async () => {
+  const { getByRole } = render(await PacketPage(of("010551364")));
+  const box = getByRole("region", { name: "Matched properties table" });
+  expect(box.className).toBe("table-scroll");
+  expect(box.querySelector("table.packet-table")).not.toBeNull();
+});
