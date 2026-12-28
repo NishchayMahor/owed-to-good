@@ -163,6 +163,21 @@ function matchExact(
           "Exact name and city match, but the ZIPs differ and congregation names repeat across parishes",
         );
       }
+      // City agreement alone is Tier 1 only for a distinctive name: the same conditions as the
+      // no-place unique-statewide Tier 2 path ("WORLD" in Los Angeles is not a strong match).
+      const suffixInvolved = recStripped.length > 0 || cityPicked[0].strippedTypes.length > 0;
+      if (norm.split(" ").length < 3 || suffixInvolved || congregationLike(norm)) {
+        const traits: string[] = [];
+        if (congregationLike(norm)) traits.push("a congregation-style name");
+        if (suffixInvolved) traits.push("suffix-trimmed");
+        if (norm.split(" ").length < 3) traits.push("short");
+        return found(
+          rec,
+          picked,
+          2,
+          `Exact name and city match, but the name is ${traits.join(" and ")} \u2014 city agreement only`,
+        );
+      }
       const rule = bothZips
         ? "Exact name and city match (ZIPs differ)"
         : realZip(rec.zip5) === null

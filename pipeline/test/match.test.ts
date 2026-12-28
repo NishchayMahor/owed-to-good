@@ -55,6 +55,23 @@ describe("matchRecord Tier 1", () => {
     expect(m).toMatchObject({ ein: "000000001", tier: 2 });
   });
 
+  it("demotes city-only agreement to Tier 2 for a short or suffix-trimmed unique name", async () => {
+    // Real-data shape: owner "WORLD" in Los Angeles earned Tier 1 by city alone against "WORLD INC".
+    const i = await index(org("000000001", "WORLD INC", "90047", "LOS ANGELES"));
+    const m = matchRecord(rec("WORLD", "90007", "LOS ANGELES"), i);
+    expect(m).toMatchObject({ ein: "000000001", tier: 2 });
+    expect(m?.rule).toContain("city agreement only");
+
+    const trimmed = await index(org("000000002", "GOLDEN GATE RELIEF FUND CORP", "94110", "SAN FRANCISCO"));
+    const t = matchRecord(rec("GOLDEN GATE RELIEF FUND", "94105", "SAN FRANCISCO"), trimmed);
+    expect(t).toMatchObject({ ein: "000000002", tier: 2 });
+    expect(t?.rule).toContain("suffix-trimmed");
+
+    // A distinctive (>= 3 tokens, unstripped) unique name keeps city-only Tier 1.
+    const lay = await index(org("000000003", "OAKLAND FOOD BANK", "94607", "OAKLAND"));
+    expect(matchRecord(rec("OAKLAND FOOD BANK", "94601", "OAKLAND"), lay)).toMatchObject({ tier: 1 });
+  });
+
   it("demotes same-city-different-ZIP to Tier 2 for a unique congregation-style name", async () => {
     const i = await index(org("000000001", "ST FRANCIS CHURCH", "90042", "LOS ANGELES"));
     const m = matchRecord(rec("ST FRANCIS CHURCH", "90001", "LOS ANGELES"), i);
