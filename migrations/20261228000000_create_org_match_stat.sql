@@ -43,7 +43,8 @@ create table public.stat (
   org_count         integer not null,
   holder_like_count integer not null,
   by_city           jsonb not null,
-  by_ntee           jsonb not null
+  by_ntee           jsonb not null,
+  dollars_by_tier   jsonb not null
 );
 
 alter table public.org enable row level security;

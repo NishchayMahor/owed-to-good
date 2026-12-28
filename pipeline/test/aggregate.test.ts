@@ -59,7 +59,7 @@ describe("aggregate", () => {
         holderLike: false,
       },
     ]);
-    expect(stats).toEqual({ totalDollars: 0.3, orgCount: 1, holderLikeCount: 0, byCity: { OAKLAND: 0.3 }, byNtee: { B: 0.3 } });
+    expect(stats).toEqual({ totalDollars: 0.3, orgCount: 1, holderLikeCount: 0, byCity: { OAKLAND: 0.3 }, byNtee: { B: 0.3 }, dollarsByTier: { 1: 0.1, 2: 0.2, 3: 0 } });
   });
 
   it("counts a co-owned propertyId once per org, first seen winning", async () => {
@@ -92,7 +92,7 @@ describe("aggregate", () => {
       ["1", 5000, true],
       ["2", 40, false],
     ]);
-    expect(stats).toEqual({ totalDollars: 40, orgCount: 1, holderLikeCount: 1, byCity: { OAKLAND: 40 }, byNtee: { B: 40 } });
+    expect(stats).toEqual({ totalDollars: 40, orgCount: 1, holderLikeCount: 1, byCity: { OAKLAND: 40 }, byNtee: { B: 40 }, dollarsByTier: { 1: 40, 2: 0, 3: 0 } });
   });
 
   it("treats CO, COMPANY, CORP and CORPORATION as the same holder and owner", async () => {
@@ -138,7 +138,7 @@ describe("aggregate", () => {
       idx,
     );
     expect(orgs[0]).toMatchObject({ total: 100, holderLike: true });
-    expect(stats).toEqual({ totalDollars: 0, orgCount: 0, holderLikeCount: 1, byCity: {}, byNtee: {} });
+    expect(stats).toEqual({ totalDollars: 0, orgCount: 0, holderLikeCount: 1, byCity: {}, byNtee: {}, dollarsByTier: { 1: 0, 2: 0, 3: 0 } });
   });
 
   it("groups dollars by record city and NTEE major group, in sorted key order", async () => {
@@ -161,6 +161,24 @@ describe("aggregate", () => {
       ["?", 12],
       ["P", 3],
     ]);
+  });
+
+  it("splits totalDollars by the counted tier of each propertyId and org", async () => {
+    const idx = await index(org("1", "Alpha School"), org("2", "Beta School"), org("3", "Acme Gas"));
+    const { stats } = aggregate(
+      [
+        match("P1", "1", { amount: 0.1 }, 2),
+        match("P1", "1", { amount: 0.1 }, 1), // co-owner line: the first-seen tier 2 counts
+        match("P1", "2", { amount: 0.1 }, 3),
+        match("P2", "1", { amount: 0.2 }, 1),
+        match("P3", "2", { amount: null, shares: 5 }, 3), // share-only: no dollars
+        match("P4", "3", { ownerName: "ACME GAS", holderName: "ACME GAS", amount: 999 }, 1), // holderLike
+      ],
+      idx,
+    );
+    expect(stats.dollarsByTier).toEqual({ 1: 0.2, 2: 0.1, 3: 0.1 });
+    const sum = Object.values(stats.dollarsByTier).reduce((cents, dollars) => cents + Math.round(dollars * 100), 0);
+    expect(sum / 100).toBe(stats.totalDollars);
   });
 
   it("sorts orgs by total descending, then EIN ascending", async () => {
