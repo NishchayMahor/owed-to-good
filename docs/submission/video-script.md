@@ -44,7 +44,7 @@
 
 **[CAPTURE: homepage with the "not affiliated with the State of California" banner visible; end card with the URL]**
 
-> Built on AWS Amplify, scaffolded with the AWS Agent Toolkit Amplify skill, running cost roughly zero, free forever, no accounts, no fees. The money is already theirs. Owed to Good just tells them where it is. Link below.
+> Built on AWS Amplify, scaffolded with the AWS Agent Toolkit Amplify skill, running cost roughly zero, free forever, no accounts, no fees. Some of that money may be theirs. Owed to Good shows them where to look. Link below.
 
 **[END CARD: https://owed-to-good.amplify.app and the repo URL, white on dark, 5 seconds]**
 
