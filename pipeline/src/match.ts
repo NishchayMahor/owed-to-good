@@ -73,11 +73,12 @@ function congregationLike(norm: string): boolean {
 /**
  * The distinctiveness guard shared by every place-weak path (city-only agreement, statewide
  * uniqueness): returns the traits that make a name too generic to carry such weak evidence, empty
- * when the name is distinctive — at least 3 tokens, none of them restored by type-suffix
+ * when the name is distinctive — at least 3 tokens, none of them removed by type-suffix
  * stripping, and not congregation-style. Hand-verification (docs/proof/accuracy-table.md,
- * 2026-12-28) confirmed non-distinctive Tier-2 matches wrong on both paths ("WORLD" + Los
- * Angeles; NEW LIFE FULL GOSPEL CHURCH matched 400 miles away), so a non-empty result demotes
- * to Tier 3.
+ * 2026-12-28) confirmed non-distinctive Tier-2 matches wrong on the city-agreement path
+ * ("WORLD" + Los Angeles) and, on golden "uncertain" pairs, on the unique-statewide shape
+ * (NEW LIFE FULL GOSPEL CHURCH matched 400 miles away — that path already carried this guard),
+ * so a non-empty result demotes to Tier 3.
  */
 function weakNameTraits(norm: string, suffixInvolved: boolean): string[] {
   const traits: string[] = [];
@@ -165,8 +166,9 @@ function matchExact(
 
   const cityPicked = ok.filter((e) => placeAgreement(rec, e.org) === "city");
   if (cityPicked.length === 1) {
-    // Same city without ZIP agreement: Tier 1 only for a statewide-unique name (PO-box ZIPs make
-    // ZIP disagreement weak evidence; a shared name needs the stronger demotion to Tier 2).
+    // Same city without ZIP agreement (PO-box ZIPs make ZIP disagreement weak evidence):
+    // Tier 1 only for a distinctive statewide-unique name, Tier 2 for a distinctive shared name
+    // the city picks, Tier 3 for everything weaker.
     const picked = cityPicked[0].org;
     // City agreement cannot carry a non-distinctive name at all ("WORLD" in a city of 4M is not
     // evidence; a big city holds many parishes of the same congregation name): Tier 3 caution.

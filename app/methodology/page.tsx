@@ -24,19 +24,20 @@ export default function MethodologyPage() {
         </dd>
         <dt className="tier tier-2">{TIER_LABELS[2]}</dt>
         <dd>
-          The name matches exactly but one leg of the strong case is missing. Either the name is
-          distinctive enough to belong to one organization statewide while the record carries no
-          address agreement to corroborate it; or the name is shared by several organizations and
-          the record’s city picks exactly one of them; or the name and city agree but the name
-          itself gives us less to go on — it is short, it only matched after trimming a suffix
-          like “INC”, or it is a congregation-style name that repeats across chapters. Each
-          match’s evidence sentence says which case it is.
+          The name matches exactly and is distinctive — three or more meaningful words, no
+          type-bearing suffix (like “ASSN” or “CORP”) had to be trimmed to make the names equal,
+          and not a congregation-style name that repeats across chapters — but one leg of the
+          strong case is missing. Either the name belongs to only one organization statewide while
+          the record carries no ZIP or city agreement to corroborate it, or the name is shared by
+          several organizations and the record’s city picks exactly one of them. Each match’s
+          evidence sentence says which case it is.
         </dd>
         <dt className="tier tier-3">{TIER_LABELS[3]}</dt>
         <dd>
-          The names agree but something gives us pause — a short or common name, addresses that
-          disagree, or a congregation-style name that repeats across chapters. Always labelled
-          “verify yourself”, and never presented as money in hand.
+          Everything weaker. The names agree but something gives us pause — the name is short or
+          congregation-style, even when the city agrees; it only matched after trimming a
+          type-bearing suffix; or neither ZIP nor city corroborates it. Always labelled “verify
+          yourself”, and never presented as money in hand.
         </dd>
       </dl>
       <p>
