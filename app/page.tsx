@@ -15,7 +15,7 @@ export default async function Home() {
   return (
     <>
       <section className="hero">
-        <p className="hero-kicker">California is holding money that belongs to nonprofits.</p>
+        <p className="hero-kicker">California is holding money that may belong to nonprofits.</p>
         <h1 className="hero-number">{money0(strong)}</h1>
         <p className="hero-sub">
           found for {count(strongOrgs)} California nonprofits in strong and probable matches,
