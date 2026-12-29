@@ -6,7 +6,7 @@
 
 | Deliverable | Requirement | Status | Who acts |
 |---|---|---|---|
-| Live public app URL | Public app on AWS Amplify | Preview live at https://preview-e4e3--owed-to-good.amplify.app; **production not deployed** | Nishchay decides preview vs production deploy; Jet preps the deploy if chosen |
+| Live public app URL | Public app on AWS Amplify | DONE: production live at https://owed-to-good.amplify.app (deployed Dec 28, data published, all routes verified) | Submit the production URL |
 | Public repo | OSI license + README | Repo private; MIT license and README present locally (verify at gate) | Nishchay flips the repo public |
 | Video | Under 3 min; #AWSAmplifyCompetition FIRST in description; no third-party marks/music | DONE: brag.mp4 rendered (1:54, v2 script, cloned voice) and approved by Nishchay Dec 28. File: ~/Developer/kaggle/otg-video/brag-output/brag.mp4 | Nishchay uploads it and pastes the description (share-copy.txt) |
 | Article | 500+ words, MUST include running cost, posted on builder.aws.com, tag #social-good | Draft done (~800 words, running-cost section included): docs/submission/article-draft.md | Nishchay reviews, fills in <REPO_URL> (app URL is already in), posts from his builder.aws.com profile |
@@ -29,7 +29,7 @@
 
 ## Pre-submission gate (all must pass before the final click)
 
-- [ ] **Production deploy decision**: deploy production or submit the preview URL. If production: run the pipeline publish against prod, smoke-check /, /stats, one org page, one packet. (Nishchay decides; Jet executes.)
+- [x] **Production deployed** Dec 28: https://owed-to-good.amplify.app; pipeline published to prod; smoke checks on /, /stats, org pages, packet and search API all 200 (re-verified Dec 29).
 - [ ] **Repo public + MIT**: license file present, no secrets, no data-raw blobs, clean history. (Jet pre-checks; Nishchay flips visibility.)
 - [ ] **Hand-check table in repo**: docs/proof/accuracy-table.md committed and linked from the methodology page. (Done in repo; Jet verifies the site link.)
 - [ ] **Pantry outreach status**: Nishchay has personally contacted 1-3 San Diego pantries with their packets (his words, his email; the app contacts no one). Update the article's "no dollars recovered yet" line to whatever is true on posting day.
