@@ -9,7 +9,7 @@
 | Live public app URL | Public app on AWS Amplify | DONE: production live at https://owed-to-good.amplify.app (deployed Dec 28, data published, all routes verified) | Submit the production URL |
 | Public repo | OSI license + README | Repo private; MIT license and README present locally (verify at gate) | Nishchay flips the repo public |
 | Video | Under 3 min; #AWSAmplifyCompetition FIRST in description; no third-party marks/music | DONE: brag.mp4 rendered (1:54, v2 script, cloned voice) and approved by Nishchay Dec 28. File: ~/Developer/kaggle/otg-video/brag-output/brag.mp4 | Nishchay uploads it and pastes the description (share-copy.txt) |
-| Article | 500+ words, MUST include running cost, posted on builder.aws.com, tag #social-good | Draft done (~800 words, running-cost section included): docs/submission/article-draft.md | Nishchay reviews, fills in <REPO_URL> (app URL is already in), posts from his builder.aws.com profile |
+| Article | 500+ words, MUST include running cost, posted on builder.aws.com, tag #social-good | Draft done (~800 words, running-cost section included): docs/submission/article-draft.md | Nishchay reviews, fills in https://github.com/NishchayMahor/owed-to-good (app URL is already in), posts from his builder.aws.com profile |
 | Agent Toolkit Amplify skill proof | Evidence the skill was used | Committed: docs/proof/agent-toolkit-install.md (referenced in article) | Done; Jet keeps it referenced |
 | #social-good tag | On the submission/article | In the article draft header | Nishchay applies when posting |
 
@@ -21,7 +21,7 @@
 | Project name | Owed to Good | Decided | Done |
 | Category | Social Good | Decided | Done |
 | App URL | https://owed-to-good.amplify.app (see gate decision) | Pending gate | Nishchay |
-| Repo URL | <REPO_URL> | Pending repo publish | Nishchay |
+| Repo URL | https://github.com/NishchayMahor/owed-to-good | Pending repo publish | Nishchay |
 | Video URL | Pending upload (file ready and approved) | Pending | Nishchay |
 | Article URL | Pending posting | Pending | Nishchay |
 | Description/summary text | Reuse the video description's paragraph (minus the hashtag line) | Drafted in video-script.md | Jet drafted; Nishchay pastes |
