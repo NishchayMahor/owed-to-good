@@ -6,7 +6,7 @@ import { nteeLabel } from "@/app/lib/ntee";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = { title: "The numbers — Owed to Good" };
+export const metadata: Metadata = { title: "The numbers" };
 
 /** byCity keys come straight from messy state records; keep only the ones that look like places. */
 const looksLikeCity = (name: string) => /^[A-Z][A-Z .'-]{2,}$/.test(name) && name !== "UNKNOWN";
@@ -57,7 +57,7 @@ export default async function StatsPage() {
         <p>
           <strong>{money0(strong)}</strong> in strong and probable matches for{" "}
           {count(strongOrgCount(orgs))} California nonprofits, with another{" "}
-          {money0(stats.dollarsByTier[3])} in possible matches to verify —{" "}
+          {money0(stats.dollarsByTier[3])} in possible matches to verify.{" "}
           {count(stats.orgCount)} organizations in all. {count(stats.holderLikeCount)}{" "}
           further organizations are flagged holder-like and excluded from every total here.{" "}
           <Link href="/methodology">How we match and what we exclude →</Link>
@@ -85,6 +85,7 @@ export default async function StatsPage() {
             <Bar key={city} label={city} value={dollars} max={cityMax} />
           ))}
         </ul>
+        <p className="fine">These totals include possible matches that still need verification.</p>
       </section>
 
       <section>
@@ -94,6 +95,7 @@ export default async function StatsPage() {
             <Bar key={code} label={nteeLabel(code)} value={dollars} max={typeMax} />
           ))}
         </ul>
+        <p className="fine">These totals include possible matches that still need verification.</p>
       </section>
 
       <section>

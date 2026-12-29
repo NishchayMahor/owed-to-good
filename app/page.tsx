@@ -15,11 +15,11 @@ export default async function Home() {
   return (
     <>
       <section className="hero">
-        <p className="hero-kicker">California is holding money that belongs to nonprofits.</p>
+        <p className="hero-kicker">California is holding money that may belong to nonprofits.</p>
         <h1 className="hero-number">{money0(strong)}</h1>
         <p className="hero-sub">
           found for {count(strongOrgs)} California nonprofits in strong and probable matches,
-          with another {money0(possible)} in possible matches to verify yourself —{" "}
+          with another {money0(possible)} in possible matches to verify yourself.{" "}
           {count(stats.orgCount)} organizations in all.
         </p>
         <Search />
@@ -40,12 +40,12 @@ export default async function Home() {
           </li>
           <li>
             <h3>Check the evidence</h3>
-            <p>Every match shows the state’s own record and the exact rule that matched it — in
-            plain words, never a score, never a guess by an AI.</p>
+            <p>Every match shows the state’s own record and the exact rule that matched it, in
+            plain words. Never a score, never a guess by an AI.</p>
           </li>
           <li>
             <h3>Claim at the official site</h3>
-            <p>Print the claim packet, gather three documents, and file free at{" "}
+            <p>Print the claim packet, gather the documents it lists, and file free at{" "}
             <a href={OFFICIAL_SITE} rel="noopener">claimit.ca.gov</a>. We never touch the claim.</p>
           </li>
         </ol>

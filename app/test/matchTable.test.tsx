@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { afterEach, describe, expect, test } from "vitest";
 import type { MatchRow } from "@/app/lib/data";
 import MatchTable from "@/app/components/MatchTable";
+import { ruleText } from "@/app/lib/format";
 
 const all: MatchRow[] = JSON.parse(readFileSync(join(__dirname, "fixtures", "matches.json"), "utf8"));
 const gratitude = all.filter((m) => m.ein === "200103575");
@@ -29,13 +30,13 @@ function synthetic(overrides: Partial<MatchRow> & { propertyId: string }): Match
 }
 
 describe("MatchTable", () => {
-  test("every match shows its rule sentence verbatim, its property ID, and the official link", () => {
+  test("every match shows its rule sentence, its property ID, and the official link", () => {
     render(<MatchTable matches={gratitude} />);
     for (const m of gratitude) {
-      expect(screen.getAllByText(m.rule).length).toBeGreaterThan(0);
+      expect(screen.getAllByText(ruleText(m.rule)).length).toBeGreaterThan(0);
       expect(screen.getAllByText(m.propertyId).length).toBeGreaterThan(0);
     }
-    const links = screen.getAllByRole("link", { name: /official record & claim/i });
+    const links = screen.getAllByRole("link", { name: /official record and claim/i });
     expect(links).toHaveLength(gratitude.length);
     for (const link of links) {
       expect(link.getAttribute("href")).toContain("https://claimit.ca.gov");
@@ -45,8 +46,8 @@ describe("MatchTable", () => {
   test("tiers are shown in plain words", () => {
     render(<MatchTable matches={gratitude} />);
     expect(screen.getAllByText("Strong match").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("Probable match — check the details").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("Possible match — verify yourself").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Probable match: check the details").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Possible match: verify yourself").length).toBeGreaterThan(0);
   });
 
   test("items under $100 are hidden by default and revealed by the toggle", () => {
@@ -104,4 +105,14 @@ describe("MatchTable", () => {
     expect(prev.disabled).toBe(true);
     expect(document.activeElement).toBe(next);
   });
+});
+
+test("stored rule sentences and the claim link render without em dashes", () => {
+  const rule = "Exact name, but the name is short \u2014 possible match \u2014 verify yourself";
+  const { container } = render(<MatchTable matches={[{ ...gratitude[0], rule }]} />);
+  expect(container.textContent).toContain("Exact name, but the name is short; possible match: verify yourself");
+  expect(container.textContent).toContain(
+    "Official record and claim: search this property ID at claimit.ca.gov",
+  );
+  expect(container.textContent).not.toContain("\u2014");
 });

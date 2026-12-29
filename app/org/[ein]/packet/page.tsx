@@ -15,6 +15,7 @@ import {
   OFFICIAL_SITE,
   possibleDollars,
   possibleNote,
+  ruleText,
   TIER_LABELS,
 } from "@/app/lib/format";
 
@@ -30,7 +31,7 @@ async function paramEin(params: Props["params"]): Promise<string> {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const org = await getDataSource().getOrg(await paramEin(params));
-  return { title: org ? `Claim packet — ${org.name}` : "Claim packet — Owed to Good" };
+  return { title: org ? { absolute: `Claim packet for ${org.name}` } : "Claim packet" };
 }
 
 export default async function PacketPage({ params }: Props) {
@@ -71,7 +72,7 @@ export default async function PacketPage({ params }: Props) {
       </header>
 
       <section>
-        <h2>How to file — free</h2>
+        <h2>How to file, free</h2>
         <ol className="packet-steps">
           <li>
             Go to the State Controller’s official site: <strong>{OFFICIAL_SITE}</strong>
@@ -85,42 +86,48 @@ export default async function PacketPage({ params }: Props) {
             <li key={item}>{item}</li>
           ))}
         </ul>
+        <p className="fine">
+          The official record may list co-owners. Bring documents for your organization’s authorized
+          signer; the State Controller’s site shows the full record when you file.
+        </p>
       </section>
 
       <section>
         <h2>The properties</h2>
-        <table className="packet-table">
-          <thead>
-            <tr>
-              <th scope="col">Property ID</th>
-              <th scope="col">Owner on the state record</th>
-              <th scope="col">Amount</th>
-              <th scope="col">Reported by</th>
-              <th scope="col">Why we matched it</th>
-            </tr>
-          </thead>
-          <tbody>
-            {matches.map((m) => (
-              <tr key={`${m.propertyId}-${m.ein}`}>
-                <td>
-                  <code className="property-id">{m.propertyId}</code>
-                </td>
-                <td>
-                  {m.ownerName}
-                  <br />
-                  <span className="packet-where">
-                    {[m.ownerAddress, m.city, m.zip5].filter(Boolean).join(", ") || "No address on record"}
-                  </span>
-                </td>
-                <td>{amountText(m.amount, m.shares)}</td>
-                <td>{m.holderName}</td>
-                <td>
-                  {TIER_LABELS[m.tier]}. {m.rule}
-                </td>
+        <div className="table-scroll" role="region" aria-label="Matched properties table" tabIndex={0}>
+          <table className="packet-table">
+            <thead>
+              <tr>
+                <th scope="col">Property ID</th>
+                <th scope="col">Owner on the state record</th>
+                <th scope="col">Amount</th>
+                <th scope="col">Reported by</th>
+                <th scope="col">Why we matched it</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {matches.map((m) => (
+                <tr key={`${m.propertyId}-${m.ein}`}>
+                  <td>
+                    <code className="property-id">{m.propertyId}</code>
+                  </td>
+                  <td>
+                    {m.ownerName}
+                    <br />
+                    <span className="packet-where">
+                      {[m.ownerAddress, m.city, m.zip5].filter(Boolean).join(", ") || "No address on record"}
+                    </span>
+                  </td>
+                  <td>{amountText(m.amount, m.shares)}</td>
+                  <td>{m.holderName}</td>
+                  <td>
+                    {TIER_LABELS[m.tier]}. {ruleText(m.rule)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <footer className="packet-foot">

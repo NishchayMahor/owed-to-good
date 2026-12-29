@@ -7,7 +7,7 @@
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { MatchRow } from "@/app/lib/data";
-import { amountText, count, OFFICIAL_SITE, TIER_LABELS } from "@/app/lib/format";
+import { amountText, count, OFFICIAL_SITE, ruleText, TIER_LABELS } from "@/app/lib/format";
 
 const FLOOR = 100;
 const PAGE_SIZE = 50;
@@ -84,7 +84,7 @@ export default function MatchTable({ matches }: { matches: MatchRow[] }) {
               <p className="match-amount">{amountText(m.amount, m.shares)}</p>
             </div>
             <p className={`tier tier-${m.tier}`}>{TIER_LABELS[m.tier]}</p>
-            <p className="evidence">{m.rule}</p>
+            <p className="evidence">{ruleText(m.rule)}</p>
             <dl className="match-facts">
               <div>
                 <dt>Property ID</dt>
@@ -102,7 +102,7 @@ export default function MatchTable({ matches }: { matches: MatchRow[] }) {
               </div>
             </dl>
             <a className="official-link" href={OFFICIAL_SITE} rel="noopener">
-              Official record &amp; claim — search this property ID at claimit.ca.gov ↗
+              Official record and claim: search this property ID at claimit.ca.gov ↗
             </a>
           </li>
         ))}

@@ -4,7 +4,7 @@ A free site that matches California charities, schools and food pantries to uncl
 
 **Status:** the matching pipeline, the matcher and a live preview site are built; verification and submission are in progress.
 
-> Owed to Good is independent and free. It is not affiliated with the State of California. Claims are filed only at the official State Controller site. We never charge a fee, never file claims, and never contact property owners.
+> Owed to Good is independent and free. It is not affiliated with the State of California. Claims are filed only at the official State Controller site. We never charge a fee, never file claims, and never ask you for anything.
 
 ## Why
 

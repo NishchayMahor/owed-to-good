@@ -65,5 +65,5 @@ Changes made after this design was approved.
 
 - **Banner wording.**
   - Spec: "Independent and free. Not the State of California. Claims are filed only at the official site", with the SCO link (`ucpi.sco.ca.gov`).
-  - Shipped: "Owed to Good is independent and free. It is not affiliated with the State of California. Claims are filed only at the official State Controller site. We never charge a fee, never file claims, and never contact property owners." followed by the link "Official site: claimit.ca.gov".
+  - Shipped: "Owed to Good is independent and free. It is not affiliated with the State of California. Claims are filed only at the official State Controller site. We never charge a fee, never file claims, and never ask you for anything." followed by the link "Official site: claimit.ca.gov".
   - Why: the shipped text makes every claim the spec's wording makes, adds three more, and links the State Controller's claim site (claimit.ca.gov) directly.

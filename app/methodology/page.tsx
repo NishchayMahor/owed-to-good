@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { OFFICIAL_SITE, TIER_LABELS } from "@/app/lib/format";
 
-export const metadata: Metadata = { title: "How we match — Owed to Good" };
+export const metadata: Metadata = { title: "How we match" };
 
 export default function MethodologyPage() {
   return (
@@ -10,7 +10,7 @@ export default function MethodologyPage() {
       <p>
         California’s State Controller publishes its full unclaimed-property database every week and
         invites outreach. The IRS publishes the full list of exempt organizations. We compare the
-        two — nothing else. Every match you see is the result of a written rule anyone can read and
+        two, nothing else. Every match you see is the result of a written rule anyone can read and
         re-run; no AI decides a match, ever.
       </p>
 
@@ -21,22 +21,22 @@ export default function MethodologyPage() {
           The organization’s name, after normalizing things like “INC” and punctuation, is exactly
           the owner name on the state record, <em>and</em> the place agrees: the same 5-digit ZIP,
           or the same city when the name belongs to only one organization statewide and is
-          distinctive — three or more meaningful words, no type-bearing suffix trimmed, and not
-          congregation-style.
+          distinctive: three or more meaningful words, no type-bearing suffix trimmed, and not
+          congregation-style (a name like FIRST BAPTIST CHURCH that repeats across towns).
         </dd>
         <dt className="tier tier-2">{TIER_LABELS[2]}</dt>
         <dd>
-          The name matches exactly and is distinctive — three or more meaningful words, no
+          The name matches exactly and is distinctive: three or more meaningful words, no
           type-bearing suffix (like “ASSN” or “CORP”) had to be trimmed to make the names equal,
-          and not a congregation-style name that repeats across chapters — but one leg of the
+          and not a congregation-style name that repeats across chapters. But one leg of the
           strong case is missing. Either the name belongs to only one organization statewide while
-          the record carries no ZIP or city agreement to corroborate it, or the name is shared by
-          several organizations and the record’s city picks exactly one of them. Each match’s
+          the record carries no ZIP or city agreement to corroborate it, or several organizations
+          share the name and the record’s city picks exactly one of them. Each match’s
           evidence sentence says which case it is.
         </dd>
         <dt className="tier tier-3">{TIER_LABELS[3]}</dt>
         <dd>
-          Everything weaker. The names agree but something gives us pause — the name is short or
+          Everything weaker. The names agree but something gives us pause: the name is short or
           congregation-style, even when the city agrees; it only matched after trimming a
           type-bearing suffix; or neither ZIP nor city corroborates it. Always labelled “verify
           yourself”, and never presented as money in hand.
@@ -44,17 +44,17 @@ export default function MethodologyPage() {
       </dl>
       <p>
         A name shared by several organizations counts as a strong or probable match only when the
-        record’s address evidence — ZIP or city — picks exactly one of them; when nothing does,
-        it never rises above “possible”. Each match shows the exact sentence of the rule that
-        fired — the same sentence our pipeline recorded when it made the match.
+        record’s address evidence (ZIP or city) picks exactly one of them; when nothing does,
+        it never rises above “possible”. Each match shows the rule, in plain words, that
+        fired: the same sentence our pipeline recorded when it made the match.
       </p>
 
       <h2>How we checked ourselves</h2>
       <p>
-        Before building the matcher we hand-labelled a stratified sample of 100 candidate pairs
-        from the public data. On that sample, Tier 1 precision measured 100%, and our test suite
-        permanently gates Tier 1 at ≥ 99% and Tier 2 at ≥ 95% — the build fails if a change to the
-        matcher drops below that. The labelled sample’s findings and the run reports live in the
+        Before building the matcher we hand-checked a sample of 100 candidate matches from the
+        public data. On that sample, Tier 1 precision measured 100%, and our test suite
+        permanently gates Tier 1 at ≥ 99% and Tier 2 at ≥ 95%; the build fails if a change to the
+        matcher drops below that. The sample’s findings and the run reports live in the
         public repository under <code>docs/superpowers/specs/golden-sample-notes.md</code> and{" "}
         <code>docs/proof/</code>, so anyone can re-check the work.
       </p>
@@ -81,7 +81,7 @@ export default function MethodologyPage() {
       <h2>What this site is not</h2>
       <p>
         We are not the State of California, not an heir finder, and not a law firm. Nothing here is
-        legal advice. We never charge a fee, never file claims, and never contact property owners.
+        legal advice. We never charge a fee, never file claims, and never ask you for anything.
         The only place to verify a record and claim it is the State Controller’s official site:{" "}
         <a href={OFFICIAL_SITE} rel="noopener">
           claimit.ca.gov
