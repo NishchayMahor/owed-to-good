@@ -45,3 +45,11 @@
 - All figures come only from docs/proof/run-2.md (Run 3 section), docs/proof/accuracy-table.md, docs/proof/refresh-measurement.md.
 - Tier 3 money is always labeled "verify yourself" and never counted in the strong headline.
 - "Not affiliated with the State of California" banner stays on every page shown in the video.
+
+
+## Submitted (Dec 29, 2026)
+- Video (public): https://youtu.be/cB0Kk8Dt3yw
+- Article (#social-good, #aws-amplify): https://builder.aws.com/content/3O9LqSJkeQA07Ci1ZHkPc0tpk59/owed-to-good-california-may-owe-its-nonprofits-dollar169-million-so-i-built-the-site-that-tells-them
+- Project entry (#social-good): https://builder.aws.com/project/3O9MEa1F30KPf0skqTYrcsbXJfR/owed-to-good-finding-the-money-california-may-owe-its-nonprofits
+- Repo public (MIT): https://github.com/NishchayMahor/owed-to-good
+- Hero kicker changed to "may belong" and deployed before capture; video re-rendered with it.
