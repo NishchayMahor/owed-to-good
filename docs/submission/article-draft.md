@@ -1,6 +1,6 @@
 # Article draft (builder.aws.com)
 
-> DRAFT for Nishchay's review. Nothing below gets posted by Jet. Tag: #social-good. App URL is final; replace <REPO_URL> before posting. Contest requires 500+ words and a running-cost section; this draft is ~800 words.
+> DRAFT for Nishchay's review. Nothing below gets posted by Jet. Tag: #social-good. App URL is final; replace https://github.com/NishchayMahor/owed-to-good before posting. Contest requires 500+ words and a running-cost section; this draft is ~800 words.
 
 ---
 
@@ -37,12 +37,12 @@ I scaffolded the app with the AWS Agent Toolkit's Amplify skill; the install and
 California first, because California publishes everything. The pipeline is one portable module, so the next state that publishes bulk records gets the same treatment, and the end state is nationwide coverage with continuous monitoring: every week, newly reported funds matched and surfaced before anyone has to go looking. From there the same engine extends naturally to claim-tracking dashboards and richer claim-packet automation for the organizations that need the most hand-holding. Nearer term: hand the packets to the San Diego pantries, watch the first real claim go through, and publish what happens, honestly, either way.
 
 App: https://owed-to-good.amplify.app
-Repo: <REPO_URL> (MIT)
+Repo: https://github.com/NishchayMahor/owed-to-good (MIT)
 
 ---
 
 > Post-review notes for Nishchay:
 > - Replace https://owed-to-good.amplify.app with the production URL (or the preview URL https://preview-e4e3--owed-to-good.amplify.app if production is not deployed by submission; decide at the pre-submission gate).
-> - Replace <REPO_URL> once the repo is public.
+> - Replace https://github.com/NishchayMahor/owed-to-good once the repo is public.
 > - Update the "no dollars recovered yet" line if outreach lands before posting; never claim a recovery that has not happened.
 > - The Illinois figure (~$100k to 86 pantries) comes from the design doc's research pass; re-verify the citation link before posting.
