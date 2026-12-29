@@ -38,6 +38,7 @@ California first, because California publishes everything. The pipeline is one p
 
 App: https://owed-to-good.amplify.app
 Repo: https://github.com/NishchayMahor/owed-to-good (MIT)
+Demo video (2 min): https://youtu.be/cB0Kk8Dt3yw
 
 ---
 
